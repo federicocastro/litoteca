@@ -1,0 +1,12 @@
+{
+  "name": "litoteca",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cartas coleccionables de minerales con QR, etiquetas imprimibles y colecci\u00f3n propia con Supabase.",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "dev": "node src/build.mjs && npx --yes serve dist",
+    "pages": "node src/build.mjs && rm -rf docs && cp -r dist docs && touch docs/.nojekyll"
+  }
+}

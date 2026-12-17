@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geoda de ágata | Litoteca</title>
+<meta name="description" content="Por fuera, una piedra cualquiera. Por dentro, anillos de colores y a veces un hueco tapizado de cristales. Una geoda es una cápsula del tiempo: se llenó capa por capa durante miles de años.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 2 30 16 16 30 2 16z%27 fill=%27%231d6f73%27/%3E%3Cpath d=%27M16 2 20 17 2 16z%27 fill=%27%23fff%27 opacity=%27.35%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root {
+  --papel: #eef1ee;
+  --tinta: #1c2a2e;
+  --tinta2: #55656a;
+  --linea: #c8d1cf;
+  --ui: #1d6f73;
+  --alerta: #a8431b;
+  --blanco: #fbfcfb;
+  --display: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", sans-serif;
+  --texto: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta);
+  font-family: var(--texto); font-size: 17px; line-height: 1.55;
+}
+a { color: var(--ui); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--ui); outline-offset: 2px; }
+img, svg { max-width: 100%; display: block; }
+
+.barra {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  max-width: 1040px; margin: 0 auto; padding: 18px 20px 10px;
+}
+.barra a { text-decoration: none; font-weight: 600; }
+.barra .marca { font-family: var(--display); font-weight: 800; font-size: 1.25rem; color: var(--tinta); letter-spacing: -0.01em; }
+
+main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 64px; }
+
+/* ---------- La carta ---------- */
+.carta {
+  --a: #ccc; --b: #eee; --ink: #111;
+  position: relative; width: 100%; max-width: 380px; aspect-ratio: 5 / 7;
+  background: var(--a); color: var(--ink);
+  border-radius: 20px; padding: 16px 16px 14px 44px;
+  display: grid; grid-template-rows: auto 1fr auto auto; gap: 10px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 18px 30px -18px rgba(28,42,46,.55), 0 2px 0 rgba(28,42,46,.25);
+  overflow: hidden;
+}
+.carta::after { /* un único brillo al cargar */
+  content: ""; position: absolute; inset: -40% -60%;
+  background: linear-gradient(105deg, transparent 45%, rgba(255,255,255,.45) 50%, transparent 55%);
+  transform: translateX(-60%); animation: brillo 1.4s .25s ease-out 1 both; pointer-events: none;
+}
+@keyframes brillo { to { transform: translateX(60%); } }
+@media (prefers-reduced-motion: reduce) { .carta::after { animation: none; opacity: 0; } }
+
+/* Columna de dureza: escala de Mohs de 1 (abajo) a 10 (arriba) */
+.mohs {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 30px;
+  display: flex; flex-direction: column-reverse; padding: 12px 0 12px 8px; gap: 3px; margin: 0; list-style: none;
+}
+.mohs li { flex: 1; border-radius: 3px; border: 1.5px solid var(--ink); color: var(--ink); opacity: .3; font-size: 9px; font-weight: 800; line-height: 1; display: grid; place-items: center; }
+.mohs li.on { background: var(--ink); color: var(--a); opacity: .92; }
+.mohs li.medio { background: linear-gradient(to top, var(--ink) 50%, transparent 50%); opacity: .9; color: transparent; }
+
+.carta header { min-width: 0; }
+.carta .num { margin: 0; font-size: .78rem; font-weight: 600; opacity: .75; }
+.carta h1, .carta h2 {
+  margin: 2px 0 0; font-family: var(--display); font-weight: 800; letter-spacing: -0.02em;
+  font-size: clamp(1.55rem, 7.2vw, 2rem); line-height: 1.02; text-wrap: balance;
+}
+.carta .apodo { margin: 4px 0 0; font-size: .9rem; line-height: 1.25; opacity: .85; }
+.carta .arte {
+  background: var(--b); border-radius: 12px; border: 2px solid var(--ink);
+  display: grid; place-items: center; min-height: 0; overflow: hidden;
+}
+.carta .arte svg { width: 100%; height: 100%; }
+.carta .linea { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0; font-size: .86rem; }
+.carta .tipo { font-weight: 700; }
+.carta .formula { font-variant-numeric: tabular-nums; text-align: right; }
+.stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 6px 10px; margin: 0; padding-top: 9px; border-top: 2px solid var(--ink); }
+.stats div { min-width: 0; }
+.stats dt { font-size: .7rem; font-weight: 600; opacity: .75; }
+.stats dd { margin: 0; font-weight: 800; font-size: .98rem; white-space: nowrap; }
+.pips i { font-style: normal; opacity: .25; }
+.pips i.on { opacity: 1; }
+.rombos { display: inline-flex; gap: 4px; align-items: center; height: 1.4em; }
+.rombos i { width: 9px; height: 9px; transform: rotate(45deg); border: 1.5px solid currentColor; opacity: .3; }
+.rombos i.on { background: currentColor; opacity: 1; }
+
+/* ---------- Página de ficha ---------- */
+.ficha { display: grid; gap: 28px; }
+.ficha .carta { margin: 0 auto; }
+@media (min-width: 880px) {
+  .ficha { grid-template-columns: 380px 1fr; gap: 48px; align-items: start; }
+  .ficha .carta { position: sticky; top: 20px; }
+}
+.texto { max-width: 62ch; }
+.texto .bajada { font-size: 1.18rem; line-height: 1.45; margin: 0 0 8px; }
+.texto .pieza { color: var(--tinta2); margin: 0 0 6px; }
+.texto h2 { font-family: var(--display); font-weight: 700; font-size: 1.3rem; letter-spacing: -0.01em; margin: 30px 0 6px; }
+.texto p { margin: 0 0 10px; }
+.texto ul { margin: 0; padding-left: 1.1em; }
+.texto li { margin-bottom: 6px; }
+.nota { color: var(--tinta2); font-size: .9rem; }
+.escala { font-weight: 800; letter-spacing: .04em; margin-right: 8px; }
+
+.texto .paises { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.paises li { margin: 0; }
+.paises .fila { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+.paises .barra-p { height: 10px; border-radius: 5px; background: var(--linea); overflow: hidden; margin-top: 3px; }
+.paises .barra-p span { display: block; height: 100%; background: var(--ui); border-radius: 5px; }
+.paises small { color: var(--tinta2); font-size: .9rem; font-weight: 400; }
+
+.cuidado { border-left: 6px solid var(--ui); background: var(--blanco); padding: 12px 16px; border-radius: 0 10px 10px 0; }
+.cuidado.cuidado-si { border-color: var(--alerta); }
+.cuidado strong { display: block; }
+.probar { background: var(--tinta); color: var(--papel); padding: 16px 18px; border-radius: 12px; margin-top: 30px; }
+.probar h2 { margin-top: 0; color: inherit; }
+.probar p { margin: 0; }
+
+.vecinos { display: flex; justify-content: space-between; gap: 16px; margin-top: 36px; padding-top: 16px; border-top: 2px solid var(--linea); }
+.vecinos a { text-decoration: none; font-weight: 600; }
+
+/* ---------- Índice ---------- */
+.portada h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 9vw, 4rem); line-height: .98; letter-spacing: -0.03em; margin: 18px 0 10px; text-wrap: balance; }
+.portada p { max-width: 56ch; margin: 0 0 26px; font-size: 1.1rem; }
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.mini {
+  display: grid; gap: 6px; text-decoration: none; color: var(--ink); background: var(--a);
+  border-radius: 14px; padding: 10px; box-shadow: 0 2px 0 rgba(28,42,46,.25);
+}
+.mini .arte { background: var(--b); border: 2px solid var(--ink); border-radius: 9px; aspect-ratio: 3 / 2; overflow: hidden; }
+.mini .num { font-size: .72rem; font-weight: 600; opacity: .75; }
+.mini strong { font-family: var(--display); font-weight: 800; font-size: 1.05rem; line-height: 1.05; }
+.mini .pips { font-weight: 800; font-size: .85rem; }
+.pie { margin-top: 40px; color: var(--tinta2); font-size: .92rem; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+
+/* ---------- Formularios y Mi colección ---------- */
+.panel { background: var(--blanco); border: 2px solid var(--tinta); border-radius: 14px; padding: 18px; max-width: 520px; }
+.panel h2 { font-family: var(--display); margin: 0 0 8px; font-size: 1.3rem; }
+label { display: block; font-weight: 600; margin: 12px 0 4px; }
+input[type=text], input[type=email], input[type=password], input[type=url], textarea {
+  width: 100%; font: inherit; padding: 10px 12px; border: 2px solid var(--tinta); border-radius: 9px; background: #fff; color: var(--tinta);
+}
+button, .boton {
+  font: inherit; font-weight: 700; cursor: pointer; border: 2px solid var(--tinta); border-radius: 999px;
+  padding: 10px 18px; background: var(--tinta); color: var(--papel); text-decoration: none; display: inline-block;
+}
+button.sec, .boton.sec { background: transparent; color: var(--tinta); }
+button[disabled] { opacity: .5; cursor: wait; }
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.aviso { background: #fff4e8; border: 2px solid var(--alerta); border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+.oculto { display: none !important; }
+.candidatos { display: grid; gap: 10px; margin: 12px 0; padding: 0; list-style: none; }
+.candidatos li { border: 2px solid var(--linea); border-radius: 10px; padding: 10px 12px; background: #fff; }
+.candidatos button { margin-top: 8px; padding: 6px 14px; }
+.mios { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; margin-top: 16px; }
+.mio { background: var(--blanco); border: 2px solid var(--tinta); border-radius: 12px; overflow: hidden; }
+.mio img { aspect-ratio: 1; object-fit: cover; width: 100%; background: var(--linea); }
+.mio div { padding: 8px 10px 10px; }
+.mio strong { display: block; font-family: var(--display); }
+.mio small { color: var(--tinta2); }
+.vista-previa { max-width: 260px; border-radius: 10px; border: 2px solid var(--tinta); margin-top: 12px; }
+
+/* ---------- Etiquetas para imprimir ---------- */
+.hoja { display: flex; flex-wrap: wrap; gap: 0; margin-top: 18px; }
+.etq {
+  --a: #ddd; --ink: #111; background: #fff; color: #111; border: .2mm dashed #888;
+  display: flex; align-items: center; gap: 2mm; padding: 2mm; overflow: hidden; font-family: var(--texto); line-height: 1.15;
+}
+.etq svg { flex: none; }
+.etq .t { min-width: 0; }
+.etq b { display: block; font-family: var(--display); font-weight: 800; overflow-wrap: anywhere; }
+.etq .franja { align-self: stretch; width: 2.5mm; background: var(--a); border-radius: .8mm; flex: none; }
+.etq-caja { width: 50mm; height: 30mm; }
+.etq-caja b { font-size: 9pt; } .etq-caja span { font-size: 7pt; display: block; }
+.etq-frasco { width: 42mm; height: 17mm; }
+.etq-frasco b { font-size: 8pt; } .etq-frasco span { font-size: 6.5pt; display: block; }
+.etq-tapa { width: 95mm; height: 55mm; padding: 4mm; gap: 4mm; }
+.etq-tapa b { font-size: 17pt; line-height: 1; } .etq-tapa span { font-size: 9pt; display: block; margin-top: 2mm; }
+.grupo-etq h2 { font-family: var(--display); font-size: 1.2rem; margin: 28px 0 0; }
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body { background: #fff; font-size: 10pt; }
+  .barra, .no-imprimir, .pie { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .grupo-etq { break-inside: avoid; }
+  .grupo-etq h2 { font-size: 9pt; margin: 4mm 0 1mm; }
+  .etq { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<nav class="barra"><a class="marca" href="/litoteca/">Litoteca</a><a href="/litoteca/mi-coleccion/">Mi colección</a></nav>
+<main>
+<div class="ficha">
+<article class="carta" style="--a:#8fb4c9;--b:#dfeaf0;--ink:#14303d">
+<ol class="mohs" aria-label="Dureza 7 en la escala de Mohs, de 1 a 10"><li class="on">1</li><li class="on">2</li><li class="on">3</li><li class="on">4</li><li class="on">5</li><li class="on">6</li><li class="on">7</li><li>8</li><li>9</li><li>10</li></ol>
+<header>
+<p class="num">N.º 02 de 12</p>
+<h1>Geoda de ágata</h1>
+<p class="apodo">Una burbuja de lava rellena</p>
+</header>
+<div class="arte"><svg viewBox="0 0 300 200" role="img" aria-label="Geoda de ágata cortada, con bandas celestes y hueco con cristales" xmlns="http://www.w3.org/2000/svg"><ellipse cx="150" cy="176" rx="96" ry="9" fill="#000" opacity=".12"/><path d="M235.9,120.8 Q225.2,141.5 201.1,152.5 Q177.1,163.4 148.7,166.5 Q120.3,169.6 98.5,155.1 Q76.7,140.5 68.0,120.3 Q59.3,100.0 66.8,79.1 Q74.3,58.1 97.8,45.5 Q121.3,32.8 149.3,34.5 Q177.2,36.3 202.8,46.5 Q228.3,56.7 237.4,78.4 Q246.6,100.0 235.9,120.8Z" fill="#6b5a4c"/><path d="M229.3,119.0 Q219.7,138.0 196.6,146.1 Q173.5,154.2 147.3,160.5 Q121.1,166.7 104.1,150.5 Q87.0,134.3 76.5,117.2 Q65.9,100.0 71.9,80.4 Q78.0,60.8 102.0,52.8 Q126.1,44.8 151.7,40.9 Q177.3,37.0 197.4,50.1 Q217.6,63.2 228.2,81.6 Q238.8,100.0 229.3,119.0Z" fill="#e9edf0"/><path d="M219.6,116.9 Q212.2,133.7 191.8,141.4 Q171.3,149.0 148.0,153.8 Q124.6,158.5 108.8,144.7 Q93.1,130.9 84.6,115.4 Q76.0,100.0 80.0,82.1 Q83.9,64.2 106.8,58.6 Q129.6,53.1 152.4,47.6 Q175.2,42.0 192.5,54.8 Q209.8,67.6 218.5,83.8 Q227.1,100.0 219.6,116.9Z" fill="#7fa6bd"/><path d="M209.6,114.0 Q201.7,127.9 186.2,137.5 Q170.6,147.0 149.9,147.3 Q129.2,147.5 113.6,137.8 Q97.9,128.1 91.1,114.0 Q84.2,100.0 89.1,84.9 Q94.1,69.9 112.6,63.3 Q131.1,56.8 151.3,53.8 Q171.6,50.7 187.5,60.9 Q203.4,71.2 210.5,85.6 Q217.5,100.0 209.6,114.0Z" fill="#c9d9e2"/><path d="M200.7,111.1 Q191.5,122.2 180.4,132.9 Q169.2,143.6 151.2,141.0 Q133.1,138.3 119.0,131.2 Q104.9,124.2 97.4,112.1 Q89.9,100.0 98.0,88.2 Q106.1,76.5 119.1,68.0 Q132.1,59.5 150.0,59.5 Q167.9,59.4 181.6,67.6 Q195.3,75.7 202.6,87.9 Q209.9,100.0 200.7,111.1Z" fill="#5f8aa3"/><path d="M191.8,108.9 Q184.0,117.9 175.0,126.7 Q166.0,135.6 151.0,133.3 Q136.1,131.0 124.9,125.1 Q113.6,119.1 105.8,109.6 Q98.0,100.0 107.1,91.1 Q116.2,82.3 125.4,74.0 Q134.6,65.7 149.7,66.4 Q164.7,67.2 175.0,74.3 Q185.3,81.4 192.5,90.7 Q199.7,100.0 191.8,108.9Z" fill="#eef2f4"/><path d="M183.0,107.4 Q179.0,114.8 170.5,120.3 Q161.9,125.8 150.4,125.0 Q138.8,124.3 129.9,119.5 Q121.1,114.8 115.5,107.4 Q110.0,100.0 116.4,93.1 Q122.8,86.1 130.4,80.1 Q138.0,74.1 149.9,74.3 Q161.8,74.5 169.4,80.4 Q177.0,86.2 182.0,93.1 Q187.0,100.0 183.0,107.4Z" fill="#9bbccd"/><path d="M173.2,104.5 Q168.8,108.9 163.8,113.4 Q158.8,117.8 150.6,116.7 Q142.3,115.5 136.1,112.5 Q129.9,109.6 125.6,104.8 Q121.3,100.0 126.3,95.6 Q131.3,91.1 136.4,87.0 Q141.5,82.8 149.8,83.2 Q158.1,83.6 163.8,87.2 Q169.5,90.7 173.5,95.4 Q177.5,100.0 173.2,104.5Z" fill="#22313a"/><polygon points="169,100 179,100 162,100" fill="#fff" opacity=".8" transform="rotate(90 174 100)"/><polygon points="163.38506663485546,109.64181414529808 173.38506663485546,109.64181414529808 159.19253331742775,104.49951326780578" fill="#fff" opacity=".8" transform="rotate(130 168.38506663485546 109.64181414529808)"/><polygon points="149.16755626400632,114.77211629518312 159.16755626400632,114.77211629518312 152.08377813200318,106.89365427108545" fill="#fff" opacity=".8" transform="rotate(170 154.16755626400632 114.77211629518312)"/><polygon points="133,112.99038105676658 143,112.99038105676658 144,106.06217782649107" fill="#fff" opacity=".8" transform="rotate(210 138 112.99038105676658)"/><polygon points="122.4473771011382,105.13030214988504 132.44737710113822,105.13030214988504 138.7236885505691,102.39414100327969" fill="#fff" opacity=".8" transform="rotate(250 127.4473771011382 105.13030214988504)"/><polygon points="122.4473771011382,94.86969785011497 132.44737710113822,94.86969785011497 138.7236885505691,97.60585899672031" fill="#fff" opacity=".8" transform="rotate(290 127.4473771011382 94.86969785011497)"/><polygon points="133,87.00961894323342 143,87.00961894323342 144,93.93782217350893" fill="#fff" opacity=".8" transform="rotate(330 138 87.00961894323342)"/><polygon points="149.16755626400632,85.22788370481688 159.16755626400632,85.22788370481688 152.08377813200315,93.10634572891455" fill="#fff" opacity=".8" transform="rotate(370 154.16755626400632 85.22788370481688)"/><polygon points="163.38506663485546,90.3581858547019 173.38506663485546,90.3581858547019 159.19253331742775,95.50048673219422" fill="#fff" opacity=".8" transform="rotate(410 168.38506663485546 90.3581858547019)"/></svg></div>
+<p class="linea"><span class="tipo">Mineral</span><span class="formula">SiO₂</span></p>
+<dl class="stats">
+<div><dt>Valor</dt><dd><span class="pips" aria-label="1 de 5"><i class="on">$</i><i>$</i><i>$</i><i>$</i><i>$</i></span></dd></div>
+<div><dt>Abundancia</dt><dd><span class="rombos" aria-label="4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></dd></div>
+<div><dt>Dureza</dt><dd>7</dd></div>
+<div><dt>Cuidado</dt><dd>Segura</dd></div>
+</dl>
+</article>
+<div class="texto">
+<p class="bajada">Por fuera, una piedra cualquiera. Por dentro, anillos de colores y a veces un hueco tapizado de cristales. Una geoda es una cápsula del tiempo: se llenó capa por capa durante miles de años.</p>
+<p class="pieza">Tu pieza mide 2,5 cm y pesa 4,7 g.</p>
+<h2>De qué está hecha</h2><p>Dióxido de silicio, lo mismo que el cuarzo y la arena. La diferencia es el tamaño: en el ágata los cristales son tan chiquitos que no se ven ni con lupa, y se apilan en bandas. Los colores vienen de pequeñas cantidades de hierro, manganeso y otros elementos.</p><p class="nota">Cuarzo microcristalino (calcedonia). Fórmula: SiO₂</p>
+<h2>Cómo se forma</h2><p>Cuando la lava se enfría quedan burbujas de gas atrapadas, como en una gaseosa congelada. Mucho después, agua cargada de sílice se filtra por la roca y va dejando capas finísimas en las paredes de la burbuja. Si el agua se acaba antes de llenarla, queda un hueco donde crecen cristales de cuarzo.</p>
+<h2>Cómo se extrae</h2><p>Se sacan de canteras de basalto, a cielo abierto o en túneles. Los mineros reconocen las geodas porque son bochas redondeadas más duras que la roca que las rodea. Después se cortan al medio con sierras de disco diamantado y se pulen.</p>
+<h2>Dónde se encuentra</h2><p class="nota">Principales zonas de extracción</p><ul class="paises"><li><div class="fila"><span>Brasil</span></div><small>Rio Grande do Sul: el mayor productor del mundo</small></li><li><div class="fila"><span>Uruguay</span></div><small>Artigas: ágatas y amatistas de la misma colada de lava</small></li><li><div class="fila"><span>México</span></div><small>Chihuahua: ágatas de colores muy vivos</small></li><li><div class="fila"><span>Marruecos</span></div><small>Geodas del Atlas</small></li><li><div class="fila"><span>Argentina</span></div><small>Misiones y la Patagonia tienen ágatas propias</small></li></ul><p class="nota">No hay estadística oficial por país para el ágata.</p>
+<h2>Cuánto vale</h2><p><span class="escala"><span class="pips" aria-label="1 de 5"><i class="on">$</i><i>$</i><i>$</i><i>$</i><i>$</i></span></span>Muy accesible. De las piedras más accesibles. El precio sube con el tamaño, con bandas muy marcadas o con un hueco lleno de cristales.</p>
+<h2>Qué tan común es</h2><p><span class="escala"><span class="rombos" aria-label="4 de 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></span> Común. Común en regiones que tuvieron grandes derrames de lava, como el sur de Brasil, Uruguay y el noreste argentino.</p>
+<h2>Para qué se usa</h2><ul><li>Adornos, sujetalibros y joyería desde hace más de 3.000 años.</li><li>Morteros de laboratorio: es tan dura y lisa que no contamina lo que se muele.</li><li>Piezas de precisión: apoyos de balanzas y de instrumentos antiguos.</li></ul>
+<h2>Datos curiosos</h2><ul><li>Cada banda es una etapa distinta: contarlas es como contar los anillos de un árbol, aunque no equivalen a años.</li><li>Muchas ágatas azul eléctrico, rosa fuerte o verde brillante que se venden están teñidas. Las naturales suelen ser grises, blancas, celestes suaves, marrones o rojizas.</li><li>Hay geodas con agua atrapada adentro desde que se formaron. Se llaman enhydros y al moverlas se ve la burbuja.</li></ul>
+<h2>Textura y colores</h2><p>Áspera y opaca por fuera, como cáscara. Por dentro, lisa como vidrio si está pulida, o con cristalitos que raspan. Bandas grises, blancas y celestes.</p>
+<h2>Dureza</h2><p>7 en la escala de Mohs, que va de 1 (talco, se raya con la uña) a 10 (diamante). La columna a la izquierda de la carta la muestra.</p>
+<h2>Toxicidad y cuidados</h2><div class="cuidado "><strong>Segura</strong>Se puede tocar y lavar sin problema. El único riesgo aparece al cortarla o lijarla: el polvo de sílice no se debe respirar.</div>
+<section class="probar"><h2>Probalo vos</h2><p>Iluminala desde atrás con la linterna del celular en un cuarto oscuro. Las bandas más finas dejan pasar la luz y aparecen dibujos que a simple vista no se ven.</p></section>
+<nav class="vecinos" aria-label="Otras piezas"><a href="/litoteca/m/pirita-cubica/">Anterior: Pirita cúbica</a><a href="/litoteca/m/fluorita-octaedrica/">Siguiente: Fluorita octaédrica</a></nav>
+</div>
+</div>
+</main>
+
+</body>
+</html>
