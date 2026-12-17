@@ -98,7 +98,7 @@ minerales.forEach((m, i) => {
 ${carta(m)}
 <div class="texto">
 <p class="bajada">${esc(m.descripcion)}</p>
-<p class="pieza">Tu pieza mide ${esc(m.pieza.largo)} y pesa ${esc(m.pieza.peso)}${m.pieza.frasco ? ". Va guardada en su frasquito" : ""}.</p>
+<p class="pieza">Tu pieza mide ${esc(m.pieza.largo)} y pesa ${esc(m.pieza.peso)}${m.pieza.frasco ? ". Va guardada en su propio estuche" : ""}.</p>
 <h2>De qué está hecha</h2><p>${esc(m.composicion)}</p><p class="nota">${esc(m.familia)}. Fórmula: ${esc(m.formula)}</p>
 <h2>Cómo se forma</h2><p>${esc(m.formacion)}</p>
 <h2>Cómo se extrae</h2><p>${esc(m.extraccion)}</p>
@@ -146,7 +146,7 @@ escribir(
   "etiquetas/index.html",
   pagina({
     titulo: `Etiquetas | ${col.marca}`,
-    desc: "Etiquetas con código QR para la caja y los frasquitos.",
+    desc: "Etiquetas con código QR para la caja y los estuches.",
     cuerpo: `<section class="no-imprimir">
 <div class="portada"><h1>Etiquetas con QR</h1><p>Cada código lleva a la ficha de su pieza. Imprimí en papel autoadhesivo A4, al 100 % de escala (sin “ajustar a la página”), y recortá por la línea punteada.</p></div>
 <div class="panel"><label for="base">Dirección del sitio que van a abrir los QR</label><input id="base" type="url" inputmode="url" placeholder="https://tu-sitio.vercel.app"><p class="nota">Tiene que ser la dirección definitiva: una vez impresas, las etiquetas no se pueden cambiar.</p><div class="acciones"><button id="imprimir">Imprimir etiquetas</button></div></div>
@@ -176,7 +176,7 @@ function dibujar() {
   document.getElementById("hojas").innerHTML =
     '<section class="grupo-etq"><h2>Tapa de la caja (95 × 55 mm)</h2><div class="hoja">' + tapa + "</div></section>" +
     '<section class="grupo-etq"><h2>Casilleros de la caja (50 × 30 mm)</h2><div class="hoja">' + caja + "</div></section>" +
-    '<section class="grupo-etq"><h2>Frasquitos (42 × 17 mm)</h2><div class="hoja">' + frascos + "</div></section>";
+    '<section class="grupo-etq"><h2>Frasquitos o cajitas (42 × 17 mm)</h2><div class="hoja">' + frascos + "</div></section>";
 }
 base.addEventListener("input", dibujar);
 document.getElementById("imprimir").addEventListener("click", () => window.print());

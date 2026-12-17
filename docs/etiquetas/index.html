@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Etiquetas | Litoteca</title>
-<meta name="description" content="Etiquetas con código QR para la caja y los frasquitos.">
+<meta name="description" content="Etiquetas con código QR para la caja y los estuches.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 2 30 16 16 30 2 16z%27 fill=%27%231d6f73%27/%3E%3Cpath d=%27M16 2 20 17 2 16z%27 fill=%27%23fff%27 opacity=%27.35%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -227,7 +227,7 @@ function dibujar() {
   document.getElementById("hojas").innerHTML =
     '<section class="grupo-etq"><h2>Tapa de la caja (95 × 55 mm)</h2><div class="hoja">' + tapa + "</div></section>" +
     '<section class="grupo-etq"><h2>Casilleros de la caja (50 × 30 mm)</h2><div class="hoja">' + caja + "</div></section>" +
-    '<section class="grupo-etq"><h2>Frasquitos (42 × 17 mm)</h2><div class="hoja">' + frascos + "</div></section>";
+    '<section class="grupo-etq"><h2>Frasquitos o cajitas (42 × 17 mm)</h2><div class="hoja">' + frascos + "</div></section>";
 }
 base.addEventListener("input", dibujar);
 document.getElementById("imprimir").addEventListener("click", () => window.print());

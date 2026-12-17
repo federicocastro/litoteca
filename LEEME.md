@@ -15,6 +15,13 @@ Cartas coleccionables de minerales y rocas. Cada pieza tiene una ficha a la que 
 | `supabase/schema.sql` | Tablas, reglas de seguridad por fila y bucket de fotos. |
 | `supabase/functions/identificar/` | Edge Function que consulta a la IA. |
 
+## Dónde está publicado
+
+- Sitio: https://federicocastro.github.io/litoteca/
+- Se publica con GitHub Pages desde la carpeta `docs/` de la rama `main`.
+- Para actualizarlo: `npm run pages` (regenera `docs/`), commit y push. En un par de minutos queda en línea.
+- La carpeta bajo la que se sirve (`/litoteca`) está en `data/coleccion.json`, campo `base`. Para un dominio propio o Vercel, dejalo en `""`.
+
 ## Probarlo en tu máquina
 
 ```
