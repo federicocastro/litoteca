@@ -48,7 +48,9 @@ main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 64px; }
   display: grid; grid-template-rows: auto 1fr auto auto; gap: 10px;
   box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 18px 30px -18px rgba(28,42,46,.55), 0 2px 0 rgba(28,42,46,.25);
   overflow: hidden;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out;
 }
+.carta.viva { transition: none; }
 .carta::after { /* un único brillo al cargar */
   content: ""; position: absolute; inset: -40% -60%;
   background: linear-gradient(105deg, transparent 45%, rgba(255,255,255,.45) 50%, transparent 55%);
@@ -74,7 +76,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 64px; }
 }
 .carta .apodo { margin: 4px 0 0; font-size: .9rem; line-height: 1.25; opacity: .85; }
 .carta .arte {
-  background: var(--b); border-radius: 12px; border: 2px solid var(--ink);
+  position: relative; background: #0e131b; border-radius: 12px; border: 2px solid var(--ink);
   display: grid; place-items: center; min-height: 0; overflow: hidden;
 }
 .carta .arte svg { width: 100%; height: 100%; }
@@ -133,7 +135,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 64px; }
   display: grid; gap: 6px; text-decoration: none; color: var(--ink); background: var(--a);
   border-radius: 14px; padding: 10px; box-shadow: 0 2px 0 rgba(28,42,46,.25);
 }
-.mini .arte { background: var(--b); border: 2px solid var(--ink); border-radius: 9px; aspect-ratio: 3 / 2; overflow: hidden; }
+.mini .arte { position: relative; background: #0e131b; border: 2px solid var(--ink); border-radius: 9px; aspect-ratio: 3 / 2; overflow: hidden; }
 .mini .num { font-size: .72rem; font-weight: 600; opacity: .75; }
 .mini strong { font-family: var(--display); font-weight: 800; font-size: 1.05rem; line-height: 1.05; }
 .mini .pips { font-weight: 800; font-size: .85rem; }
@@ -195,20 +197,111 @@ button[disabled] { opacity: .5; cursor: wait; }
   .grupo-etq h2 { font-size: 9pt; margin: 4mm 0 1mm; }
   .etq { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ---------- Rareza, brillo holográfico y piezas por conseguir ---------- */
+.sello {
+  position: absolute; top: 8px; right: 8px; padding: 3px 10px; border-radius: 999px;
+  background: rgba(14,19,27,.78); color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .01em;
+  border: 1.5px solid rgba(255,255,255,.55);
+}
+.r3 .sello { background: #1d4ed8; border-color: #bcd0ff; }
+.r4 .sello { background: linear-gradient(100deg, #f7c948, #f2994a 45%, #f7c948); color: #3a2203; border-color: #fff3c4; }
+.carta.r3::before, .carta.r4::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: color-dodge; opacity: .5;
+  background: linear-gradient(115deg, transparent 18%, rgba(255,60,140,.5) 34%, rgba(60,210,255,.5) 50%, rgba(255,230,80,.5) 66%, transparent 82%);
+  background-size: 260% 260%; background-position: var(--mx, 50%) var(--my, 50%);
+  animation: foil 7s ease-in-out infinite alternate;
+}
+.carta.r4::before { opacity: .7; }
+.carta.viva::before { animation: none; }
+@keyframes foil { from { background-position: 0% 30%; } to { background-position: 100% 70%; } }
+.arte .destellos { transform-origin: center; animation: titilar 2.6s ease-in-out infinite alternate; }
+@keyframes titilar { from { opacity: .35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .carta { transform: none; }
+  .carta.r3::before, .carta.r4::before, .arte .destellos { animation: none; }
+}
+.incognita {
+  display: none; position: absolute; inset: 0; place-items: center; color: #fff; opacity: .9;
+  font-family: var(--display); font-weight: 800; font-size: 5rem; line-height: 1; text-shadow: 0 2px 0 rgba(0,0,0,.4);
+}
+.falta .pieza { filter: brightness(0); opacity: .6; }
+.falta .destellos { display: none; }
+.falta .incognita { display: grid; }
+.falta .arte { border-style: dashed; }
+.mini.falta { filter: saturate(.35); }
+.mini .incognita { font-size: 2.4rem; }
+.carta.festejo { animation: festejo .9s ease-out 1; }
+@keyframes festejo {
+  0% { transform: perspective(900px) scale(.92) rotateY(-18deg); filter: brightness(2.2); }
+  55% { transform: perspective(900px) scale(1.06) rotateY(6deg); filter: brightness(1.25); }
+  100% { transform: perspective(900px) scale(1) rotateY(0); filter: none; }
+}
+.mision { background: var(--blanco); border: 2px dashed var(--tinta); border-radius: 14px; padding: 14px 18px 16px; margin: 14px 0 6px; }
+.mision h2 { margin-top: 0; }
+.mision .si-tengo, .mision.lograda .si-falta { display: none; }
+.mision.lograda .si-tengo { display: revert; }
+.mision.lograda { border-style: solid; border-color: var(--ui); }
+.titulo-seccion { font-family: var(--display); margin-top: 34px; }
+
+/* ---------- Portada: progreso, escalera de Mohs y filas de la caja ---------- */
+.progreso { max-width: 420px; margin: 0 0 8px; }
+.progreso p { margin: 6px 0 0; font-size: 1rem; }
+.progreso strong { font-family: var(--display); font-size: 1.5rem; }
+.progreso-barra { height: 14px; border-radius: 7px; background: var(--linea); overflow: hidden; border: 2px solid var(--tinta); }
+.progreso-barra span { display: block; height: 100%; background: var(--ui); transition: width .5s; }
+.mohs-mision { margin: 30px 0 8px; }
+.mohs-mision h2, .fila-caja h2 { font-family: var(--display); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.01em; margin: 0 0 6px; }
+.mohs-mision p { max-width: 62ch; margin: 0 0 14px; }
+.escalera { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; align-items: end; max-width: 760px; }
+.escalera li { margin: 0; }
+.escalera a, .escalera li > span {
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; text-decoration: none;
+  background: var(--tinta); color: var(--papel); border-radius: 6px 6px 0 0; padding: 6px 2px; text-align: center; overflow: hidden;
+}
+.escalera b { font-family: var(--display); font-size: 1.15rem; line-height: 1; }
+.escalera a span, .escalera li > span span { font-size: .62rem; line-height: 1.1; overflow-wrap: anywhere; }
+.escalera li:nth-child(1) > * { height: 44px; } .escalera li:nth-child(2) > * { height: 54px; } .escalera li:nth-child(3) > * { height: 64px; }
+.escalera li:nth-child(4) > * { height: 74px; } .escalera li:nth-child(5) > * { height: 84px; } .escalera li:nth-child(6) > * { height: 94px; }
+.escalera li:nth-child(7) > * { height: 104px; } .escalera li:nth-child(8) > * { height: 114px; } .escalera li:nth-child(9) > * { height: 124px; }
+.escalera li:nth-child(10) > * { height: 134px; }
+.escalera li.falta a { background: transparent; color: var(--tinta); border: 2px dashed var(--tinta); border-bottom: 0; }
+.escalera li.imposible > span { background: transparent; color: var(--tinta2); border: 2px dotted var(--tinta2); border-bottom: 0; }
+.fila-caja { margin-top: 34px; }
+.fila-caja .grilla { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.mini .num em { font-style: normal; font-weight: 800; float: right; }
+
+/* ---------- Sticker de celda (40 × 24 mm) ---------- */
+.etq-celda { width: 40mm; height: 24mm; padding: 1.5mm; gap: 1.5mm; justify-content: space-between; border-left: 2mm solid var(--a); }
+.etq-celda .izq { display: flex; flex-direction: column; gap: 1mm; min-width: 0; flex: 1; }
+.etq-celda .fig { position: relative; width: 19mm; height: 12.6mm; border-radius: 1.2mm; overflow: hidden; background: #0e131b; }
+.etq-celda .fig svg { width: 100%; height: 100%; }
+.etq-celda .incognita { font-size: 9mm; }
+.etq-celda b { font-size: 6.2pt; line-height: 1.02; }
+.etq-celda .t span { font-size: 5pt; display: block; }
+.etq-celda.falta { border-style: dashed; border-left-style: solid; border-left-color: #999; }
+.etq-celda.falta .fig { filter: grayscale(1); }
+
+/* Escenario de la ilustración: resplandor del color de la pieza sobre fondo oscuro */
+.carta .arte, .mini .arte, .etq-celda .fig {
+  background: radial-gradient(circle at 50% 52%, color-mix(in srgb, var(--a) 78%, #fff) 0%, color-mix(in srgb, var(--a) 55%, #0e131b) 38%, #0e131b 100%);
+}
+.arte svg, .fig svg { overflow: visible; }
+.falta .rayos { opacity: .5; }
 </style>
 </head>
 <body>
-<nav class="barra"><a class="marca" href="/litoteca/">Litoteca</a><a href="/litoteca/mi-coleccion/">Mi colección</a></nav>
+<nav class="barra"><a class="marca" href="/litoteca/">Litoteca</a><a href="/litoteca/mi-coleccion/">Mis hallazgos</a></nav>
 <main>
 <div class="ficha">
-<article class="carta" style="--a:#5d6166;--b:#e3e5e7;--ink:#101214">
+<article class="carta r2" data-slug="obsidiana-nevada" style="--a:#5d6166;--b:#e3e5e7;--ink:#101214">
 <ol class="mohs" aria-label="Dureza 5,5 en la escala de Mohs, de 1 a 10"><li class="on">1</li><li class="on">2</li><li class="on">3</li><li class="on">4</li><li class="on">5</li><li class="medio">6</li><li>7</li><li>8</li><li>9</li><li>10</li></ol>
 <header>
-<p class="num">N.º 08 de 12</p>
+<p class="num">N.º 23 de 25</p>
 <h1>Obsidiana nevada</h1>
 <p class="apodo">Vidrio de volcán con copos</p>
 </header>
-<div class="arte"><svg viewBox="0 0 300 200" role="img" aria-label="Trozo negro de obsidiana con copos grises" xmlns="http://www.w3.org/2000/svg"><ellipse cx="150" cy="176" rx="96" ry="9" fill="#000" opacity=".12"/><defs><clipPath id="cobsidiananevadac"><polygon points="62,128 84,58 150,30 222,52 246,112 208,160 118,166"/></clipPath></defs><polygon points="62,128 84,58 150,30 222,52 246,112 208,160 118,166" fill="#15181b"/><g clip-path="url(#cobsidiananevadac)"><circle cx="119.2" cy="84.0" r="5.9" fill="#d9dde0" opacity=".9"/><circle cx="116.4" cy="89.1" r="6.4" fill="#d9dde0" opacity=".9"/><circle cx="110.4" cy="90.3" r="7.0" fill="#d9dde0" opacity=".9"/><circle cx="105.5" cy="86.8" r="7.6" fill="#d9dde0" opacity=".9"/><circle cx="105.6" cy="81.1" r="8.2" fill="#d9dde0" opacity=".9"/><circle cx="110.5" cy="77.6" r="8.8" fill="#d9dde0" opacity=".9"/><circle cx="116.5" cy="79.0" r="9.4" fill="#d9dde0" opacity=".9"/><circle cx="171.0" cy="68.2" r="7.7" fill="#d9dde0" opacity=".9"/><circle cx="166.2" cy="68.7" r="8.1" fill="#d9dde0" opacity=".9"/><circle cx="162.8" cy="65.7" r="8.6" fill="#d9dde0" opacity=".9"/><circle cx="163.3" cy="61.4" r="4.5" fill="#d9dde0" opacity=".9"/><circle cx="167.4" cy="59.0" r="5.0" fill="#d9dde0" opacity=".9"/><circle cx="171.9" cy="60.5" r="5.4" fill="#d9dde0" opacity=".9"/><circle cx="173.5" cy="64.6" r="5.9" fill="#d9dde0" opacity=".9"/><circle cx="194.8" cy="118.4" r="8.8" fill="#d9dde0" opacity=".9"/><circle cx="190.5" cy="113.7" r="9.5" fill="#d9dde0" opacity=".9"/><circle cx="191.9" cy="107.7" r="10.1" fill="#d9dde0" opacity=".9"/><circle cx="197.9" cy="105.0" r="10.8" fill="#d9dde0" opacity=".9"/><circle cx="204.0" cy="107.6" r="11.4" fill="#d9dde0" opacity=".9"/><circle cx="205.5" cy="113.5" r="12.0" fill="#d9dde0" opacity=".9"/><circle cx="201.4" cy="118.3" r="6.3" fill="#d9dde0" opacity=".9"/><circle cx="134.0" cy="128.8" r="5.5" fill="#d9dde0" opacity=".9"/><circle cx="135.6" cy="124.2" r="6.0" fill="#d9dde0" opacity=".9"/><circle cx="140.5" cy="122.5" r="6.5" fill="#d9dde0" opacity=".9"/><circle cx="145.1" cy="125.0" r="7.0" fill="#d9dde0" opacity=".9"/><circle cx="145.7" cy="129.7" r="7.4" fill="#d9dde0" opacity=".9"/><circle cx="142.1" cy="133.2" r="7.9" fill="#d9dde0" opacity=".9"/><circle cx="136.9" cy="132.7" r="8.4" fill="#d9dde0" opacity=".9"/><circle cx="93.5" cy="121.4" r="5.7" fill="#d9dde0" opacity=".9"/><circle cx="96.7" cy="120.6" r="6.0" fill="#d9dde0" opacity=".9"/><circle cx="99.4" cy="122.4" r="3.1" fill="#d9dde0" opacity=".9"/><circle cx="99.5" cy="125.4" r="3.5" fill="#d9dde0" opacity=".9"/><circle cx="97.0" cy="127.4" r="3.8" fill="#d9dde0" opacity=".9"/><circle cx="93.7" cy="126.8" r="4.1" fill="#d9dde0" opacity=".9"/><circle cx="92.2" cy="124.1" r="4.4" fill="#d9dde0" opacity=".9"/><circle cx="179.1" cy="142.6" r="4.7" fill="#d9dde0" opacity=".9"/><circle cx="181.6" cy="144.7" r="5.1" fill="#d9dde0" opacity=".9"/><circle cx="181.3" cy="147.7" r="5.4" fill="#d9dde0" opacity=".9"/><circle cx="178.6" cy="149.5" r="5.7" fill="#d9dde0" opacity=".9"/><circle cx="175.4" cy="148.6" r="6.0" fill="#d9dde0" opacity=".9"/><circle cx="174.2" cy="145.7" r="3.1" fill="#d9dde0" opacity=".9"/><circle cx="175.8" cy="143.1" r="3.5" fill="#d9dde0" opacity=".9"/><circle cx="225.2" cy="83.2" r="3.2" fill="#d9dde0" opacity=".9"/><circle cx="224.7" cy="85.7" r="3.5" fill="#d9dde0" opacity=".9"/><circle cx="222.2" cy="87.0" r="3.8" fill="#d9dde0" opacity=".9"/><circle cx="219.5" cy="86.0" r="4.1" fill="#d9dde0" opacity=".9"/><circle cx="218.8" cy="83.5" r="4.3" fill="#d9dde0" opacity=".9"/><circle cx="220.4" cy="81.4" r="4.6" fill="#d9dde0" opacity=".9"/><circle cx="223.3" cy="81.2" r="4.9" fill="#d9dde0" opacity=".9"/><circle cx="138.5" cy="58.0" r="5.2" fill="#d9dde0" opacity=".9"/><circle cx="135.8" cy="59.0" r="2.7" fill="#d9dde0" opacity=".9"/><circle cx="133.3" cy="57.8" r="3.0" fill="#d9dde0" opacity=".9"/><circle cx="132.8" cy="55.2" r="3.2" fill="#d9dde0" opacity=".9"/><circle cx="134.7" cy="53.2" r="3.5" fill="#d9dde0" opacity=".9"/><circle cx="137.6" cy="53.4" r="3.8" fill="#d9dde0" opacity=".9"/><circle cx="139.3" cy="55.5" r="4.1" fill="#d9dde0" opacity=".9"/><polygon points="84,58 150,30 222,52 150,70" fill="#fff" opacity=".12"/><path d="M62,128 Q110,112 118,166M246,112 Q214,118 208,160" stroke="#fff" stroke-width="1.2" opacity=".3" fill="none"/></g><polygon points="62,128 84,58 150,30 222,52 246,112 208,160 118,166" fill="none" stroke="#000" stroke-width="1.5"/></svg></div>
+<div class="arte"><svg viewBox="0 0 300 200" overflow="visible" role="img" aria-label="Trozo negro de obsidiana con copos grises" xmlns="http://www.w3.org/2000/svg"><g class="rayos"><polygon points="150,104 409,86 409,122" fill="#fff" opacity=".07"/><polygon points="150,104 392,200 376,233" fill="#fff" opacity=".07"/><polygon points="150,104 326,295 298,318" fill="#fff" opacity=".07"/><polygon points="150,104 225,353 190,361" fill="#fff" opacity=".07"/><polygon points="150,104 110,361 75,353" fill="#fff" opacity=".07"/><polygon points="150,104 2,318 -26,295" fill="#fff" opacity=".07"/><polygon points="150,104 -76,233 -92,200" fill="#fff" opacity=".07"/><polygon points="150,104 -109,122 -109,86" fill="#fff" opacity=".07"/><polygon points="150,104 -92,8 -76,-25" fill="#fff" opacity=".07"/><polygon points="150,104 -26,-87 2,-110" fill="#fff" opacity=".07"/><polygon points="150,104 75,-145 110,-153" fill="#fff" opacity=".07"/><polygon points="150,104 190,-153 225,-145" fill="#fff" opacity=".07"/><polygon points="150,104 298,-110 326,-87" fill="#fff" opacity=".07"/><polygon points="150,104 376,-25 392,8" fill="#fff" opacity=".07"/></g><ellipse cx="150" cy="180" rx="100" ry="9" fill="#000" opacity=".35"/><g class="pieza" transform="translate(150 100) scale(1.08) translate(-150 -102)"><defs><clipPath id="cobsidiananevadac"><polygon points="62,128 84,58 150,30 222,52 246,112 208,160 118,166"/></clipPath></defs><polygon points="62,128 84,58 150,30 222,52 246,112 208,160 118,166" fill="#15181b"/><g clip-path="url(#cobsidiananevadac)"><circle cx="119.2" cy="84.0" r="5.9" fill="#d9dde0" opacity=".9"/><circle cx="116.4" cy="89.1" r="6.4" fill="#d9dde0" opacity=".9"/><circle cx="110.4" cy="90.3" r="7.0" fill="#d9dde0" opacity=".9"/><circle cx="105.5" cy="86.8" r="7.6" fill="#d9dde0" opacity=".9"/><circle cx="105.6" cy="81.1" r="8.2" fill="#d9dde0" opacity=".9"/><circle cx="110.5" cy="77.6" r="8.8" fill="#d9dde0" opacity=".9"/><circle cx="116.5" cy="79.0" r="9.4" fill="#d9dde0" opacity=".9"/><circle cx="171.0" cy="68.2" r="7.7" fill="#d9dde0" opacity=".9"/><circle cx="166.2" cy="68.7" r="8.1" fill="#d9dde0" opacity=".9"/><circle cx="162.8" cy="65.7" r="8.6" fill="#d9dde0" opacity=".9"/><circle cx="163.3" cy="61.4" r="4.5" fill="#d9dde0" opacity=".9"/><circle cx="167.4" cy="59.0" r="5.0" fill="#d9dde0" opacity=".9"/><circle cx="171.9" cy="60.5" r="5.4" fill="#d9dde0" opacity=".9"/><circle cx="173.5" cy="64.6" r="5.9" fill="#d9dde0" opacity=".9"/><circle cx="194.8" cy="118.4" r="8.8" fill="#d9dde0" opacity=".9"/><circle cx="190.5" cy="113.7" r="9.5" fill="#d9dde0" opacity=".9"/><circle cx="191.9" cy="107.7" r="10.1" fill="#d9dde0" opacity=".9"/><circle cx="197.9" cy="105.0" r="10.8" fill="#d9dde0" opacity=".9"/><circle cx="204.0" cy="107.6" r="11.4" fill="#d9dde0" opacity=".9"/><circle cx="205.5" cy="113.5" r="12.0" fill="#d9dde0" opacity=".9"/><circle cx="201.4" cy="118.3" r="6.3" fill="#d9dde0" opacity=".9"/><circle cx="134.0" cy="128.8" r="5.5" fill="#d9dde0" opacity=".9"/><circle cx="135.6" cy="124.2" r="6.0" fill="#d9dde0" opacity=".9"/><circle cx="140.5" cy="122.5" r="6.5" fill="#d9dde0" opacity=".9"/><circle cx="145.1" cy="125.0" r="7.0" fill="#d9dde0" opacity=".9"/><circle cx="145.7" cy="129.7" r="7.4" fill="#d9dde0" opacity=".9"/><circle cx="142.1" cy="133.2" r="7.9" fill="#d9dde0" opacity=".9"/><circle cx="136.9" cy="132.7" r="8.4" fill="#d9dde0" opacity=".9"/><circle cx="93.5" cy="121.4" r="5.7" fill="#d9dde0" opacity=".9"/><circle cx="96.7" cy="120.6" r="6.0" fill="#d9dde0" opacity=".9"/><circle cx="99.4" cy="122.4" r="3.1" fill="#d9dde0" opacity=".9"/><circle cx="99.5" cy="125.4" r="3.5" fill="#d9dde0" opacity=".9"/><circle cx="97.0" cy="127.4" r="3.8" fill="#d9dde0" opacity=".9"/><circle cx="93.7" cy="126.8" r="4.1" fill="#d9dde0" opacity=".9"/><circle cx="92.2" cy="124.1" r="4.4" fill="#d9dde0" opacity=".9"/><circle cx="179.1" cy="142.6" r="4.7" fill="#d9dde0" opacity=".9"/><circle cx="181.6" cy="144.7" r="5.1" fill="#d9dde0" opacity=".9"/><circle cx="181.3" cy="147.7" r="5.4" fill="#d9dde0" opacity=".9"/><circle cx="178.6" cy="149.5" r="5.7" fill="#d9dde0" opacity=".9"/><circle cx="175.4" cy="148.6" r="6.0" fill="#d9dde0" opacity=".9"/><circle cx="174.2" cy="145.7" r="3.1" fill="#d9dde0" opacity=".9"/><circle cx="175.8" cy="143.1" r="3.5" fill="#d9dde0" opacity=".9"/><circle cx="225.2" cy="83.2" r="3.2" fill="#d9dde0" opacity=".9"/><circle cx="224.7" cy="85.7" r="3.5" fill="#d9dde0" opacity=".9"/><circle cx="222.2" cy="87.0" r="3.8" fill="#d9dde0" opacity=".9"/><circle cx="219.5" cy="86.0" r="4.1" fill="#d9dde0" opacity=".9"/><circle cx="218.8" cy="83.5" r="4.3" fill="#d9dde0" opacity=".9"/><circle cx="220.4" cy="81.4" r="4.6" fill="#d9dde0" opacity=".9"/><circle cx="223.3" cy="81.2" r="4.9" fill="#d9dde0" opacity=".9"/><circle cx="138.5" cy="58.0" r="5.2" fill="#d9dde0" opacity=".9"/><circle cx="135.8" cy="59.0" r="2.7" fill="#d9dde0" opacity=".9"/><circle cx="133.3" cy="57.8" r="3.0" fill="#d9dde0" opacity=".9"/><circle cx="132.8" cy="55.2" r="3.2" fill="#d9dde0" opacity=".9"/><circle cx="134.7" cy="53.2" r="3.5" fill="#d9dde0" opacity=".9"/><circle cx="137.6" cy="53.4" r="3.8" fill="#d9dde0" opacity=".9"/><circle cx="139.3" cy="55.5" r="4.1" fill="#d9dde0" opacity=".9"/><polygon points="84,58 150,30 222,52 150,70" fill="#fff" opacity=".12"/><path d="M62,128 Q110,112 118,166M246,112 Q214,118 208,160" stroke="#fff" stroke-width="1.2" opacity=".3" fill="none"/></g><polygon points="62,128 84,58 150,30 222,52 246,112 208,160 118,166" fill="none" stroke="#000" stroke-width="1.5"/></g><g class="destellos"><path d="M48,33 L50.42,41.58 L59,44 L50.42,46.42 L48,55 L45.58,46.42 L37,44 L45.58,41.58Z" fill="#fff" opacity="0.9"/><path d="M254,52 L255.76,58.24 L262,60 L255.76,61.76 L254,68 L252.24,61.76 L246,60 L252.24,58.24Z" fill="#fff" opacity="0.8"/><path d="M240,144 L241.32,148.68 L246,150 L241.32,151.32 L240,156 L238.68,151.32 L234,150 L238.68,148.68Z" fill="#fff" opacity="0.7"/><path d="M62,145 L63.1,148.9 L67,150 L63.1,151.1 L62,155 L60.9,151.1 L57,150 L60.9,148.9Z" fill="#fff" opacity="0.6"/></g></svg><span class="sello">Poco común</span><span class="incognita" aria-hidden="true">?</span></div>
 <p class="linea"><span class="tipo">Roca</span><span class="formula">≈ 70–75 % SiO₂</span></p>
 <dl class="stats">
 <div><dt>Valor</dt><dd><span class="pips" aria-label="1 de 5"><i class="on">$</i><i>$</i><i>$</i><i>$</i><i>$</i></span></dd></div>
@@ -219,7 +312,7 @@ button[disabled] { opacity: .5; cursor: wait; }
 </article>
 <div class="texto">
 <p class="bajada">No es un mineral: es vidrio natural. Lava que se enfrió tan rápido que los átomos no tuvieron tiempo de ordenarse en cristales. Los copos blancos son el lugar donde, mucho después, empezó a cristalizar.</p>
-<p class="pieza">Tu pieza mide 3,2 cm y pesa 8,3 g.</p>
+<p class="pieza">Tu pieza mide 3,2 cm y pesa 8,3 g. Su lugar es el N.º 23 de la caja, en la fila de rocas.</p>
 <h2>De qué está hecha</h2><p>Mayormente sílice, con una química parecida a la del granito, pero sin estructura cristalina. Los copos son esferitas de cristobalita, una forma de sílice que crece en racimos dentro del vidrio.</p><p class="nota">Vidrio volcánico. Fórmula: ≈ 70–75 % SiO₂</p>
 <h2>Cómo se forma</h2><p>Sale de erupciones de lava muy espesa y rica en sílice. En los bordes de la colada, donde el enfriamiento es brusco, la lava se congela como vidrio negro. Con el paso de miles de años el vidrio empieza a ordenarse de a poco, y aparecen los copos.</p>
 <h2>Cómo se extrae</h2><p>Se recoge en superficie o en canteras chicas sobre antiguas coladas de lava. Se parte en bloques con herramientas de mano, con guantes y antiparras, porque salta en esquirlas filosas.</p>
@@ -232,10 +325,12 @@ button[disabled] { opacity: .5; cursor: wait; }
 <h2>Dureza</h2><p>5,5 en la escala de Mohs, que va de 1 (talco, se raya con la uña) a 10 (diamante). La columna a la izquierda de la carta la muestra.</p>
 <h2>Toxicidad y cuidados</h2><div class="cuidado cuidado-si"><strong>No es tóxica, pero puede cortar</strong>Tu pieza está en bruto: revisá los bordes pasando un papel antes que el dedo. No la golpees ni intentes partirla sin protección en los ojos.</div>
 <section class="probar"><h2>Probalo vos</h2><p>Buscá con lupa una superficie de fractura y mirá las ondas curvas. Compará con el borde roto de un vidrio grueso (sin tocarlo): son el mismo dibujo.</p></section>
-<nav class="vecinos" aria-label="Otras piezas"><a href="/litoteca/m/labradorita/">Anterior: Labradorita</a><a href="/litoteca/m/agata-turritella/">Siguiente: Ágata turritella</a></nav>
+<nav class="vecinos" aria-label="Otras piezas"><a href="/litoteca/m/topacio/">Anterior: Topacio</a><a href="/litoteca/m/lapislazuli/">Siguiente: Lapislázuli</a></nav>
 </div>
 </div>
 </main>
+<script>window.LITO = {"total":25,"base":["pirita-cubica","fluorita-octaedrica","rosa-del-desierto","selenita-tv","diamante-herkimer","ojo-de-tigre","geoda-de-agata","labradorita","mica-amarilla","obsidiana-nevada","lapislazuli","agata-turritella"]};</script>
+<script src="/litoteca/album.js"></script>
 
 </body>
 </html>

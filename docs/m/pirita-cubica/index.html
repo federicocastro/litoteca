@@ -48,7 +48,9 @@ main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 64px; }
   display: grid; grid-template-rows: auto 1fr auto auto; gap: 10px;
   box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 18px 30px -18px rgba(28,42,46,.55), 0 2px 0 rgba(28,42,46,.25);
   overflow: hidden;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out;
 }
+.carta.viva { transition: none; }
 .carta::after { /* un único brillo al cargar */
   content: ""; position: absolute; inset: -40% -60%;
   background: linear-gradient(105deg, transparent 45%, rgba(255,255,255,.45) 50%, transparent 55%);
@@ -74,7 +76,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 64px; }
 }
 .carta .apodo { margin: 4px 0 0; font-size: .9rem; line-height: 1.25; opacity: .85; }
 .carta .arte {
-  background: var(--b); border-radius: 12px; border: 2px solid var(--ink);
+  position: relative; background: #0e131b; border-radius: 12px; border: 2px solid var(--ink);
   display: grid; place-items: center; min-height: 0; overflow: hidden;
 }
 .carta .arte svg { width: 100%; height: 100%; }
@@ -133,7 +135,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 64px; }
   display: grid; gap: 6px; text-decoration: none; color: var(--ink); background: var(--a);
   border-radius: 14px; padding: 10px; box-shadow: 0 2px 0 rgba(28,42,46,.25);
 }
-.mini .arte { background: var(--b); border: 2px solid var(--ink); border-radius: 9px; aspect-ratio: 3 / 2; overflow: hidden; }
+.mini .arte { position: relative; background: #0e131b; border: 2px solid var(--ink); border-radius: 9px; aspect-ratio: 3 / 2; overflow: hidden; }
 .mini .num { font-size: .72rem; font-weight: 600; opacity: .75; }
 .mini strong { font-family: var(--display); font-weight: 800; font-size: 1.05rem; line-height: 1.05; }
 .mini .pips { font-weight: 800; font-size: .85rem; }
@@ -195,20 +197,111 @@ button[disabled] { opacity: .5; cursor: wait; }
   .grupo-etq h2 { font-size: 9pt; margin: 4mm 0 1mm; }
   .etq { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ---------- Rareza, brillo holográfico y piezas por conseguir ---------- */
+.sello {
+  position: absolute; top: 8px; right: 8px; padding: 3px 10px; border-radius: 999px;
+  background: rgba(14,19,27,.78); color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .01em;
+  border: 1.5px solid rgba(255,255,255,.55);
+}
+.r3 .sello { background: #1d4ed8; border-color: #bcd0ff; }
+.r4 .sello { background: linear-gradient(100deg, #f7c948, #f2994a 45%, #f7c948); color: #3a2203; border-color: #fff3c4; }
+.carta.r3::before, .carta.r4::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: color-dodge; opacity: .5;
+  background: linear-gradient(115deg, transparent 18%, rgba(255,60,140,.5) 34%, rgba(60,210,255,.5) 50%, rgba(255,230,80,.5) 66%, transparent 82%);
+  background-size: 260% 260%; background-position: var(--mx, 50%) var(--my, 50%);
+  animation: foil 7s ease-in-out infinite alternate;
+}
+.carta.r4::before { opacity: .7; }
+.carta.viva::before { animation: none; }
+@keyframes foil { from { background-position: 0% 30%; } to { background-position: 100% 70%; } }
+.arte .destellos { transform-origin: center; animation: titilar 2.6s ease-in-out infinite alternate; }
+@keyframes titilar { from { opacity: .35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .carta { transform: none; }
+  .carta.r3::before, .carta.r4::before, .arte .destellos { animation: none; }
+}
+.incognita {
+  display: none; position: absolute; inset: 0; place-items: center; color: #fff; opacity: .9;
+  font-family: var(--display); font-weight: 800; font-size: 5rem; line-height: 1; text-shadow: 0 2px 0 rgba(0,0,0,.4);
+}
+.falta .pieza { filter: brightness(0); opacity: .6; }
+.falta .destellos { display: none; }
+.falta .incognita { display: grid; }
+.falta .arte { border-style: dashed; }
+.mini.falta { filter: saturate(.35); }
+.mini .incognita { font-size: 2.4rem; }
+.carta.festejo { animation: festejo .9s ease-out 1; }
+@keyframes festejo {
+  0% { transform: perspective(900px) scale(.92) rotateY(-18deg); filter: brightness(2.2); }
+  55% { transform: perspective(900px) scale(1.06) rotateY(6deg); filter: brightness(1.25); }
+  100% { transform: perspective(900px) scale(1) rotateY(0); filter: none; }
+}
+.mision { background: var(--blanco); border: 2px dashed var(--tinta); border-radius: 14px; padding: 14px 18px 16px; margin: 14px 0 6px; }
+.mision h2 { margin-top: 0; }
+.mision .si-tengo, .mision.lograda .si-falta { display: none; }
+.mision.lograda .si-tengo { display: revert; }
+.mision.lograda { border-style: solid; border-color: var(--ui); }
+.titulo-seccion { font-family: var(--display); margin-top: 34px; }
+
+/* ---------- Portada: progreso, escalera de Mohs y filas de la caja ---------- */
+.progreso { max-width: 420px; margin: 0 0 8px; }
+.progreso p { margin: 6px 0 0; font-size: 1rem; }
+.progreso strong { font-family: var(--display); font-size: 1.5rem; }
+.progreso-barra { height: 14px; border-radius: 7px; background: var(--linea); overflow: hidden; border: 2px solid var(--tinta); }
+.progreso-barra span { display: block; height: 100%; background: var(--ui); transition: width .5s; }
+.mohs-mision { margin: 30px 0 8px; }
+.mohs-mision h2, .fila-caja h2 { font-family: var(--display); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.01em; margin: 0 0 6px; }
+.mohs-mision p { max-width: 62ch; margin: 0 0 14px; }
+.escalera { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; align-items: end; max-width: 760px; }
+.escalera li { margin: 0; }
+.escalera a, .escalera li > span {
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; text-decoration: none;
+  background: var(--tinta); color: var(--papel); border-radius: 6px 6px 0 0; padding: 6px 2px; text-align: center; overflow: hidden;
+}
+.escalera b { font-family: var(--display); font-size: 1.15rem; line-height: 1; }
+.escalera a span, .escalera li > span span { font-size: .62rem; line-height: 1.1; overflow-wrap: anywhere; }
+.escalera li:nth-child(1) > * { height: 44px; } .escalera li:nth-child(2) > * { height: 54px; } .escalera li:nth-child(3) > * { height: 64px; }
+.escalera li:nth-child(4) > * { height: 74px; } .escalera li:nth-child(5) > * { height: 84px; } .escalera li:nth-child(6) > * { height: 94px; }
+.escalera li:nth-child(7) > * { height: 104px; } .escalera li:nth-child(8) > * { height: 114px; } .escalera li:nth-child(9) > * { height: 124px; }
+.escalera li:nth-child(10) > * { height: 134px; }
+.escalera li.falta a { background: transparent; color: var(--tinta); border: 2px dashed var(--tinta); border-bottom: 0; }
+.escalera li.imposible > span { background: transparent; color: var(--tinta2); border: 2px dotted var(--tinta2); border-bottom: 0; }
+.fila-caja { margin-top: 34px; }
+.fila-caja .grilla { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.mini .num em { font-style: normal; font-weight: 800; float: right; }
+
+/* ---------- Sticker de celda (40 × 24 mm) ---------- */
+.etq-celda { width: 40mm; height: 24mm; padding: 1.5mm; gap: 1.5mm; justify-content: space-between; border-left: 2mm solid var(--a); }
+.etq-celda .izq { display: flex; flex-direction: column; gap: 1mm; min-width: 0; flex: 1; }
+.etq-celda .fig { position: relative; width: 19mm; height: 12.6mm; border-radius: 1.2mm; overflow: hidden; background: #0e131b; }
+.etq-celda .fig svg { width: 100%; height: 100%; }
+.etq-celda .incognita { font-size: 9mm; }
+.etq-celda b { font-size: 6.2pt; line-height: 1.02; }
+.etq-celda .t span { font-size: 5pt; display: block; }
+.etq-celda.falta { border-style: dashed; border-left-style: solid; border-left-color: #999; }
+.etq-celda.falta .fig { filter: grayscale(1); }
+
+/* Escenario de la ilustración: resplandor del color de la pieza sobre fondo oscuro */
+.carta .arte, .mini .arte, .etq-celda .fig {
+  background: radial-gradient(circle at 50% 52%, color-mix(in srgb, var(--a) 78%, #fff) 0%, color-mix(in srgb, var(--a) 55%, #0e131b) 38%, #0e131b 100%);
+}
+.arte svg, .fig svg { overflow: visible; }
+.falta .rayos { opacity: .5; }
 </style>
 </head>
 <body>
-<nav class="barra"><a class="marca" href="/litoteca/">Litoteca</a><a href="/litoteca/mi-coleccion/">Mi colección</a></nav>
+<nav class="barra"><a class="marca" href="/litoteca/">Litoteca</a><a href="/litoteca/mi-coleccion/">Mis hallazgos</a></nav>
 <main>
 <div class="ficha">
-<article class="carta" style="--a:#e3c65a;--b:#f6ecc0;--ink:#3a2f0b">
+<article class="carta r1" data-slug="pirita-cubica" style="--a:#e3c65a;--b:#f6ecc0;--ink:#3a2f0b">
 <ol class="mohs" aria-label="Dureza 6,5 en la escala de Mohs, de 1 a 10"><li class="on">1</li><li class="on">2</li><li class="on">3</li><li class="on">4</li><li class="on">5</li><li class="on">6</li><li class="medio">7</li><li>8</li><li>9</li><li>10</li></ol>
 <header>
-<p class="num">N.º 01 de 12</p>
+<p class="num">N.º 01 de 25</p>
 <h1>Pirita cúbica</h1>
 <p class="apodo">El oro de los tontos</p>
 </header>
-<div class="arte"><svg viewBox="0 0 300 200" role="img" aria-label="Tres cubos dorados de pirita" xmlns="http://www.w3.org/2000/svg"><ellipse cx="150" cy="176" rx="96" ry="9" fill="#000" opacity=".12"/><polygon points="118,68 156.28,90 118,112 79.72,90" fill="#f1dc8a"/><polygon points="79.72,90 118,112 118,156 79.72,134" fill="#c9a53a"/><polygon points="156.28,90 118,112 118,156 156.28,134" fill="#9a7a1f"/><line x1="87.376" y1="94.4" x2="87.376" y2="138.4" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="125.656" y1="120.8" x2="156.28" y2="98.8" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="87.376" y1="85.6" x2="125.656" y2="107.6" stroke="#fff" stroke-width=".8" opacity=".35"/><line x1="95.032" y1="98.8" x2="95.032" y2="142.8" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="133.312" y1="129.6" x2="156.28" y2="107.6" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="95.032" y1="81.2" x2="133.312" y2="103.2" stroke="#fff" stroke-width=".8" opacity=".35"/><line x1="102.688" y1="103.2" x2="102.688" y2="147.2" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="140.968" y1="138.4" x2="156.28" y2="116.4" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="102.688" y1="76.8" x2="140.968" y2="98.8" stroke="#fff" stroke-width=".8" opacity=".35"/><line x1="110.344" y1="107.6" x2="110.344" y2="151.6" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="148.624" y1="147.2" x2="156.28" y2="125.2" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="110.344" y1="72.4" x2="148.624" y2="94.4" stroke="#fff" stroke-width=".8" opacity=".35"/><polygon points="196,92 225.57999999999998,109 196,126 166.42000000000002,109" fill="#f1dc8a"/><polygon points="166.42000000000002,109 196,126 196,160 166.42000000000002,143" fill="#c9a53a"/><polygon points="225.57999999999998,109 196,126 196,160 225.57999999999998,143" fill="#9a7a1f"/><line x1="172.336" y1="112.4" x2="172.336" y2="146.4" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="201.916" y1="132.8" x2="225.57999999999998" y2="115.8" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="172.336" y1="105.6" x2="201.916" y2="122.6" stroke="#fff" stroke-width=".8" opacity=".35"/><line x1="178.252" y1="115.8" x2="178.252" y2="149.8" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="207.832" y1="139.6" x2="225.57999999999998" y2="122.6" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="178.252" y1="102.2" x2="207.832" y2="119.2" stroke="#fff" stroke-width=".8" opacity=".35"/><line x1="184.168" y1="119.2" x2="184.168" y2="153.2" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="213.748" y1="146.4" x2="225.57999999999998" y2="129.4" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="184.168" y1="98.8" x2="213.748" y2="115.8" stroke="#fff" stroke-width=".8" opacity=".35"/><line x1="190.084" y1="122.6" x2="190.084" y2="156.6" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="219.664" y1="153.2" x2="225.57999999999998" y2="136.2" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="190.084" y1="95.4" x2="219.664" y2="112.4" stroke="#fff" stroke-width=".8" opacity=".35"/><polygon points="158,48 180.62,61 158,74 135.38,61" fill="#f1dc8a"/><polygon points="135.38,61 158,74 158,100 135.38,87" fill="#c9a53a"/><polygon points="180.62,61 158,74 158,100 180.62,87" fill="#9a7a1f"/><line x1="139.904" y1="63.6" x2="139.904" y2="89.6" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="162.524" y1="79.2" x2="180.62" y2="66.2" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="139.904" y1="58.4" x2="162.524" y2="71.4" stroke="#fff" stroke-width=".8" opacity=".35"/><line x1="144.428" y1="66.2" x2="144.428" y2="92.2" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="167.048" y1="84.4" x2="180.62" y2="71.4" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="144.428" y1="55.8" x2="167.048" y2="68.8" stroke="#fff" stroke-width=".8" opacity=".35"/><line x1="148.952" y1="68.8" x2="148.952" y2="94.8" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="171.572" y1="89.6" x2="180.62" y2="76.6" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="148.952" y1="53.2" x2="171.572" y2="66.2" stroke="#fff" stroke-width=".8" opacity=".35"/><line x1="153.476" y1="71.4" x2="153.476" y2="97.4" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="176.096" y1="94.8" x2="180.62" y2="81.8" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="153.476" y1="50.6" x2="176.096" y2="63.6" stroke="#fff" stroke-width=".8" opacity=".35"/></svg></div>
+<div class="arte"><svg viewBox="0 0 300 200" overflow="visible" role="img" aria-label="Tres cubos dorados de pirita" xmlns="http://www.w3.org/2000/svg"><g class="rayos"><polygon points="150,104 409,86 409,122" fill="#fff" opacity=".07"/><polygon points="150,104 392,200 376,233" fill="#fff" opacity=".07"/><polygon points="150,104 326,295 298,318" fill="#fff" opacity=".07"/><polygon points="150,104 225,353 190,361" fill="#fff" opacity=".07"/><polygon points="150,104 110,361 75,353" fill="#fff" opacity=".07"/><polygon points="150,104 2,318 -26,295" fill="#fff" opacity=".07"/><polygon points="150,104 -76,233 -92,200" fill="#fff" opacity=".07"/><polygon points="150,104 -109,122 -109,86" fill="#fff" opacity=".07"/><polygon points="150,104 -92,8 -76,-25" fill="#fff" opacity=".07"/><polygon points="150,104 -26,-87 2,-110" fill="#fff" opacity=".07"/><polygon points="150,104 75,-145 110,-153" fill="#fff" opacity=".07"/><polygon points="150,104 190,-153 225,-145" fill="#fff" opacity=".07"/><polygon points="150,104 298,-110 326,-87" fill="#fff" opacity=".07"/><polygon points="150,104 376,-25 392,8" fill="#fff" opacity=".07"/></g><ellipse cx="150" cy="180" rx="100" ry="9" fill="#000" opacity=".35"/><g class="pieza" transform="translate(150 100) scale(1.08) translate(-150 -102)"><polygon points="118,68 156.28,90 118,112 79.72,90" fill="#f1dc8a"/><polygon points="79.72,90 118,112 118,156 79.72,134" fill="#c9a53a"/><polygon points="156.28,90 118,112 118,156 156.28,134" fill="#9a7a1f"/><line x1="87.376" y1="94.4" x2="87.376" y2="138.4" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="125.656" y1="120.8" x2="156.28" y2="98.8" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="87.376" y1="85.6" x2="125.656" y2="107.6" stroke="#fff" stroke-width=".8" opacity=".35"/><line x1="95.032" y1="98.8" x2="95.032" y2="142.8" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="133.312" y1="129.6" x2="156.28" y2="107.6" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="95.032" y1="81.2" x2="133.312" y2="103.2" stroke="#fff" stroke-width=".8" opacity=".35"/><line x1="102.688" y1="103.2" x2="102.688" y2="147.2" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="140.968" y1="138.4" x2="156.28" y2="116.4" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="102.688" y1="76.8" x2="140.968" y2="98.8" stroke="#fff" stroke-width=".8" opacity=".35"/><line x1="110.344" y1="107.6" x2="110.344" y2="151.6" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="148.624" y1="147.2" x2="156.28" y2="125.2" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="110.344" y1="72.4" x2="148.624" y2="94.4" stroke="#fff" stroke-width=".8" opacity=".35"/><polygon points="196,92 225.57999999999998,109 196,126 166.42000000000002,109" fill="#f1dc8a"/><polygon points="166.42000000000002,109 196,126 196,160 166.42000000000002,143" fill="#c9a53a"/><polygon points="225.57999999999998,109 196,126 196,160 225.57999999999998,143" fill="#9a7a1f"/><line x1="172.336" y1="112.4" x2="172.336" y2="146.4" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="201.916" y1="132.8" x2="225.57999999999998" y2="115.8" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="172.336" y1="105.6" x2="201.916" y2="122.6" stroke="#fff" stroke-width=".8" opacity=".35"/><line x1="178.252" y1="115.8" x2="178.252" y2="149.8" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="207.832" y1="139.6" x2="225.57999999999998" y2="122.6" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="178.252" y1="102.2" x2="207.832" y2="119.2" stroke="#fff" stroke-width=".8" opacity=".35"/><line x1="184.168" y1="119.2" x2="184.168" y2="153.2" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="213.748" y1="146.4" x2="225.57999999999998" y2="129.4" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="184.168" y1="98.8" x2="213.748" y2="115.8" stroke="#fff" stroke-width=".8" opacity=".35"/><line x1="190.084" y1="122.6" x2="190.084" y2="156.6" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="219.664" y1="153.2" x2="225.57999999999998" y2="136.2" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="190.084" y1="95.4" x2="219.664" y2="112.4" stroke="#fff" stroke-width=".8" opacity=".35"/><polygon points="158,48 180.62,61 158,74 135.38,61" fill="#f1dc8a"/><polygon points="135.38,61 158,74 158,100 135.38,87" fill="#c9a53a"/><polygon points="180.62,61 158,74 158,100 180.62,87" fill="#9a7a1f"/><line x1="139.904" y1="63.6" x2="139.904" y2="89.6" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="162.524" y1="79.2" x2="180.62" y2="66.2" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="139.904" y1="58.4" x2="162.524" y2="71.4" stroke="#fff" stroke-width=".8" opacity=".35"/><line x1="144.428" y1="66.2" x2="144.428" y2="92.2" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="167.048" y1="84.4" x2="180.62" y2="71.4" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="144.428" y1="55.8" x2="167.048" y2="68.8" stroke="#fff" stroke-width=".8" opacity=".35"/><line x1="148.952" y1="68.8" x2="148.952" y2="94.8" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="171.572" y1="89.6" x2="180.62" y2="76.6" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="148.952" y1="53.2" x2="171.572" y2="66.2" stroke="#fff" stroke-width=".8" opacity=".35"/><line x1="153.476" y1="71.4" x2="153.476" y2="97.4" stroke="#6d5512" stroke-width=".8" opacity=".45"/><line x1="176.096" y1="94.8" x2="180.62" y2="81.8" stroke="#4d3b08" stroke-width=".8" opacity="0"/><line x1="153.476" y1="50.6" x2="176.096" y2="63.6" stroke="#fff" stroke-width=".8" opacity=".35"/></g><g class="destellos"><path d="M48,33 L50.42,41.58 L59,44 L50.42,46.42 L48,55 L45.58,46.42 L37,44 L45.58,41.58Z" fill="#fff" opacity="0.9"/><path d="M254,52 L255.76,58.24 L262,60 L255.76,61.76 L254,68 L252.24,61.76 L246,60 L252.24,58.24Z" fill="#fff" opacity="0.8"/><path d="M240,144 L241.32,148.68 L246,150 L241.32,151.32 L240,156 L238.68,151.32 L234,150 L238.68,148.68Z" fill="#fff" opacity="0.7"/><path d="M62,145 L63.1,148.9 L67,150 L63.1,151.1 L62,155 L60.9,151.1 L57,150 L60.9,148.9Z" fill="#fff" opacity="0.6"/></g></svg><span class="sello">Común</span><span class="incognita" aria-hidden="true">?</span></div>
 <p class="linea"><span class="tipo">Mineral</span><span class="formula">FeS₂</span></p>
 <dl class="stats">
 <div><dt>Valor</dt><dd><span class="pips" aria-label="2 de 5"><i class="on">$</i><i class="on">$</i><i>$</i><i>$</i><i>$</i></span></dd></div>
@@ -219,7 +312,7 @@ button[disabled] { opacity: .5; cursor: wait; }
 </article>
 <div class="texto">
 <p class="bajada">Parece un dado de metal hecho en una fábrica, pero lo armó la naturaleza sola, átomo por átomo. La pirita es el sulfuro más común del planeta y durante siglos engañó a buscadores de oro que creyeron haberse hecho ricos.</p>
-<p class="pieza">Tu pieza mide 1,4 cm y pesa 7,5 g.</p>
+<p class="pieza">Tu pieza mide 1,4 cm y pesa 7,5 g. Su lugar es el N.º 01 de la caja, en la fila de metales y óxidos.</p>
 <h2>De qué está hecha</h2><p>Disulfuro de hierro: un átomo de hierro por cada dos de azufre. Esos átomos se acomodan en una red cúbica, y por eso el cristal crece en forma de cubo. Las caras suelen tener rayitas finas (estrías) que en cada cara van en una dirección distinta.</p><p class="nota">Sulfuro. Fórmula: FeS₂</p>
 <h2>Cómo se forma</h2><p>Aparece en casi todos los ambientes geológicos: en vetas por donde circuló agua caliente con minerales disueltos, en rocas sedimentarias como pizarras y carbón, y hasta reemplazando fósiles (hay amonites y caracoles convertidos en pirita). Los cubos sueltos y perfectos crecen dentro de rocas blandas como la marga, que les deja lugar para formarse sin deformarse.</p>
 <h2>Cómo se extrae</h2><p>Los cubos de colección se sacan a mano: se parte la roca blanda con martillo y cincel y se libera cada cristal con cuidado para no marcarlo. A escala industrial la pirita casi no se mina por sí misma; sale como acompañante en minas de oro, cobre y carbón.</p>
@@ -232,10 +325,12 @@ button[disabled] { opacity: .5; cursor: wait; }
 <h2>Dureza</h2><p>6,5 en la escala de Mohs, que va de 1 (talco, se raya con la uña) a 10 (diamante). La columna a la izquierda de la carta la muestra.</p>
 <h2>Toxicidad y cuidados</h2><div class="cuidado cuidado-si"><strong>Segura al tacto, enemiga de la humedad</strong>No es venenosa para tocar. Pero si se guarda húmeda se oxida de a poco, se deshace en polvo y libera algo de ácido (los coleccionistas lo llaman enfermedad de la pirita). Guardala seca, no la laves y no la chupes.</div>
 <section class="probar"><h2>Probalo vos</h2><p>Buscá un azulejo viejo y usá el lado sin esmalte. Raspá suave una esquina del cubo y mirá el color de la raya. Anotá el resultado: es la prueba que usan los geólogos en el campo.</p></section>
-<nav class="vecinos" aria-label="Otras piezas"><a href="/litoteca/m/selenita-tv/">Anterior: Selenita TV</a><a href="/litoteca/m/geoda-de-agata/">Siguiente: Geoda de ágata</a></nav>
+<nav class="vecinos" aria-label="Otras piezas"><a href="/litoteca/m/agata-turritella/">Anterior: Ágata turritella</a><a href="/litoteca/m/cobre-nativo/">Siguiente: Cobre nativo</a></nav>
 </div>
 </div>
 </main>
+<script>window.LITO = {"total":25,"base":["pirita-cubica","fluorita-octaedrica","rosa-del-desierto","selenita-tv","diamante-herkimer","ojo-de-tigre","geoda-de-agata","labradorita","mica-amarilla","obsidiana-nevada","lapislazuli","agata-turritella"]};</script>
+<script src="/litoteca/album.js"></script>
 
 </body>
 </html>

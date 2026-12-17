@@ -2,9 +2,7 @@
 // Cada función recibe un prefijo para que los ids de degradados no choquen
 // cuando hay varias cartas en la misma página.
 
-const wrap = (inner, label) =>
-  `<svg viewBox="0 0 300 200" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">` +
-  `<ellipse cx="150" cy="176" rx="96" ry="9" fill="#000" opacity=".12"/>${inner}</svg>`;
+const wrap = (inner, label) => `<!--L:${label}-->` + inner;
 
 const cube = (x, y, s) => {
   const h = s * 0.5, w = s * 0.87;
@@ -216,7 +214,178 @@ const art = {
   },
 };
 
-export function artFor(slug, idPrefix = "a") {
+
+// ---------- Piezas por conseguir ----------
+const hexPrism = (cx, top, bot, w, c1, c2, c3, stroke) =>
+  `<polygon points="${cx - w},${top + 14} ${cx - w / 2},${top} ${cx + w / 2},${top} ${cx + w},${top + 14} ${cx + w / 2},${top + 28} ${cx - w / 2},${top + 28}" fill="${c1}" stroke="${stroke}" stroke-width="1.2"/>` +
+  `<polygon points="${cx - w},${top + 14} ${cx - w / 2},${top + 28} ${cx - w / 2},${bot + 14} ${cx - w},${bot}" fill="${c3}" stroke="${stroke}" stroke-width="1.2"/>` +
+  `<polygon points="${cx - w / 2},${top + 28} ${cx + w / 2},${top + 28} ${cx + w / 2},${bot + 14} ${cx - w / 2},${bot + 14}" fill="${c2}" stroke="${stroke}" stroke-width="1.2"/>` +
+  `<polygon points="${cx + w / 2},${top + 28} ${cx + w},${top + 14} ${cx + w},${bot} ${cx + w / 2},${bot + 14}" fill="${c3}" stroke="${stroke}" stroke-width="1.2" opacity=".8"/>` +
+  `<rect x="${cx - w / 2 + 5}" y="${top + 34}" width="7" height="${bot - top - 30}" fill="#fff" opacity=".35"/>`;
+
+Object.assign(art, {
+  "cobre-nativo": (id) =>
+    wrap(
+      `<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c08f"/><stop offset=".5" stop-color="#c8703a"/><stop offset="1" stop-color="#7d3a14"/></linearGradient></defs>` +
+        `<path d="M70,150 C60,120 92,112 100,92 C104,70 86,58 104,44 C124,30 140,52 150,66 C162,48 186,36 200,54 C214,72 196,86 206,100 C224,96 244,112 236,134 C230,152 206,146 196,160 C176,172 150,158 132,164 C108,172 82,170 70,150Z" fill="url(#${id}g)" stroke="#4d2208" stroke-width="1.5"/>` +
+        `<path d="M104,92 C120,96 128,84 150,66M150,66 C160,90 180,96 206,100M132,164 C140,140 170,134 196,160" stroke="#4d2208" stroke-width="1.2" fill="none" opacity=".6"/>` +
+        `<path d="M112,58 C122,50 132,54 138,64M168,56 C178,48 190,52 194,62" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"/>` +
+        `<circle cx="222" cy="126" r="9" fill="#5fae8f" opacity=".85"/><circle cx="88" cy="140" r="6" fill="#5fae8f" opacity=".8"/>`,
+      "Pepita ramificada de cobre nativo con manchas verdes"
+    ),
+
+  hematita: (id) => {
+    const d = blob(150, 92, 84, 54, 0.8);
+    return wrap(
+      `<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9ecef"/><stop offset=".35" stop-color="#8d9299"/><stop offset="1" stop-color="#2d3035"/></linearGradient></defs>` +
+        `<path d="M58,168 C100,160 150,172 242,162" stroke="#b3261e" stroke-width="7" stroke-linecap="round" fill="none"/>` +
+        `<path d="${d}" fill="url(#${id}g)" stroke="#16181b" stroke-width="1.5"/>` +
+        `<path d="M92,66 C116,46 156,42 186,52" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75"/>` +
+        `<ellipse cx="196" cy="118" rx="18" ry="7" fill="#fff" opacity=".18"/>`,
+      "Canto rodado gris metálico de hematita con su raya roja"
+    );
+  },
+
+  magnetita: (id) => {
+    let clips = "";
+    [[74, 92, -30], [226, 86, 28], [96, 150, 18], [210, 148, -22], [150, 30, 90]].forEach(([x, y, r]) => {
+      clips += `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-13" y="-5" width="26" height="10" rx="5" fill="none" stroke="#cfd6de" stroke-width="2"/><rect x="-8" y="-2.5" width="18" height="5" rx="2.5" fill="none" stroke="#cfd6de" stroke-width="1.4"/></g>`;
+    });
+    return wrap(
+      `<polygon points="150,34 214,100 150,166 86,100" fill="#23262b" stroke="#05070a" stroke-width="1.5"/>` +
+        `<polygon points="150,34 172,106 86,100" fill="#5b616b"/><polygon points="150,34 214,100 172,106" fill="#3a3f47"/>` +
+        `<polygon points="150,166 172,106 214,100" fill="#15171a"/>` +
+        `<line x1="150" y1="34" x2="172" y2="106" stroke="#aab2bd" stroke-width="1"/><polyline points="86,100 172,106 214,100" fill="none" stroke="#aab2bd" stroke-width="1"/>` +
+        clips,
+      "Octaedro negro de magnetita con clips pegados"
+    );
+  },
+
+  corindon: () =>
+    wrap(hexPrism(150, 36, 142, 62, "#f08aa2", "#c8324f", "#8c1a33", "#4a0a1a") +
+      `<path d="M96,70 L204,70M96,98 L204,98M96,124 L204,124" stroke="#4a0a1a" stroke-width="1" opacity=".35"/>`,
+      "Cristal de corindón rojo en forma de barril de seis lados"),
+
+  "meteorito-de-hierro": (id) => {
+    const body = "66,112 84,62 138,40 204,48 240,92 226,142 164,164 98,152";
+    let hatch = "";
+    for (let i = 0; i < 9; i++) hatch += `<line x1="${150 + i * 12}" y1="60" x2="${120 + i * 12}" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".55"/><line x1="${130 + i * 12}" y1="60" x2="${178 + i * 12}" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".45"/>`;
+    return wrap(
+      `<defs><clipPath id="${id}c"><polygon points="164,164 226,142 240,92 204,48 176,96"/></clipPath></defs>` +
+        `<path d="M20,28 L92,70M34,14 L104,56M10,50 L78,88" stroke="#ffd27a" stroke-width="3" stroke-linecap="round" opacity=".7"/>` +
+        `<polygon points="${body}" fill="#3a3028" stroke="#0e0a07" stroke-width="1.5"/>` +
+        `<polygon points="164,164 226,142 240,92 204,48 176,96" fill="#9aa3b0"/><g clip-path="url(#${id}c)">${hatch}</g>` +
+        `<ellipse cx="108" cy="92" rx="15" ry="10" fill="#1c1611" opacity=".7"/><ellipse cx="128" cy="130" rx="13" ry="8" fill="#1c1611" opacity=".7"/><ellipse cx="142" cy="68" rx="10" ry="6" fill="#1c1611" opacity=".6"/>` +
+        `<path d="M86,70 C100,56 120,48 138,46" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".3"/>`,
+      "Meteorito de hierro con hoyuelos y una cara cortada con bandas cruzadas"
+    );
+  },
+
+  calcita: (id) =>
+    wrap(
+      `<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9c2"/><stop offset="1" stop-color="#e79a35"/></linearGradient></defs>` +
+        `<polygon points="70,82 176,60 236,98 130,122" fill="#fff3da" stroke="#8a4f0c" stroke-width="1.3"/>` +
+        `<polygon points="70,82 130,122 118,170 58,130" fill="url(#${id}g)" stroke="#8a4f0c" stroke-width="1.3"/>` +
+        `<polygon points="130,122 236,98 224,146 118,170" fill="#f2b65c" stroke="#8a4f0c" stroke-width="1.3" opacity=".92"/>` +
+        `<text x="150" y="98" font-family="Georgia,serif" font-size="20" font-weight="700" text-anchor="middle" fill="#5a3206" opacity=".8" transform="rotate(-8 150 98)">ABC</text>` +
+        `<text x="157" y="103" font-family="Georgia,serif" font-size="20" font-weight="700" text-anchor="middle" fill="#5a3206" opacity=".4" transform="rotate(-8 157 103)">ABC</text>` +
+        `<path d="M84,84 L170,66" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>`,
+      "Romboedro de calcita color miel que duplica las letras"
+    ),
+
+  malaquita: (id) => {
+    const d = blob(150, 100, 90, 60, 5.1);
+    const cols = ["#0d4a35", "#1f7a58", "#7fd4b0", "#2f9b72", "#0d4a35", "#57bf96", "#16624a", "#a8e6cc"];
+    let rings = "";
+    cols.forEach((c, i) => (rings += `<ellipse cx="${118 + i * 2}" cy="${96 + i}" rx="${96 - i * 12}" ry="${70 - i * 9}" fill="${c}"/>`));
+    let r2 = "";
+    ["#1f7a58", "#7fd4b0", "#0d4a35", "#57bf96"].forEach((c, i) => (r2 += `<circle cx="214" cy="118" r="${34 - i * 8}" fill="${c}"/>`));
+    return wrap(
+      `<defs><clipPath id="${id}c"><path d="${d}"/></clipPath></defs><g clip-path="url(#${id}c)"><rect width="300" height="200" fill="#16624a"/>${rings}${r2}</g>` +
+        `<path d="${d}" fill="none" stroke="#052b1d" stroke-width="1.5"/><path d="M92,62 C118,46 152,42 180,50" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".4"/>`,
+      "Malaquita pulida con anillos verdes concéntricos"
+    );
+  },
+
+  apatito: () =>
+    wrap(hexPrism(150, 30, 150, 50, "#9fe6f0", "#2aa9bd", "#11707f", "#06303a") +
+      `<polygon points="100,150 125,164 175,164 200,150 175,176 125,176" fill="#0c5562" stroke="#06303a" stroke-width="1.2"/>`,
+      "Cristal de apatito azul de seis lados"),
+
+  rodocrosita: (id) => {
+    const d = blob(150, 100, 88, 62, 2.2);
+    const cols = ["#b5375a", "#f3a9bb", "#fdecef", "#e06d8c", "#fbd3dc", "#c9486a", "#fdecef", "#e88aa0"];
+    let rings = "";
+    cols.forEach((c, i) => (rings += `<path d="${blob(150, 100, 92 - i * 11, 66 - i * 8, 2.2 + i * 0.9)}" fill="${c}"/>`));
+    return wrap(
+      `<defs><clipPath id="${id}c"><path d="${d}"/></clipPath></defs><g clip-path="url(#${id}c)">${rings}</g>` +
+        `<path d="${d}" fill="none" stroke="#5a1027" stroke-width="1.5"/><path d="M90,60 C118,44 156,40 186,50" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".5"/>`,
+      "Rodaja de rodocrosita con anillos rosas y blancos"
+    );
+  },
+
+  celestina: () => {
+    const blade = (x, top, w, c1, c2) =>
+      `<polygon points="${x},166 ${x},${top + 16} ${x + w / 2},${top} ${x + w},${top + 16} ${x + w},166" fill="${c1}" stroke="#2a5d86" stroke-width="1.2"/><polygon points="${x + w / 2},${top} ${x + w},${top + 16} ${x + w},166 ${x + w / 2},166" fill="${c2}" opacity=".7"/><rect x="${x + 4}" y="${top + 22}" width="4" height="${150 - top - 22}" fill="#fff" opacity=".6"/>`;
+    return wrap(
+      `<path d="M58,166 C80,150 220,150 244,166 C230,180 76,180 58,166Z" fill="#8a8f96" stroke="#3d4248" stroke-width="1.2"/>` +
+        blade(78, 86, 30, "#cfe6f7", "#8fbfe3") + blade(186, 74, 34, "#cfe6f7", "#8fbfe3") + blade(112, 44, 36, "#e3f1fb", "#9fcbea") + blade(152, 62, 32, "#d7ebf9", "#86b9df") + blade(214, 104, 24, "#cfe6f7", "#8fbfe3"),
+      "Grupo de cristales celestes de celestina"
+    );
+  },
+
+  amatista: () => {
+    const punta = (x, top, w, c1, c2) =>
+      `<polygon points="${x},164 ${x},${top + 26} ${x + w / 2},${top} ${x + w},${top + 26} ${x + w},164" fill="${c1}" stroke="#2e1257" stroke-width="1.2"/><polygon points="${x + w / 2},${top} ${x + w},${top + 26} ${x + w},164 ${x + w / 2},164" fill="${c2}"/><polygon points="${x},${top + 26} ${x + w / 2},${top} ${x + w / 2},${top + 34}" fill="#fff" opacity=".3"/>`;
+    return wrap(
+      `<path d="M52,164 C80,146 224,146 250,164 C234,182 70,182 52,164Z" fill="#b9a9c9" stroke="#4d3a63" stroke-width="1.2"/>` +
+        punta(70, 92, 34, "#a983dc", "#6d3fb0") + punta(196, 80, 38, "#a983dc", "#6d3fb0") + punta(104, 38, 44, "#b792e8", "#7a48c2") + punta(150, 58, 42, "#9c74d2", "#5c2f9c") + punta(228, 112, 26, "#a983dc", "#6d3fb0"),
+      "Drusa de puntas violetas de amatista"
+    );
+  },
+
+  talco: (id) =>
+    wrap(
+      `<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4faf6"/><stop offset="1" stop-color="#9db8a6"/></linearGradient></defs>` +
+        `<path d="M64,128 C58,96 86,62 132,52 C178,42 232,60 240,98 C246,132 214,160 166,164 C118,168 70,158 64,128Z" fill="url(#${id}g)" stroke="#34513f" stroke-width="1.5"/>` +
+        `<path d="M96,84 C128,70 170,66 206,78" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/>` +
+        `<path d="M118,112 L196,126M124,124 L188,136" stroke="#34513f" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>` +
+        `<path d="M196,126 L214,120 L226,110" stroke="#e7b9a7" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M196,126 L204,123" stroke="#f6ded3" stroke-width="9" stroke-linecap="round"/>`,
+      "Trozo verde pálido de talco rayado con una uña"
+    ),
+
+  topacio: (id) =>
+    wrap(
+      `<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe3c4"/><stop offset=".5" stop-color="#f6a765"/><stop offset="1" stop-color="#c7652a"/></linearGradient></defs>` +
+        `<g transform="rotate(14 150 100)"><polygon points="112,60 150,26 188,60 188,166 112,166" fill="url(#${id}g)" stroke="#5a2407" stroke-width="1.4"/>` +
+        `<polygon points="112,60 150,26 150,72" fill="#fff" opacity=".45"/><polygon points="150,26 188,60 150,72" fill="#c7652a" opacity=".55"/>` +
+        `<path d="M150,72 V166M131,66 V166M169,66 V166" stroke="#5a2407" stroke-width="1" opacity=".45"/><rect x="118" y="78" width="8" height="78" fill="#fff" opacity=".5"/></g>`,
+      "Cristal alargado de topacio color miel con punta en cuña"
+    ),
+});
+
+const estrella = (x, y, r, o = 0.9) =>
+  `<path d="M${x},${y - r} L${x + r * 0.22},${y - r * 0.22} L${x + r},${y} L${x + r * 0.22},${y + r * 0.22} L${x},${y + r} L${x - r * 0.22},${y + r * 0.22} L${x - r},${y} L${x - r * 0.22},${y - r * 0.22}Z" fill="#fff" opacity="${o}"/>`;
+
+// Arma la ilustración final: escenario oscuro con resplandor del color de la pieza, rayos y destellos.
+export function artFor(slug, idPrefix = "a", color = "#888") {
+  const id = idPrefix + slug.replace(/[^a-z]/g, "");
   const f = art[slug];
-  return f ? f(idPrefix + slug.replace(/[^a-z]/g, "")) : wrap("", slug);
+  const bruto = f ? f(id) : wrap("", slug);
+  const m = bruto.match(/^<!--L:(.*?)-->/);
+  const label = m ? m[1] : slug;
+  const inner = bruto.replace(/^<!--L:.*?-->/, "");
+  let rayos = "";
+  for (let i = 0; i < 14; i++) {
+    const a1 = ((i * 360) / 14 - 4) * (Math.PI / 180), a2 = ((i * 360) / 14 + 4) * (Math.PI / 180);
+    rayos += `<polygon points="150,104 ${(150 + Math.cos(a1) * 260).toFixed(0)},${(104 + Math.sin(a1) * 260).toFixed(0)} ${(150 + Math.cos(a2) * 260).toFixed(0)},${(104 + Math.sin(a2) * 260).toFixed(0)}" fill="#fff" opacity=".07"/>`;
+  }
+  return (
+    `<svg viewBox="0 0 300 200" overflow="visible" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">` +
+    `<g class="rayos">${rayos}</g>` +
+    `<ellipse cx="150" cy="180" rx="100" ry="9" fill="#000" opacity=".35"/>` +
+    `<g class="pieza" transform="translate(150 100) scale(1.08) translate(-150 -102)">${inner}</g>` +
+    `<g class="destellos">${estrella(48, 44, 11)}${estrella(254, 60, 8, 0.8)}${estrella(240, 150, 6, 0.7)}${estrella(62, 150, 5, 0.6)}</g>` +
+    `</svg>`
+  );
 }

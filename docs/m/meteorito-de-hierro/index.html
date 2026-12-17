@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meteorito de hierro | Litoteca</title>
+<meta name="description" content="La única pieza de la colección que no nació en la Tierra. Es un trozo del núcleo metálico de un asteroide que se hizo pedazos hace miles de millones de años, vagó por el espacio y cayó acá.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 2 30 16 16 30 2 16z%27 fill=%27%231d6f73%27/%3E%3Cpath d=%27M16 2 20 17 2 16z%27 fill=%27%23fff%27 opacity=%27.35%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root {
+  --papel: #eef1ee;
+  --tinta: #1c2a2e;
+  --tinta2: #55656a;
+  --linea: #c8d1cf;
+  --ui: #1d6f73;
+  --alerta: #a8431b;
+  --blanco: #fbfcfb;
+  --display: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", sans-serif;
+  --texto: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta);
+  font-family: var(--texto); font-size: 17px; line-height: 1.55;
+}
+a { color: var(--ui); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--ui); outline-offset: 2px; }
+img, svg { max-width: 100%; display: block; }
+
+.barra {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  max-width: 1040px; margin: 0 auto; padding: 18px 20px 10px;
+}
+.barra a { text-decoration: none; font-weight: 600; }
+.barra .marca { font-family: var(--display); font-weight: 800; font-size: 1.25rem; color: var(--tinta); letter-spacing: -0.01em; }
+
+main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 64px; }
+
+/* ---------- La carta ---------- */
+.carta {
+  --a: #ccc; --b: #eee; --ink: #111;
+  position: relative; width: 100%; max-width: 380px; aspect-ratio: 5 / 7;
+  background: var(--a); color: var(--ink);
+  border-radius: 20px; padding: 16px 16px 14px 44px;
+  display: grid; grid-template-rows: auto 1fr auto auto; gap: 10px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 18px 30px -18px rgba(28,42,46,.55), 0 2px 0 rgba(28,42,46,.25);
+  overflow: hidden;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out;
+}
+.carta.viva { transition: none; }
+.carta::after { /* un único brillo al cargar */
+  content: ""; position: absolute; inset: -40% -60%;
+  background: linear-gradient(105deg, transparent 45%, rgba(255,255,255,.45) 50%, transparent 55%);
+  transform: translateX(-60%); animation: brillo 1.4s .25s ease-out 1 both; pointer-events: none;
+}
+@keyframes brillo { to { transform: translateX(60%); } }
+@media (prefers-reduced-motion: reduce) { .carta::after { animation: none; opacity: 0; } }
+
+/* Columna de dureza: escala de Mohs de 1 (abajo) a 10 (arriba) */
+.mohs {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 30px;
+  display: flex; flex-direction: column-reverse; padding: 12px 0 12px 8px; gap: 3px; margin: 0; list-style: none;
+}
+.mohs li { flex: 1; border-radius: 3px; border: 1.5px solid var(--ink); color: var(--ink); opacity: .3; font-size: 9px; font-weight: 800; line-height: 1; display: grid; place-items: center; }
+.mohs li.on { background: var(--ink); color: var(--a); opacity: .92; }
+.mohs li.medio { background: linear-gradient(to top, var(--ink) 50%, transparent 50%); opacity: .9; color: transparent; }
+
+.carta header { min-width: 0; }
+.carta .num { margin: 0; font-size: .78rem; font-weight: 600; opacity: .75; }
+.carta h1, .carta h2 {
+  margin: 2px 0 0; font-family: var(--display); font-weight: 800; letter-spacing: -0.02em;
+  font-size: clamp(1.55rem, 7.2vw, 2rem); line-height: 1.02; text-wrap: balance;
+}
+.carta .apodo { margin: 4px 0 0; font-size: .9rem; line-height: 1.25; opacity: .85; }
+.carta .arte {
+  position: relative; background: #0e131b; border-radius: 12px; border: 2px solid var(--ink);
+  display: grid; place-items: center; min-height: 0; overflow: hidden;
+}
+.carta .arte svg { width: 100%; height: 100%; }
+.carta .linea { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0; font-size: .86rem; }
+.carta .tipo { font-weight: 700; }
+.carta .formula { font-variant-numeric: tabular-nums; text-align: right; }
+.stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 6px 10px; margin: 0; padding-top: 9px; border-top: 2px solid var(--ink); }
+.stats div { min-width: 0; }
+.stats dt { font-size: .7rem; font-weight: 600; opacity: .75; }
+.stats dd { margin: 0; font-weight: 800; font-size: .98rem; white-space: nowrap; }
+.pips i { font-style: normal; opacity: .25; }
+.pips i.on { opacity: 1; }
+.rombos { display: inline-flex; gap: 4px; align-items: center; height: 1.4em; }
+.rombos i { width: 9px; height: 9px; transform: rotate(45deg); border: 1.5px solid currentColor; opacity: .3; }
+.rombos i.on { background: currentColor; opacity: 1; }
+
+/* ---------- Página de ficha ---------- */
+.ficha { display: grid; gap: 28px; }
+.ficha .carta { margin: 0 auto; }
+@media (min-width: 880px) {
+  .ficha { grid-template-columns: 380px 1fr; gap: 48px; align-items: start; }
+  .ficha .carta { position: sticky; top: 20px; }
+}
+.texto { max-width: 62ch; }
+.texto .bajada { font-size: 1.18rem; line-height: 1.45; margin: 0 0 8px; }
+.texto .pieza { color: var(--tinta2); margin: 0 0 6px; }
+.texto h2 { font-family: var(--display); font-weight: 700; font-size: 1.3rem; letter-spacing: -0.01em; margin: 30px 0 6px; }
+.texto p { margin: 0 0 10px; }
+.texto ul { margin: 0; padding-left: 1.1em; }
+.texto li { margin-bottom: 6px; }
+.nota { color: var(--tinta2); font-size: .9rem; }
+.escala { font-weight: 800; letter-spacing: .04em; margin-right: 8px; }
+
+.texto .paises { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.paises li { margin: 0; }
+.paises .fila { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+.paises .barra-p { height: 10px; border-radius: 5px; background: var(--linea); overflow: hidden; margin-top: 3px; }
+.paises .barra-p span { display: block; height: 100%; background: var(--ui); border-radius: 5px; }
+.paises small { color: var(--tinta2); font-size: .9rem; font-weight: 400; }
+
+.cuidado { border-left: 6px solid var(--ui); background: var(--blanco); padding: 12px 16px; border-radius: 0 10px 10px 0; }
+.cuidado.cuidado-si { border-color: var(--alerta); }
+.cuidado strong { display: block; }
+.probar { background: var(--tinta); color: var(--papel); padding: 16px 18px; border-radius: 12px; margin-top: 30px; }
+.probar h2 { margin-top: 0; color: inherit; }
+.probar p { margin: 0; }
+
+.vecinos { display: flex; justify-content: space-between; gap: 16px; margin-top: 36px; padding-top: 16px; border-top: 2px solid var(--linea); }
+.vecinos a { text-decoration: none; font-weight: 600; }
+
+/* ---------- Índice ---------- */
+.portada h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 9vw, 4rem); line-height: .98; letter-spacing: -0.03em; margin: 18px 0 10px; text-wrap: balance; }
+.portada p { max-width: 56ch; margin: 0 0 26px; font-size: 1.1rem; }
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.mini {
+  display: grid; gap: 6px; text-decoration: none; color: var(--ink); background: var(--a);
+  border-radius: 14px; padding: 10px; box-shadow: 0 2px 0 rgba(28,42,46,.25);
+}
+.mini .arte { position: relative; background: #0e131b; border: 2px solid var(--ink); border-radius: 9px; aspect-ratio: 3 / 2; overflow: hidden; }
+.mini .num { font-size: .72rem; font-weight: 600; opacity: .75; }
+.mini strong { font-family: var(--display); font-weight: 800; font-size: 1.05rem; line-height: 1.05; }
+.mini .pips { font-weight: 800; font-size: .85rem; }
+.pie { margin-top: 40px; color: var(--tinta2); font-size: .92rem; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+
+/* ---------- Formularios y Mi colección ---------- */
+.panel { background: var(--blanco); border: 2px solid var(--tinta); border-radius: 14px; padding: 18px; max-width: 520px; }
+.panel h2 { font-family: var(--display); margin: 0 0 8px; font-size: 1.3rem; }
+label { display: block; font-weight: 600; margin: 12px 0 4px; }
+input[type=text], input[type=email], input[type=password], input[type=url], textarea {
+  width: 100%; font: inherit; padding: 10px 12px; border: 2px solid var(--tinta); border-radius: 9px; background: #fff; color: var(--tinta);
+}
+button, .boton {
+  font: inherit; font-weight: 700; cursor: pointer; border: 2px solid var(--tinta); border-radius: 999px;
+  padding: 10px 18px; background: var(--tinta); color: var(--papel); text-decoration: none; display: inline-block;
+}
+button.sec, .boton.sec { background: transparent; color: var(--tinta); }
+button[disabled] { opacity: .5; cursor: wait; }
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.aviso { background: #fff4e8; border: 2px solid var(--alerta); border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+.oculto { display: none !important; }
+.candidatos { display: grid; gap: 10px; margin: 12px 0; padding: 0; list-style: none; }
+.candidatos li { border: 2px solid var(--linea); border-radius: 10px; padding: 10px 12px; background: #fff; }
+.candidatos button { margin-top: 8px; padding: 6px 14px; }
+.mios { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; margin-top: 16px; }
+.mio { background: var(--blanco); border: 2px solid var(--tinta); border-radius: 12px; overflow: hidden; }
+.mio img { aspect-ratio: 1; object-fit: cover; width: 100%; background: var(--linea); }
+.mio div { padding: 8px 10px 10px; }
+.mio strong { display: block; font-family: var(--display); }
+.mio small { color: var(--tinta2); }
+.vista-previa { max-width: 260px; border-radius: 10px; border: 2px solid var(--tinta); margin-top: 12px; }
+
+/* ---------- Etiquetas para imprimir ---------- */
+.hoja { display: flex; flex-wrap: wrap; gap: 0; margin-top: 18px; }
+.etq {
+  --a: #ddd; --ink: #111; background: #fff; color: #111; border: .2mm dashed #888;
+  display: flex; align-items: center; gap: 2mm; padding: 2mm; overflow: hidden; font-family: var(--texto); line-height: 1.15;
+}
+.etq svg { flex: none; }
+.etq .t { min-width: 0; }
+.etq b { display: block; font-family: var(--display); font-weight: 800; overflow-wrap: anywhere; }
+.etq .franja { align-self: stretch; width: 2.5mm; background: var(--a); border-radius: .8mm; flex: none; }
+.etq-caja { width: 50mm; height: 30mm; }
+.etq-caja b { font-size: 9pt; } .etq-caja span { font-size: 7pt; display: block; }
+.etq-frasco { width: 42mm; height: 17mm; }
+.etq-frasco b { font-size: 8pt; } .etq-frasco span { font-size: 6.5pt; display: block; }
+.etq-petri { width: 32mm; height: 32mm; border-radius: 50%; flex-direction: column; justify-content: center; gap: .6mm; padding: 2mm; border: .2mm dashed #888; box-shadow: inset 0 0 0 1.2mm var(--a); }
+.etq-petri .t { text-align: center; max-width: 22mm; }
+.etq-petri b { font-size: 5pt; line-height: 1.05; }
+.etq-tapa { width: 95mm; height: 55mm; padding: 4mm; gap: 4mm; }
+.etq-tapa b { font-size: 17pt; line-height: 1; } .etq-tapa span { font-size: 9pt; display: block; margin-top: 2mm; }
+.grupo-etq h2 { font-family: var(--display); font-size: 1.2rem; margin: 28px 0 0; }
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body { background: #fff; font-size: 10pt; }
+  .barra, .no-imprimir, .pie { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .grupo-etq { break-inside: avoid; }
+  .grupo-etq h2 { font-size: 9pt; margin: 4mm 0 1mm; }
+  .etq { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ---------- Rareza, brillo holográfico y piezas por conseguir ---------- */
+.sello {
+  position: absolute; top: 8px; right: 8px; padding: 3px 10px; border-radius: 999px;
+  background: rgba(14,19,27,.78); color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .01em;
+  border: 1.5px solid rgba(255,255,255,.55);
+}
+.r3 .sello { background: #1d4ed8; border-color: #bcd0ff; }
+.r4 .sello { background: linear-gradient(100deg, #f7c948, #f2994a 45%, #f7c948); color: #3a2203; border-color: #fff3c4; }
+.carta.r3::before, .carta.r4::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: color-dodge; opacity: .5;
+  background: linear-gradient(115deg, transparent 18%, rgba(255,60,140,.5) 34%, rgba(60,210,255,.5) 50%, rgba(255,230,80,.5) 66%, transparent 82%);
+  background-size: 260% 260%; background-position: var(--mx, 50%) var(--my, 50%);
+  animation: foil 7s ease-in-out infinite alternate;
+}
+.carta.r4::before { opacity: .7; }
+.carta.viva::before { animation: none; }
+@keyframes foil { from { background-position: 0% 30%; } to { background-position: 100% 70%; } }
+.arte .destellos { transform-origin: center; animation: titilar 2.6s ease-in-out infinite alternate; }
+@keyframes titilar { from { opacity: .35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .carta { transform: none; }
+  .carta.r3::before, .carta.r4::before, .arte .destellos { animation: none; }
+}
+.incognita {
+  display: none; position: absolute; inset: 0; place-items: center; color: #fff; opacity: .9;
+  font-family: var(--display); font-weight: 800; font-size: 5rem; line-height: 1; text-shadow: 0 2px 0 rgba(0,0,0,.4);
+}
+.falta .pieza { filter: brightness(0); opacity: .6; }
+.falta .destellos { display: none; }
+.falta .incognita { display: grid; }
+.falta .arte { border-style: dashed; }
+.mini.falta { filter: saturate(.35); }
+.mini .incognita { font-size: 2.4rem; }
+.carta.festejo { animation: festejo .9s ease-out 1; }
+@keyframes festejo {
+  0% { transform: perspective(900px) scale(.92) rotateY(-18deg); filter: brightness(2.2); }
+  55% { transform: perspective(900px) scale(1.06) rotateY(6deg); filter: brightness(1.25); }
+  100% { transform: perspective(900px) scale(1) rotateY(0); filter: none; }
+}
+.mision { background: var(--blanco); border: 2px dashed var(--tinta); border-radius: 14px; padding: 14px 18px 16px; margin: 14px 0 6px; }
+.mision h2 { margin-top: 0; }
+.mision .si-tengo, .mision.lograda .si-falta { display: none; }
+.mision.lograda .si-tengo { display: revert; }
+.mision.lograda { border-style: solid; border-color: var(--ui); }
+.titulo-seccion { font-family: var(--display); margin-top: 34px; }
+
+/* ---------- Portada: progreso, escalera de Mohs y filas de la caja ---------- */
+.progreso { max-width: 420px; margin: 0 0 8px; }
+.progreso p { margin: 6px 0 0; font-size: 1rem; }
+.progreso strong { font-family: var(--display); font-size: 1.5rem; }
+.progreso-barra { height: 14px; border-radius: 7px; background: var(--linea); overflow: hidden; border: 2px solid var(--tinta); }
+.progreso-barra span { display: block; height: 100%; background: var(--ui); transition: width .5s; }
+.mohs-mision { margin: 30px 0 8px; }
+.mohs-mision h2, .fila-caja h2 { font-family: var(--display); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.01em; margin: 0 0 6px; }
+.mohs-mision p { max-width: 62ch; margin: 0 0 14px; }
+.escalera { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; align-items: end; max-width: 760px; }
+.escalera li { margin: 0; }
+.escalera a, .escalera li > span {
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; text-decoration: none;
+  background: var(--tinta); color: var(--papel); border-radius: 6px 6px 0 0; padding: 6px 2px; text-align: center; overflow: hidden;
+}
+.escalera b { font-family: var(--display); font-size: 1.15rem; line-height: 1; }
+.escalera a span, .escalera li > span span { font-size: .62rem; line-height: 1.1; overflow-wrap: anywhere; }
+.escalera li:nth-child(1) > * { height: 44px; } .escalera li:nth-child(2) > * { height: 54px; } .escalera li:nth-child(3) > * { height: 64px; }
+.escalera li:nth-child(4) > * { height: 74px; } .escalera li:nth-child(5) > * { height: 84px; } .escalera li:nth-child(6) > * { height: 94px; }
+.escalera li:nth-child(7) > * { height: 104px; } .escalera li:nth-child(8) > * { height: 114px; } .escalera li:nth-child(9) > * { height: 124px; }
+.escalera li:nth-child(10) > * { height: 134px; }
+.escalera li.falta a { background: transparent; color: var(--tinta); border: 2px dashed var(--tinta); border-bottom: 0; }
+.escalera li.imposible > span { background: transparent; color: var(--tinta2); border: 2px dotted var(--tinta2); border-bottom: 0; }
+.fila-caja { margin-top: 34px; }
+.fila-caja .grilla { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.mini .num em { font-style: normal; font-weight: 800; float: right; }
+
+/* ---------- Sticker de celda (40 × 24 mm) ---------- */
+.etq-celda { width: 40mm; height: 24mm; padding: 1.5mm; gap: 1.5mm; justify-content: space-between; border-left: 2mm solid var(--a); }
+.etq-celda .izq { display: flex; flex-direction: column; gap: 1mm; min-width: 0; flex: 1; }
+.etq-celda .fig { position: relative; width: 19mm; height: 12.6mm; border-radius: 1.2mm; overflow: hidden; background: #0e131b; }
+.etq-celda .fig svg { width: 100%; height: 100%; }
+.etq-celda .incognita { font-size: 9mm; }
+.etq-celda b { font-size: 6.2pt; line-height: 1.02; }
+.etq-celda .t span { font-size: 5pt; display: block; }
+.etq-celda.falta { border-style: dashed; border-left-style: solid; border-left-color: #999; }
+.etq-celda.falta .fig { filter: grayscale(1); }
+
+/* Escenario de la ilustración: resplandor del color de la pieza sobre fondo oscuro */
+.carta .arte, .mini .arte, .etq-celda .fig {
+  background: radial-gradient(circle at 50% 52%, color-mix(in srgb, var(--a) 78%, #fff) 0%, color-mix(in srgb, var(--a) 55%, #0e131b) 38%, #0e131b 100%);
+}
+.arte svg, .fig svg { overflow: visible; }
+.falta .rayos { opacity: .5; }
+</style>
+</head>
+<body>
+<nav class="barra"><a class="marca" href="/litoteca/">Litoteca</a><a href="/litoteca/mi-coleccion/">Mis hallazgos</a></nav>
+<main>
+<div class="ficha">
+<article class="carta r4 falta" data-slug="meteorito-de-hierro" style="--a:#2c3447;--b:#d9deea;--ink:#eef2fb">
+<ol class="mohs" aria-label="Dureza 4,5 en la escala de Mohs, de 1 a 10"><li class="on">1</li><li class="on">2</li><li class="on">3</li><li class="on">4</li><li class="medio">5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li></ol>
+<header>
+<p class="num">N.º 06 de 25</p>
+<h1>Meteorito de hierro</h1>
+<p class="apodo">Un pedazo del núcleo de otro mundo</p>
+</header>
+<div class="arte"><svg viewBox="0 0 300 200" overflow="visible" role="img" aria-label="Meteorito de hierro con hoyuelos y una cara cortada con bandas cruzadas" xmlns="http://www.w3.org/2000/svg"><g class="rayos"><polygon points="150,104 409,86 409,122" fill="#fff" opacity=".07"/><polygon points="150,104 392,200 376,233" fill="#fff" opacity=".07"/><polygon points="150,104 326,295 298,318" fill="#fff" opacity=".07"/><polygon points="150,104 225,353 190,361" fill="#fff" opacity=".07"/><polygon points="150,104 110,361 75,353" fill="#fff" opacity=".07"/><polygon points="150,104 2,318 -26,295" fill="#fff" opacity=".07"/><polygon points="150,104 -76,233 -92,200" fill="#fff" opacity=".07"/><polygon points="150,104 -109,122 -109,86" fill="#fff" opacity=".07"/><polygon points="150,104 -92,8 -76,-25" fill="#fff" opacity=".07"/><polygon points="150,104 -26,-87 2,-110" fill="#fff" opacity=".07"/><polygon points="150,104 75,-145 110,-153" fill="#fff" opacity=".07"/><polygon points="150,104 190,-153 225,-145" fill="#fff" opacity=".07"/><polygon points="150,104 298,-110 326,-87" fill="#fff" opacity=".07"/><polygon points="150,104 376,-25 392,8" fill="#fff" opacity=".07"/></g><ellipse cx="150" cy="180" rx="100" ry="9" fill="#000" opacity=".35"/><g class="pieza" transform="translate(150 100) scale(1.08) translate(-150 -102)"><defs><clipPath id="cmeteoritodehierroc"><polygon points="164,164 226,142 240,92 204,48 176,96"/></clipPath></defs><path d="M20,28 L92,70M34,14 L104,56M10,50 L78,88" stroke="#ffd27a" stroke-width="3" stroke-linecap="round" opacity=".7"/><polygon points="66,112 84,62 138,40 204,48 240,92 226,142 164,164 98,152" fill="#3a3028" stroke="#0e0a07" stroke-width="1.5"/><polygon points="164,164 226,142 240,92 204,48 176,96" fill="#9aa3b0"/><g clip-path="url(#cmeteoritodehierroc)"><line x1="150" y1="60" x2="120" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".55"/><line x1="130" y1="60" x2="178" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".45"/><line x1="162" y1="60" x2="132" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".55"/><line x1="142" y1="60" x2="190" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".45"/><line x1="174" y1="60" x2="144" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".55"/><line x1="154" y1="60" x2="202" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".45"/><line x1="186" y1="60" x2="156" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".55"/><line x1="166" y1="60" x2="214" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".45"/><line x1="198" y1="60" x2="168" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".55"/><line x1="178" y1="60" x2="226" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".45"/><line x1="210" y1="60" x2="180" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".55"/><line x1="190" y1="60" x2="238" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".45"/><line x1="222" y1="60" x2="192" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".55"/><line x1="202" y1="60" x2="250" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".45"/><line x1="234" y1="60" x2="204" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".55"/><line x1="214" y1="60" x2="262" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".45"/><line x1="246" y1="60" x2="216" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".55"/><line x1="226" y1="60" x2="274" y2="170" stroke="#eef2fb" stroke-width="1" opacity=".45"/></g><ellipse cx="108" cy="92" rx="15" ry="10" fill="#1c1611" opacity=".7"/><ellipse cx="128" cy="130" rx="13" ry="8" fill="#1c1611" opacity=".7"/><ellipse cx="142" cy="68" rx="10" ry="6" fill="#1c1611" opacity=".6"/><path d="M86,70 C100,56 120,48 138,46" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".3"/></g><g class="destellos"><path d="M48,33 L50.42,41.58 L59,44 L50.42,46.42 L48,55 L45.58,46.42 L37,44 L45.58,41.58Z" fill="#fff" opacity="0.9"/><path d="M254,52 L255.76,58.24 L262,60 L255.76,61.76 L254,68 L252.24,61.76 L246,60 L252.24,58.24Z" fill="#fff" opacity="0.8"/><path d="M240,144 L241.32,148.68 L246,150 L241.32,151.32 L240,156 L238.68,151.32 L234,150 L238.68,148.68Z" fill="#fff" opacity="0.7"/><path d="M62,145 L63.1,148.9 L67,150 L63.1,151.1 L62,155 L60.9,151.1 L57,150 L60.9,148.9Z" fill="#fff" opacity="0.6"/></g></svg><span class="sello">Épica</span><span class="incognita" aria-hidden="true">?</span></div>
+<p class="linea"><span class="tipo">Meteorito</span><span class="formula">Fe + Ni</span></p>
+<dl class="stats">
+<div><dt>Valor</dt><dd><span class="pips" aria-label="4 de 5"><i class="on">$</i><i class="on">$</i><i class="on">$</i><i class="on">$</i><i>$</i></span></dd></div>
+<div><dt>Abundancia</dt><dd><span class="rombos" aria-label="1 de 5"><i class="on"></i><i></i><i></i><i></i><i></i></span></dd></div>
+<div><dt>Dureza</dt><dd>4,5</dd></div>
+<div><dt>Cuidado</dt><dd>Atención</dd></div>
+</dl>
+</article>
+<div class="texto">
+<p class="bajada">La única pieza de la colección que no nació en la Tierra. Es un trozo del núcleo metálico de un asteroide que se hizo pedazos hace miles de millones de años, vagó por el espacio y cayó acá.</p>
+<section class="mision" data-mision="meteorito-de-hierro">
+<h2>Misión: conseguirla</h2>
+<p class="si-falta">Su lugar es el N.º 06 de la caja, en la fila de metales y óxidos. Buscá una de hasta 2,5 cm, que es lo que entra en la celda.</p>
+<p class="si-falta">Compralo solo en tiendas de museos o vendedores serios, y pedí el nombre de la caída. En el Cráter del Meteoro, en Arizona, venden fragmentos de Canyon Diablo. Desconfiá de los baratos: las pruebas son imán, mucho peso y ninguna burbuja.</p>
+<p class="si-tengo">Conseguida. Ya ocupa su lugar, el N.º 06 de la caja, en la fila de metales y óxidos.</p>
+<div class="acciones"><button type="button" class="si-falta" data-conseguir="meteorito-de-hierro">Ya la conseguí</button><button type="button" class="sec si-tengo" data-soltar="meteorito-de-hierro">Me equivoqué, todavía no</button></div>
+</section>
+<h2>De qué está hecha</h2><p>Una aleación natural de hierro con algo de níquel, la misma mezcla que se cree que forma el centro de nuestro planeta. Tener uno es lo más cerca que vas a estar de tocar el núcleo de un mundo.</p><p class="nota">Hierro y níquel. Fórmula: Fe + Ni</p>
+<h2>Cómo se forma</h2><p>Dentro de asteroides grandes, el metal fundido se hundió hasta el centro y se enfrió durante millones de años. Después, choques entre asteroides los destrozaron y liberaron fragmentos de ese núcleo.</p>
+<h2>Cómo se extrae</h2><p>No se extrae: se encuentra. Se buscan con detectores de metales en desiertos y campos donde se sabe que hubo una caída, o sobre el hielo de la Antártida, donde resaltan a simple vista.</p>
+<h2>Dónde se encuentra</h2><p class="nota">Caídas famosas de meteoritos de hierro</p><ul class="paises"><li><div class="fila"><span>Estados Unidos</span></div><small>Canyon Diablo: el que abrió el Cráter del Meteoro, en Arizona</small></li><li><div class="fila"><span>Rusia</span></div><small>Sikhote-Alin: cayó en 1947, a la vista de testigos</small></li><li><div class="fila"><span>Suecia</span></div><small>Muonionalusta: de los más antiguos que se conocen</small></li><li><div class="fila"><span>Namibia</span></div><small>Gibeon, y también Hoba, el meteorito más grande del mundo</small></li><li><div class="fila"><span>Argentina</span></div><small>Campo del Cielo, en Chaco: cayó hace unos 4.000 años</small></li></ul><p>Los meteoritos de Campo del Cielo están protegidos por ley en Argentina y no se pueden vender ni sacar del país. Por eso este hay que conseguirlo afuera.</p><p class="nota">Cada meteorito lleva el nombre del lugar donde cayó.</p>
+<h2>Cuánto vale</h2><p><span class="escala"><span class="pips" aria-label="4 de 5"><i class="on">$</i><i class="on">$</i><i class="on">$</i><i class="on">$</i><i>$</i></span></span>Cara. Se vende por gramo. Un fragmento chico es accesible; una lámina cortada y pulida con su dibujo interno cuesta bastante más.</p>
+<h2>Qué tan común es</h2><p><span class="escala"><span class="rombos" aria-label="1 de 5"><i class="on"></i><i></i><i></i><i></i><i></i></span></span> Muy rara. Rarísimo: de todo lo que cae a la Tierra, solo una pequeña parte es de hierro, y casi todo cae al mar.</p>
+<h2>Para qué se usa</h2><ul><li>Los primeros objetos de hierro de la humanidad se hicieron con meteoritos, antes de saber fundir el mineral.</li><li>La daga de Tutankamón tiene hoja de hierro de meteorito.</li><li>Hoy se estudian para entender cómo se formaron los planetas.</li></ul>
+<h2>Datos curiosos</h2><ul><li>Tienen unos 4.500 millones de años: son más viejos que cualquier roca de la Tierra.</li><li>Cortados y tratados con ácido muestran un dibujo de bandas cruzadas. Se forma cuando el metal se enfría apenas unos grados cada millón de años, así que es imposible de falsificar.</li><li>Hoba, en Namibia, pesa unas 60 toneladas y nunca se movió del lugar donde cayó.</li></ul>
+<h2>Textura y colores</h2><p>Metal oscuro, pesado, con hoyuelos como marcas de dedos en plastilina. Marrón o negro por fuera; gris plateado donde está cortado.</p>
+<h2>Dureza</h2><p>4,5 en la escala de Mohs, que va de 1 (talco, se raya con la uña) a 10 (diamante). La columna a la izquierda de la carta la muestra.</p>
+<h2>Toxicidad y cuidados</h2><div class="cuidado cuidado-si"><strong>Seguro, pero se oxida</strong>Se puede tocar sin problema. Es hierro: la humedad y el sudor de las manos lo oxidan. Guardalo seco y pasale un paño después de tocarlo.</div>
+<section class="probar"><h2>Probalo vos</h2><p>Acercale un imán: se pega con fuerza. Después sopesalo en una mano contra una piedra común del mismo tamaño: pesa más del doble.</p></section>
+<nav class="vecinos" aria-label="Otras piezas"><a href="/litoteca/m/corindon/">Anterior: Corindón</a><a href="/litoteca/m/fluorita-octaedrica/">Siguiente: Fluorita octaédrica</a></nav>
+</div>
+</div>
+</main>
+<script>window.LITO = {"total":25,"base":["pirita-cubica","fluorita-octaedrica","rosa-del-desierto","selenita-tv","diamante-herkimer","ojo-de-tigre","geoda-de-agata","labradorita","mica-amarilla","obsidiana-nevada","lapislazuli","agata-turritella"]};</script>
+<script src="/litoteca/album.js"></script>
+
+</body>
+</html>

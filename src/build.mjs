@@ -1,5 +1,5 @@
 // Genera el sitio estático en dist/ a partir de data/*.json. Sin dependencias.
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, cpSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { artFor } from "./art.mjs";
@@ -11,11 +11,12 @@ const col = leer("data/coleccion.json");
 const css = readFileSync(join(raiz, "src/styles.css"), "utf8");
 const total = minerales.length;
 const dist = join(raiz, "dist");
-// BASE: carpeta bajo la que se publica el sitio. "" para un dominio propio, "/litoteca" para GitHub Pages.
+// BASE: carpeta bajo la que se publica el sitio. "" para un dominio propio o Vercel, "/litoteca" para GitHub Pages.
 const BASE = (process.env.BASE ?? col.base ?? "").replace(/\/+$/, "");
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const dos = (n) => String(n).padStart(2, "0");
+const coma = (n) => String(n).replace(".", ",");
 const escribir = (ruta, html) => {
   const f = join(dist, ruta);
   mkdirSync(dirname(f), { recursive: true });
@@ -24,11 +25,20 @@ const escribir = (ruta, html) => {
 
 const ABUND = ["", "Muy rara", "Escasa", "Frecuente", "Común", "Muy común"];
 const VALOR = ["", "Muy accesible", "Accesible", "Precio medio", "Cara", "Muy cara"];
+const RAREZA = { 5: ["Común", 1], 4: ["Común", 1], 3: ["Poco común", 2], 2: ["Rara", 3], 1: ["Épica", 4] };
+const FILAS = ["", "Metales y óxidos", "Haluros, carbonatos y fosfatos", "Sulfatos", "Familia del cuarzo", "Silicatos", "Rocas"];
+// Escala de Mohs: qué pieza de la colección ocupa cada escalón.
+const MOHS = [
+  [1, "Talco", "talco"], [2, "Yeso", "selenita-tv"], [3, "Calcita", "calcita"], [4, "Fluorita", "fluorita-octaedrica"], [5, "Apatito", "apatito"],
+  [6, "Feldespato", "labradorita"], [7, "Cuarzo", "diamante-herkimer"], [8, "Topacio", "topacio"], [9, "Corindón", "corindon"], [10, "Diamante", null],
+];
+const tengo = minerales.filter((m) => m.estado === "tengo");
 
+const rareza = (m) => RAREZA[m.abundancia.nivel];
 const pips = (n) => `<span class="pips" aria-label="${n} de 5">${[1, 2, 3, 4, 5].map((i) => `<i${i <= n ? ' class="on"' : ""}>$</i>`).join("")}</span>`;
 const rombos = (n) => `<span class="rombos" aria-label="${n} de 5">${[1, 2, 3, 4, 5].map((i) => `<i${i <= n ? ' class="on"' : ""}></i>`).join("")}</span>`;
 const mohs = (d) =>
-  `<ol class="mohs" aria-label="Dureza ${String(d).replace(".", ",")} en la escala de Mohs, de 1 a 10">` +
+  `<ol class="mohs" aria-label="Dureza ${coma(d)} en la escala de Mohs, de 1 a 10">` +
   Array.from({ length: 10 }, (_, k) => {
     const i = k + 1;
     const c = i <= Math.floor(d) ? "on" : i - 0.5 === d ? "medio" : "";
@@ -36,8 +46,10 @@ const mohs = (d) =>
   }).join("") +
   `</ol>`;
 const estilo = (m) => `--a:${m.color.a};--b:${m.color.b};--ink:${m.color.ink}`;
+const clases = (m) => `r${rareza(m)[1]}${m.estado === "falta" ? " falta" : ""}`;
+const sello = (m) => `<span class="sello">${rareza(m)[0]}</span>`;
 
-const pagina = ({ titulo, desc, cuerpo, extraHead = "", scripts = "" }) => `<!doctype html>
+const pagina = ({ titulo, desc, cuerpo, scripts = "" }) => `<!doctype html>
 <html lang="${col.idioma}">
 <head>
 <meta charset="utf-8">
@@ -48,31 +60,33 @@ const pagina = ({ titulo, desc, cuerpo, extraHead = "", scripts = "" }) => `<!do
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
-<style>${css}</style>${extraHead}
+<style>${css}</style>
 </head>
 <body>
-<nav class="barra"><a class="marca" href="${BASE}/">${esc(col.marca)}</a><a href="${BASE}/mi-coleccion/">Mi colección</a></nav>
+<nav class="barra"><a class="marca" href="${BASE}/">${esc(col.marca)}</a><a href="${BASE}/mi-coleccion/">Mis hallazgos</a></nav>
 <main>
 ${cuerpo}
 </main>
+<script>window.LITO = ${JSON.stringify({ total, base: tengo.map((m) => m.slug) })};</script>
+<script src="${BASE}/album.js"></script>
 ${scripts}
 </body>
 </html>
 `;
 
-const carta = (m, h = "h1") => `<article class="carta" style="${estilo(m)}">
+const carta = (m, h = "h1") => `<article class="carta ${clases(m)}" data-slug="${m.slug}" style="${estilo(m)}">
 ${mohs(m.dureza)}
 <header>
 <p class="num">N.º ${dos(m.n)} de ${total}</p>
 <${h}>${esc(m.nombre)}</${h}>
 <p class="apodo">${esc(m.apodo)}</p>
 </header>
-<div class="arte">${artFor(m.slug, "c")}</div>
+<div class="arte">${artFor(m.slug, "c", m.color.a)}${sello(m)}<span class="incognita" aria-hidden="true">?</span></div>
 <p class="linea"><span class="tipo">${esc(m.tipo)}</span><span class="formula">${esc(m.formula)}</span></p>
 <dl class="stats">
 <div><dt>Valor</dt><dd>${pips(m.valor.nivel)}</dd></div>
 <div><dt>Abundancia</dt><dd>${rombos(m.abundancia.nivel)}</dd></div>
-<div><dt>Dureza</dt><dd>${String(m.dureza).replace(".", ",")}</dd></div>
+<div><dt>Dureza</dt><dd>${coma(m.dureza)}</dd></div>
 <div><dt>Cuidado</dt><dd>${m.toxicidad.nivel === "segura" ? "Segura" : "Atención"}</dd></div>
 </dl>
 </article>`;
@@ -94,11 +108,22 @@ const lista = (a) => `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
 // ---------- Fichas ----------
 minerales.forEach((m, i) => {
   const ant = minerales[(i - 1 + total) % total], sig = minerales[(i + 1) % total];
+  const lugar = `N.º ${dos(m.n)} de la caja, en la fila de ${FILAS[m.fila].toLowerCase()}`;
+  const estado =
+    m.estado === "tengo"
+      ? `<p class="pieza">Tu pieza mide ${esc(m.pieza.largo)} y pesa ${esc(m.pieza.peso)}${m.pieza.frasco ? ". Va guardada en su placa de Petri" : ""}. Su lugar es el ${lugar}.</p>`
+      : `<section class="mision" data-mision="${m.slug}">
+<h2>Misión: conseguirla</h2>
+<p class="si-falta">Su lugar es el ${lugar}. Buscá una de hasta 2,5 cm, que es lo que entra en la celda.</p>
+<p class="si-falta">${esc(m.buscar)}</p>
+<p class="si-tengo">Conseguida. Ya ocupa su lugar, el ${lugar}.</p>
+<div class="acciones"><button type="button" class="si-falta" data-conseguir="${m.slug}">Ya la conseguí</button><button type="button" class="sec si-tengo" data-soltar="${m.slug}">Me equivoqué, todavía no</button></div>
+</section>`;
   const cuerpo = `<div class="ficha">
 ${carta(m)}
 <div class="texto">
 <p class="bajada">${esc(m.descripcion)}</p>
-<p class="pieza">Tu pieza mide ${esc(m.pieza.largo)} y pesa ${esc(m.pieza.peso)}${m.pieza.frasco ? ". Va guardada en su placa de Petri" : ""}.</p>
+${estado}
 <h2>De qué está hecha</h2><p>${esc(m.composicion)}</p><p class="nota">${esc(m.familia)}. Fórmula: ${esc(m.formula)}</p>
 <h2>Cómo se forma</h2><p>${esc(m.formacion)}</p>
 <h2>Cómo se extrae</h2><p>${esc(m.extraccion)}</p>
@@ -108,7 +133,7 @@ ${carta(m)}
 <h2>Para qué se usa</h2>${lista(m.usos)}
 <h2>Datos curiosos</h2>${lista(m.particularidades)}
 <h2>Textura y colores</h2><p>${esc(m.textura)}</p>
-<h2>Dureza</h2><p>${String(m.dureza).replace(".", ",")} en la escala de Mohs, que va de 1 (talco, se raya con la uña) a 10 (diamante). La columna a la izquierda de la carta la muestra.</p>
+<h2>Dureza</h2><p>${coma(m.dureza)} en la escala de Mohs, que va de 1 (talco, se raya con la uña) a 10 (diamante). La columna a la izquierda de la carta la muestra.</p>
 <h2>Toxicidad y cuidados</h2><div class="cuidado ${m.toxicidad.nivel === "segura" ? "" : "cuidado-si"}"><strong>${esc(m.toxicidad.titulo)}</strong>${esc(m.toxicidad.texto)}</div>
 <section class="probar"><h2>Probalo vos</h2><p>${esc(m.experimento)}</p></section>
 <nav class="vecinos" aria-label="Otras piezas"><a href="${BASE}/m/${ant.slug}/">Anterior: ${esc(ant.nombre)}</a><a href="${BASE}/m/${sig.slug}/">Siguiente: ${esc(sig.nombre)}</a></nav>
@@ -122,33 +147,42 @@ ${carta(m)}
   );
 });
 
-// ---------- Índice ----------
+// ---------- Índice: la caja, fila por fila ----------
+const mini = (m) =>
+  `<a class="mini ${clases(m)}" data-slug="${m.slug}" href="${BASE}/m/${m.slug}/" style="${estilo(m)}"><div class="arte">${artFor(m.slug, "i", m.color.a)}<span class="incognita" aria-hidden="true">?</span></div><span class="num">N.º ${dos(m.n)} <em>${rareza(m)[0]}</em></span><strong>${esc(m.nombre)}</strong></a>`;
+const filasHtml = [1, 2, 3, 4, 5, 6]
+  .map((f) => `<section class="fila-caja"><h2>${FILAS[f]}</h2><div class="grilla">${minerales.filter((m) => m.fila === f).map(mini).join("\n")}</div></section>`)
+  .join("\n");
+const escalera = MOHS.map(([n, nombre, slug]) => {
+  const m = slug && minerales.find((x) => x.slug === slug);
+  return m
+    ? `<li class="${m.estado === "falta" ? "falta" : ""}" data-slug="${slug}"><a href="${BASE}/m/${slug}/"><b>${n}</b><span>${nombre}</span></a></li>`
+    : `<li class="imposible"><span><b>${n}</b><span>${nombre}</span></span></li>`;
+}).join("");
+
 escribir(
   "index.html",
   pagina({
     titulo: `${col.titulo} | ${col.marca}`,
     desc: col.bajada,
-    cuerpo: `<section class="portada"><h1>${esc(col.titulo)}</h1><p>${esc(col.bajada)}</p></section>
-<div class="grilla">
-${minerales
-  .map(
-    (m) => `<a class="mini" href="${BASE}/m/${m.slug}/" style="${estilo(m)}"><div class="arte">${artFor(m.slug, "i")}</div><span class="num">N.º ${dos(m.n)}</span><strong>${esc(m.nombre)}</strong>${pips(m.valor.nivel)}</a>`
-  )
-  .join("\n")}
-</div>
-<p class="pie"><a href="${BASE}/mi-coleccion/">Sumar una piedra nueva con una foto</a><a href="${BASE}/etiquetas/">Imprimir etiquetas con QR</a></p>`,
+    cuerpo: `<section class="portada"><h1>${esc(col.titulo)}</h1><p>${esc(col.bajada)}</p>
+<div class="progreso" aria-live="polite"><div class="progreso-barra"><span id="progreso-fill" style="width:${Math.round((tengo.length / total) * 100)}%"></span></div><p><strong id="progreso-n">${tengo.length}</strong> de ${total} piezas conseguidas</p></div>
+</section>
+<section class="mohs-mision"><h2>Misión: completar la escala de Mohs</h2><p>Diez escalones de dureza, del mineral más blando al más duro. Cada uno raya a todos los anteriores. El diamante es el único que no tiene lugar en la caja: ese queda para algún día.</p><ol class="escalera">${escalera}</ol></section>
+${filasHtml}
+<p class="pie"><a href="${BASE}/mi-coleccion/">Sumar un hallazgo que no está en la lista</a><a href="${BASE}/etiquetas/">Imprimir etiquetas con QR</a></p>`,
   })
 );
 
 // ---------- Etiquetas ----------
-const datosEtq = minerales.map((m) => ({ n: dos(m.n), nombre: m.nombre, formula: m.formula, a: m.color.a, frasco: m.pieza.frasco }));
+const datosEtq = minerales.map((m) => ({ n: dos(m.n), nombre: m.nombre, a: m.color.a, petri: !!(m.pieza && m.pieza.frasco), falta: m.estado === "falta", art: artFor(m.slug, "e", m.color.a) }));
 escribir(
   "etiquetas/index.html",
   pagina({
     titulo: `Etiquetas | ${col.marca}`,
-    desc: "Etiquetas con código QR para la caja y los estuches.",
+    desc: "Etiquetas con código QR para la caja.",
     cuerpo: `<section class="no-imprimir">
-<div class="portada"><h1>Etiquetas con QR</h1><p>Cada código lleva a la ficha de su pieza. Imprimí en papel autoadhesivo A4, al 100 % de escala (sin “ajustar a la página”), y recortá por la línea punteada.</p></div>
+<div class="portada"><h1>Etiquetas con QR</h1><p>Un sticker para el fondo de cada celda: a color las piezas que ya están, en gris las que faltan. Imprimí en papel autoadhesivo A4, al 100 % de escala (sin “ajustar a la página”) y con los gráficos de fondo activados.</p></div>
 <div class="panel"><label for="base">Dirección del sitio que van a abrir los QR</label><input id="base" type="url" inputmode="url" placeholder="https://tu-sitio.vercel.app"><p class="nota">Tiene que ser la dirección definitiva: una vez impresas, las etiquetas no se pueden cambiar.</p><div class="acciones"><button id="imprimir">Imprimir etiquetas</button></div></div>
 </section>
 <div id="hojas"></div>`,
@@ -164,21 +198,19 @@ function qr(texto, mm) {
   const n = q.getModuleCount(), m = 3, t = n + m * 2;
   let d = "";
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += "M" + (c + m) + "," + (r + m) + "h1v1h-1z";
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + mm + 'mm" height="' + mm + 'mm" viewBox="0 0 ' + t + " " + t + '" shape-rendering="crispEdges" role="img" aria-label="Código QR"><rect width="' + t + '" height="' + t + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+  return '<svg class="qr" xmlns="http://www.w3.org/2000/svg" width="' + mm + 'mm" height="' + mm + 'mm" viewBox="0 0 ' + t + " " + t + '" shape-rendering="crispEdges" role="img" aria-label="Código QR"><rect width="' + t + '" height="' + t + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
 }
 const e = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function dibujar() {
   const b = base.value.trim().replace(/\\/+$/, "");
   try { localStorage.setItem("litoteca-base", b); } catch (err) {}
-  const caja = DATOS.map((m) => '<div class="etq etq-caja" style="--a:' + m.a + '"><i class="franja"></i>' + qr(b + "/q/" + m.n, 20) + '<div class="t"><span>N.º ' + m.n + "</span><b>" + e(m.nombre) + "</b><span>" + e(m.formula) + "</span></div></div>").join("");
-  const frascos = DATOS.map((m) => '<div class="etq etq-frasco" style="--a:' + m.a + '"><i class="franja"></i>' + qr(b + "/q/" + m.n, 13) + '<div class="t"><span>N.º ' + m.n + "</span><b>" + e(m.nombre) + "</b></div></div>").join("");
-  const petri = DATOS.map((m) => '<div class="etq etq-petri" style="--a:' + m.a + '">' + qr(b + "/q/" + m.n, 15) + '<div class="t"><b>' + m.n + " " + e(m.nombre) + "</b></div></div>").join("");
-  const tapa = '<div class="etq etq-tapa">' + qr(b + "/", 40) + '<div class="t"><b>' + e(TITULO) + "</b><span>Escaneá este código para ver toda la colección. Cada pieza tiene además su propio código.</span></div></div>";
+  const celdas = DATOS.map((m) => '<div class="etq etq-celda' + (m.falta ? " falta" : "") + '" style="--a:' + m.a + '"><div class="izq"><div class="fig">' + m.art + (m.falta ? '<span class="incognita">?</span>' : "") + '</div><div class="t"><span>N.º ' + m.n + (m.falta ? " por conseguir" : "") + "</span><b>" + e(m.nombre) + "</b></div></div>" + qr(b + "/q/" + m.n, 15) + "</div>").join("");
+  const petri = DATOS.filter((m) => m.petri).map((m) => '<div class="etq etq-petri" style="--a:' + m.a + '">' + qr(b + "/q/" + m.n, 15) + '<div class="t"><b>' + m.n + " " + e(m.nombre) + "</b></div></div>").join("");
+  const tapa = '<div class="etq etq-tapa">' + qr(b + "/", 40) + '<div class="t"><b>' + e(TITULO) + "</b><span>" + DATOS.length + " lugares, " + DATOS.filter((m) => !m.falta).length + " piezas para empezar. Escaneá este código para ver la caja completa y lo que falta conseguir.</span></div></div>";
   document.getElementById("hojas").innerHTML =
     '<section class="grupo-etq"><h2>Tapa de la caja (95 × 55 mm)</h2><div class="hoja">' + tapa + "</div></section>" +
-    '<section class="grupo-etq"><h2>Casilleros de la caja (50 × 30 mm)</h2><div class="hoja">' + caja + "</div></section>" +
-    '<section class="grupo-etq"><h2>Tiras para celdas chicas o estuches (42 × 17 mm)</h2><div class="hoja">' + frascos + "</div></section>" +
-    '<section class="grupo-etq"><h2>Redondas para placas de Petri de 35 mm (Ø 32 mm)</h2><div class="hoja">' + petri + "</div></section>";
+    '<section class="grupo-etq"><h2>Fondo de cada celda (40 × 24 mm)</h2><div class="hoja">' + celdas + "</div></section>" +
+    '<section class="grupo-etq"><h2>Redondas para la base de las placas de Petri (Ø 32 mm)</h2><div class="hoja">' + petri + "</div></section>";
 }
 base.addEventListener("input", dibujar);
 document.getElementById("imprimir").addEventListener("click", () => window.print());
@@ -187,14 +219,14 @@ dibujar();
   })
 );
 
-// ---------- Mi colección ----------
+// ---------- Mis hallazgos (Supabase) ----------
 escribir(
   "mi-coleccion/index.html",
   pagina({
-    titulo: `Mi colección | ${col.marca}`,
-    desc: "Sumá tus propias piedras con una foto.",
-    cuerpo: `<section class="portada"><h1>Mi colección</h1><p>Sacale una foto a una piedra nueva, pedí ayuda para reconocerla y guardala junto a las demás.</p></section>
-<div id="sin-config" class="aviso oculto"><strong>Falta conectar la base de datos.</strong> Completá la dirección y la clave pública de Supabase en el archivo config.js (está explicado en el LEEME).</div>
+    titulo: `Mis hallazgos | ${col.marca}`,
+    desc: "Sumá piedras que no están en la lista, con una foto.",
+    cuerpo: `<section class="portada"><h1>Mis hallazgos</h1><p>Para las piedras que no están en la caja: sacales una foto, pedí ayuda para reconocerlas y guardalas en tu colección.</p></section>
+<div id="sin-config" class="aviso oculto"><strong>Esta parte todavía no está conectada.</strong> Las cartas y la caja funcionan igual. Para activar los hallazgos con foto hay que completar los datos de Supabase en config.js (está explicado en el LEEME).</div>
 <section id="acceso" class="panel oculto">
 <h2>Entrar</h2>
 <form id="form-acceso">
@@ -220,10 +252,10 @@ escribir(
 <div class="acciones"><button id="btn-guardar">Guardar en mi colección</button></div>
 </div>
 </div>
-<h2 style="font-family:var(--display);margin-top:34px">Mis piedras</h2>
+<h2 class="titulo-seccion">Mis piedras</h2>
 <p id="vacio" class="nota oculto">Todavía no sumaste ninguna. Sacale una foto a la primera.</p>
 <div id="mios" class="mios"></div>
-<p class="pie"><a href="${BASE}/">Ver las ${total} cartas de la colección</a><button class="sec" id="salir">Cerrar sesión</button></p>
+<p class="pie"><a href="${BASE}/">Ver la caja completa</a><button class="sec" id="salir">Cerrar sesión</button></p>
 </section>`,
     scripts: `<script src="${BASE}/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -235,5 +267,5 @@ escribir(
 mkdirSync(join(dist, "vendor"), { recursive: true });
 cpSync(join(raiz, "vendor/qrcode.js"), join(dist, "vendor/qrcode.js"));
 cpSync(join(raiz, "public"), dist, { recursive: true });
-writeFileSync(join(dist, "catalogo.json"), JSON.stringify(minerales.map((m) => ({ n: m.n, slug: m.slug, nombre: m.nombre }))));
+writeFileSync(join(dist, "catalogo.json"), JSON.stringify(minerales.map((m) => ({ n: m.n, slug: m.slug, nombre: m.nombre, estado: m.estado }))));
 console.log(`Listo: ${total} fichas en dist/`);
