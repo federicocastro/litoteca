@@ -98,7 +98,7 @@ minerales.forEach((m, i) => {
 ${carta(m)}
 <div class="texto">
 <p class="bajada">${esc(m.descripcion)}</p>
-<p class="pieza">Tu pieza mide ${esc(m.pieza.largo)} y pesa ${esc(m.pieza.peso)}${m.pieza.frasco ? ". Va guardada en su propio estuche" : ""}.</p>
+<p class="pieza">Tu pieza mide ${esc(m.pieza.largo)} y pesa ${esc(m.pieza.peso)}${m.pieza.frasco ? ". Va guardada en su placa de Petri" : ""}.</p>
 <h2>De qué está hecha</h2><p>${esc(m.composicion)}</p><p class="nota">${esc(m.familia)}. Fórmula: ${esc(m.formula)}</p>
 <h2>Cómo se forma</h2><p>${esc(m.formacion)}</p>
 <h2>Cómo se extrae</h2><p>${esc(m.extraccion)}</p>
@@ -172,11 +172,13 @@ function dibujar() {
   try { localStorage.setItem("litoteca-base", b); } catch (err) {}
   const caja = DATOS.map((m) => '<div class="etq etq-caja" style="--a:' + m.a + '"><i class="franja"></i>' + qr(b + "/q/" + m.n, 20) + '<div class="t"><span>N.º ' + m.n + "</span><b>" + e(m.nombre) + "</b><span>" + e(m.formula) + "</span></div></div>").join("");
   const frascos = DATOS.map((m) => '<div class="etq etq-frasco" style="--a:' + m.a + '"><i class="franja"></i>' + qr(b + "/q/" + m.n, 13) + '<div class="t"><span>N.º ' + m.n + "</span><b>" + e(m.nombre) + "</b></div></div>").join("");
+  const petri = DATOS.map((m) => '<div class="etq etq-petri" style="--a:' + m.a + '">' + qr(b + "/q/" + m.n, 15) + '<div class="t"><b>' + m.n + " " + e(m.nombre) + "</b></div></div>").join("");
   const tapa = '<div class="etq etq-tapa">' + qr(b + "/", 40) + '<div class="t"><b>' + e(TITULO) + "</b><span>Escaneá este código para ver toda la colección. Cada pieza tiene además su propio código.</span></div></div>";
   document.getElementById("hojas").innerHTML =
     '<section class="grupo-etq"><h2>Tapa de la caja (95 × 55 mm)</h2><div class="hoja">' + tapa + "</div></section>" +
     '<section class="grupo-etq"><h2>Casilleros de la caja (50 × 30 mm)</h2><div class="hoja">' + caja + "</div></section>" +
-    '<section class="grupo-etq"><h2>Frasquitos o cajitas (42 × 17 mm)</h2><div class="hoja">' + frascos + "</div></section>";
+    '<section class="grupo-etq"><h2>Tiras para celdas chicas o estuches (42 × 17 mm)</h2><div class="hoja">' + frascos + "</div></section>" +
+    '<section class="grupo-etq"><h2>Redondas para placas de Petri de 35 mm (Ø 32 mm)</h2><div class="hoja">' + petri + "</div></section>";
 }
 base.addEventListener("input", dibujar);
 document.getElementById("imprimir").addEventListener("click", () => window.print());

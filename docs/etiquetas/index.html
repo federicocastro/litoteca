@@ -180,6 +180,9 @@ button[disabled] { opacity: .5; cursor: wait; }
 .etq-caja b { font-size: 9pt; } .etq-caja span { font-size: 7pt; display: block; }
 .etq-frasco { width: 42mm; height: 17mm; }
 .etq-frasco b { font-size: 8pt; } .etq-frasco span { font-size: 6.5pt; display: block; }
+.etq-petri { width: 32mm; height: 32mm; border-radius: 50%; flex-direction: column; justify-content: center; gap: .6mm; padding: 2mm; border: .2mm dashed #888; box-shadow: inset 0 0 0 1.2mm var(--a); }
+.etq-petri .t { text-align: center; max-width: 22mm; }
+.etq-petri b { font-size: 5pt; line-height: 1.05; }
 .etq-tapa { width: 95mm; height: 55mm; padding: 4mm; gap: 4mm; }
 .etq-tapa b { font-size: 17pt; line-height: 1; } .etq-tapa span { font-size: 9pt; display: block; margin-top: 2mm; }
 .grupo-etq h2 { font-family: var(--display); font-size: 1.2rem; margin: 28px 0 0; }
@@ -205,7 +208,7 @@ button[disabled] { opacity: .5; cursor: wait; }
 </main>
 <script src="/litoteca/vendor/qrcode.js"></script>
 <script>
-const DATOS = [{"n":"01","nombre":"Pirita cúbica","formula":"FeS₂","a":"#e3c65a","frasco":true},{"n":"02","nombre":"Geoda de ágata","formula":"SiO₂","a":"#8fb4c9","frasco":false},{"n":"03","nombre":"Fluorita octaédrica","formula":"CaF₂","a":"#a48fd1","frasco":true},{"n":"04","nombre":"Rosa del desierto","formula":"CaSO₄·2H₂O","a":"#dcae7c","frasco":false},{"n":"05","nombre":"Diamante Herkimer","formula":"SiO₂","a":"#b9dbe6","frasco":true},{"n":"06","nombre":"Ojo de tigre","formula":"SiO₂ + óxidos de hierro","a":"#c98a2e","frasco":true},{"n":"07","nombre":"Labradorita","formula":"(Ca,Na)(Al,Si)₄O₈","a":"#6f8fa6","frasco":false},{"n":"08","nombre":"Obsidiana nevada","formula":"≈ 70–75 % SiO₂","a":"#5d6166","frasco":false},{"n":"09","nombre":"Ágata turritella","formula":"SiO₂ + fósiles","a":"#8a6a4f","frasco":false},{"n":"10","nombre":"Lapislázuli","formula":"Lazurita + calcita + pirita","a":"#2f55b0","frasco":false},{"n":"11","nombre":"Mica amarilla","formula":"KAl₂(AlSi₃O₁₀)(OH)₂","a":"#e0cf6a","frasco":false},{"n":"12","nombre":"Selenita TV","formula":"CaSO₄·2H₂O","a":"#cfd8dc","frasco":false}];
+const DATOS = [{"n":"01","nombre":"Pirita cúbica","formula":"FeS₂","a":"#e3c65a","frasco":false},{"n":"02","nombre":"Geoda de ágata","formula":"SiO₂","a":"#8fb4c9","frasco":false},{"n":"03","nombre":"Fluorita octaédrica","formula":"CaF₂","a":"#a48fd1","frasco":true},{"n":"04","nombre":"Rosa del desierto","formula":"CaSO₄·2H₂O","a":"#dcae7c","frasco":false},{"n":"05","nombre":"Diamante Herkimer","formula":"SiO₂","a":"#b9dbe6","frasco":true},{"n":"06","nombre":"Ojo de tigre","formula":"SiO₂ + óxidos de hierro","a":"#c98a2e","frasco":false},{"n":"07","nombre":"Labradorita","formula":"(Ca,Na)(Al,Si)₄O₈","a":"#6f8fa6","frasco":false},{"n":"08","nombre":"Obsidiana nevada","formula":"≈ 70–75 % SiO₂","a":"#5d6166","frasco":false},{"n":"09","nombre":"Ágata turritella","formula":"SiO₂ + fósiles","a":"#8a6a4f","frasco":false},{"n":"10","nombre":"Lapislázuli","formula":"Lazurita + calcita + pirita","a":"#2f55b0","frasco":false},{"n":"11","nombre":"Mica amarilla","formula":"KAl₂(AlSi₃O₁₀)(OH)₂","a":"#e0cf6a","frasco":false},{"n":"12","nombre":"Selenita TV","formula":"CaSO₄·2H₂O","a":"#cfd8dc","frasco":false}];
 const TITULO = "Mi litoteca";
 const base = document.getElementById("base");
 const guardada = (() => { try { return localStorage.getItem("litoteca-base"); } catch (e) { return null; } })();
@@ -223,11 +226,13 @@ function dibujar() {
   try { localStorage.setItem("litoteca-base", b); } catch (err) {}
   const caja = DATOS.map((m) => '<div class="etq etq-caja" style="--a:' + m.a + '"><i class="franja"></i>' + qr(b + "/q/" + m.n, 20) + '<div class="t"><span>N.º ' + m.n + "</span><b>" + e(m.nombre) + "</b><span>" + e(m.formula) + "</span></div></div>").join("");
   const frascos = DATOS.map((m) => '<div class="etq etq-frasco" style="--a:' + m.a + '"><i class="franja"></i>' + qr(b + "/q/" + m.n, 13) + '<div class="t"><span>N.º ' + m.n + "</span><b>" + e(m.nombre) + "</b></div></div>").join("");
+  const petri = DATOS.map((m) => '<div class="etq etq-petri" style="--a:' + m.a + '">' + qr(b + "/q/" + m.n, 15) + '<div class="t"><b>' + m.n + " " + e(m.nombre) + "</b></div></div>").join("");
   const tapa = '<div class="etq etq-tapa">' + qr(b + "/", 40) + '<div class="t"><b>' + e(TITULO) + "</b><span>Escaneá este código para ver toda la colección. Cada pieza tiene además su propio código.</span></div></div>";
   document.getElementById("hojas").innerHTML =
     '<section class="grupo-etq"><h2>Tapa de la caja (95 × 55 mm)</h2><div class="hoja">' + tapa + "</div></section>" +
     '<section class="grupo-etq"><h2>Casilleros de la caja (50 × 30 mm)</h2><div class="hoja">' + caja + "</div></section>" +
-    '<section class="grupo-etq"><h2>Frasquitos o cajitas (42 × 17 mm)</h2><div class="hoja">' + frascos + "</div></section>";
+    '<section class="grupo-etq"><h2>Tiras para celdas chicas o estuches (42 × 17 mm)</h2><div class="hoja">' + frascos + "</div></section>" +
+    '<section class="grupo-etq"><h2>Redondas para placas de Petri de 35 mm (Ø 32 mm)</h2><div class="hoja">' + petri + "</div></section>";
 }
 base.addEventListener("input", dibujar);
 document.getElementById("imprimir").addEventListener("click", () => window.print());

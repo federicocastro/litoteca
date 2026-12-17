@@ -7,8 +7,16 @@
     "tipo": "Mineral",
     "familia": "Sulfuro",
     "formula": "FeS₂",
-    "color": { "a": "#e3c65a", "b": "#f6ecc0", "ink": "#3a2f0b" },
-    "pieza": { "largo": "1,4 cm", "peso": "7,5 g", "frasco": true },
+    "color": {
+      "a": "#e3c65a",
+      "b": "#f6ecc0",
+      "ink": "#3a2f0b"
+    },
+    "pieza": {
+      "largo": "1,4 cm",
+      "peso": "7,5 g",
+      "frasco": false
+    },
     "descripcion": "Parece un dado de metal hecho en una fábrica, pero lo armó la naturaleza sola, átomo por átomo. La pirita es el sulfuro más común del planeta y durante siglos engañó a buscadores de oro que creyeron haberse hecho ricos.",
     "composicion": "Disulfuro de hierro: un átomo de hierro por cada dos de azufre. Esos átomos se acomodan en una red cúbica, y por eso el cristal crece en forma de cubo. Las caras suelen tener rayitas finas (estrías) que en cada cara van en una dirección distinta.",
     "formacion": "Aparece en casi todos los ambientes geológicos: en vetas por donde circuló agua caliente con minerales disueltos, en rocas sedimentarias como pizarras y carbón, y hasta reemplazando fósiles (hay amonites y caracoles convertidos en pirita). Los cubos sueltos y perfectos crecen dentro de rocas blandas como la marga, que les deja lugar para formarse sin deformarse.",
@@ -17,14 +25,32 @@
       "tipo": "Origen de los mejores cristales de colección",
       "nota": "No hay estadística mundial de pirita: casi no se explota como mineral propio.",
       "lista": [
-        { "n": "España", "nota": "Navajún, La Rioja: los cubos más perfectos del mundo" },
-        { "n": "Perú", "nota": "Huanzala y Quiruvilca: grupos grandes y brillantes" },
-        { "n": "Italia", "nota": "Isla de Elba: cristales clásicos de museo" },
-        { "n": "Estados Unidos", "nota": "Illinois: discos planos llamados soles de pirita" }
+        {
+          "n": "España",
+          "nota": "Navajún, La Rioja: los cubos más perfectos del mundo"
+        },
+        {
+          "n": "Perú",
+          "nota": "Huanzala y Quiruvilca: grupos grandes y brillantes"
+        },
+        {
+          "n": "Italia",
+          "nota": "Isla de Elba: cristales clásicos de museo"
+        },
+        {
+          "n": "Estados Unidos",
+          "nota": "Illinois: discos planos llamados soles de pirita"
+        }
       ]
     },
-    "valor": { "nivel": 2, "texto": "Barata en piezas chicas. Lo que sube el precio es la perfección: un cubo de Navajún de varios centímetros, todavía clavado en su roca, puede costar cientos de dólares." },
-    "abundancia": { "nivel": 5, "texto": "Es el sulfuro más abundante de la corteza terrestre. Lo difícil no es encontrar pirita, sino encontrar cubos limpios y enteros." },
+    "valor": {
+      "nivel": 2,
+      "texto": "Barata en piezas chicas. Lo que sube el precio es la perfección: un cubo de Navajún de varios centímetros, todavía clavado en su roca, puede costar cientos de dólares."
+    },
+    "abundancia": {
+      "nivel": 5,
+      "texto": "Es el sulfuro más abundante de la corteza terrestre. Lo difícil no es encontrar pirita, sino encontrar cubos limpios y enteros."
+    },
     "dureza": 6.5,
     "usos": [
       "Su nombre viene del griego pyr, fuego: al golpearla con acero saca chispas, y así se encendían las armas de chispa antiguas.",
@@ -38,7 +64,11 @@
       "A veces sí tiene oro de verdad atrapado adentro, en cantidades microscópicas."
     ],
     "textura": "Lisa y fría, con brillo de metal pulido. Caras planas, a veces con estrías finas. Amarillo latón pálido; con los años puede oscurecerse.",
-    "toxicidad": { "nivel": "cuidado", "titulo": "Segura al tacto, enemiga de la humedad", "texto": "No es venenosa para tocar. Pero si se guarda húmeda se oxida de a poco, se deshace en polvo y libera algo de ácido (los coleccionistas lo llaman enfermedad de la pirita). Guardala seca, no la laves y no la chupes." },
+    "toxicidad": {
+      "nivel": "cuidado",
+      "titulo": "Segura al tacto, enemiga de la humedad",
+      "texto": "No es venenosa para tocar. Pero si se guarda húmeda se oxida de a poco, se deshace en polvo y libera algo de ácido (los coleccionistas lo llaman enfermedad de la pirita). Guardala seca, no la laves y no la chupes."
+    },
     "experimento": "Buscá un azulejo viejo y usá el lado sin esmalte. Raspá suave una esquina del cubo y mirá el color de la raya. Anotá el resultado: es la prueba que usan los geólogos en el campo."
   },
   {
@@ -49,8 +79,16 @@
     "tipo": "Mineral",
     "familia": "Cuarzo microcristalino (calcedonia)",
     "formula": "SiO₂",
-    "color": { "a": "#8fb4c9", "b": "#dfeaf0", "ink": "#14303d" },
-    "pieza": { "largo": "2,5 cm", "peso": "4,7 g", "frasco": false },
+    "color": {
+      "a": "#8fb4c9",
+      "b": "#dfeaf0",
+      "ink": "#14303d"
+    },
+    "pieza": {
+      "largo": "2,5 cm",
+      "peso": "4,7 g",
+      "frasco": false
+    },
     "descripcion": "Por fuera, una piedra cualquiera. Por dentro, anillos de colores y a veces un hueco tapizado de cristales. Una geoda es una cápsula del tiempo: se llenó capa por capa durante miles de años.",
     "composicion": "Dióxido de silicio, lo mismo que el cuarzo y la arena. La diferencia es el tamaño: en el ágata los cristales son tan chiquitos que no se ven ni con lupa, y se apilan en bandas. Los colores vienen de pequeñas cantidades de hierro, manganeso y otros elementos.",
     "formacion": "Cuando la lava se enfría quedan burbujas de gas atrapadas, como en una gaseosa congelada. Mucho después, agua cargada de sílice se filtra por la roca y va dejando capas finísimas en las paredes de la burbuja. Si el agua se acaba antes de llenarla, queda un hueco donde crecen cristales de cuarzo.",
@@ -59,15 +97,36 @@
       "tipo": "Principales zonas de extracción",
       "nota": "No hay estadística oficial por país para el ágata.",
       "lista": [
-        { "n": "Brasil", "nota": "Rio Grande do Sul: el mayor productor del mundo" },
-        { "n": "Uruguay", "nota": "Artigas: ágatas y amatistas de la misma colada de lava" },
-        { "n": "México", "nota": "Chihuahua: ágatas de colores muy vivos" },
-        { "n": "Marruecos", "nota": "Geodas del Atlas" },
-        { "n": "Argentina", "nota": "Misiones y la Patagonia tienen ágatas propias" }
+        {
+          "n": "Brasil",
+          "nota": "Rio Grande do Sul: el mayor productor del mundo"
+        },
+        {
+          "n": "Uruguay",
+          "nota": "Artigas: ágatas y amatistas de la misma colada de lava"
+        },
+        {
+          "n": "México",
+          "nota": "Chihuahua: ágatas de colores muy vivos"
+        },
+        {
+          "n": "Marruecos",
+          "nota": "Geodas del Atlas"
+        },
+        {
+          "n": "Argentina",
+          "nota": "Misiones y la Patagonia tienen ágatas propias"
+        }
       ]
     },
-    "valor": { "nivel": 1, "texto": "De las piedras más accesibles. El precio sube con el tamaño, con bandas muy marcadas o con un hueco lleno de cristales." },
-    "abundancia": { "nivel": 4, "texto": "Común en regiones que tuvieron grandes derrames de lava, como el sur de Brasil, Uruguay y el noreste argentino." },
+    "valor": {
+      "nivel": 1,
+      "texto": "De las piedras más accesibles. El precio sube con el tamaño, con bandas muy marcadas o con un hueco lleno de cristales."
+    },
+    "abundancia": {
+      "nivel": 4,
+      "texto": "Común en regiones que tuvieron grandes derrames de lava, como el sur de Brasil, Uruguay y el noreste argentino."
+    },
     "dureza": 7,
     "usos": [
       "Adornos, sujetalibros y joyería desde hace más de 3.000 años.",
@@ -80,7 +139,11 @@
       "Hay geodas con agua atrapada adentro desde que se formaron. Se llaman enhydros y al moverlas se ve la burbuja."
     ],
     "textura": "Áspera y opaca por fuera, como cáscara. Por dentro, lisa como vidrio si está pulida, o con cristalitos que raspan. Bandas grises, blancas y celestes.",
-    "toxicidad": { "nivel": "segura", "titulo": "Segura", "texto": "Se puede tocar y lavar sin problema. El único riesgo aparece al cortarla o lijarla: el polvo de sílice no se debe respirar." },
+    "toxicidad": {
+      "nivel": "segura",
+      "titulo": "Segura",
+      "texto": "Se puede tocar y lavar sin problema. El único riesgo aparece al cortarla o lijarla: el polvo de sílice no se debe respirar."
+    },
     "experimento": "Iluminala desde atrás con la linterna del celular en un cuarto oscuro. Las bandas más finas dejan pasar la luz y aparecen dibujos que a simple vista no se ven."
   },
   {
@@ -91,8 +154,16 @@
     "tipo": "Mineral",
     "familia": "Haluro",
     "formula": "CaF₂",
-    "color": { "a": "#a48fd1", "b": "#e6e0f4", "ink": "#2a1c4d" },
-    "pieza": { "largo": "1 cm", "peso": "1,3 g", "frasco": true },
+    "color": {
+      "a": "#a48fd1",
+      "b": "#e6e0f4",
+      "ink": "#2a1c4d"
+    },
+    "pieza": {
+      "largo": "1 cm",
+      "peso": "1,3 g",
+      "frasco": true
+    },
     "descripcion": "Dos pirámides pegadas por la base: ocho caras triangulares. La fluorita es el mineral con más colores que existe y el que le dio su nombre a un fenómeno entero de la física.",
     "composicion": "Fluoruro de calcio: un átomo de calcio por cada dos de flúor. Pura es transparente; los violetas, verdes, azules y amarillos aparecen por defectos diminutos en la red cristalina y por trazas de otros elementos.",
     "formacion": "Crece en vetas por donde circularon fluidos calientes, muchas veces junto a cuarzo, calcita, galena y baritina. En la naturaleza casi siempre cristaliza en cubos. Los octaedros como el tuyo suelen obtenerse partiendo un cristal: la fluorita se quiebra siempre en cuatro direcciones exactas, y esos cortes dibujan un octaedro perfecto.",
@@ -101,17 +172,41 @@
       "tipo": "Producción minera mundial en 2025",
       "nota": "Fuente: USGS, Mineral Commodity Summaries 2026. Total mundial: unos 10 millones de toneladas.",
       "lista": [
-        { "n": "China", "pct": 60 },
-        { "n": "México", "pct": 15 },
-        { "n": "Mongolia", "pct": 15 },
-        { "n": "Sudáfrica", "pct": 4 },
-        { "n": "Vietnam", "pct": 2 },
-        { "n": "Resto del mundo", "pct": 4 }
+        {
+          "n": "China",
+          "pct": 60
+        },
+        {
+          "n": "México",
+          "pct": 15
+        },
+        {
+          "n": "Mongolia",
+          "pct": 15
+        },
+        {
+          "n": "Sudáfrica",
+          "pct": 4
+        },
+        {
+          "n": "Vietnam",
+          "pct": 2
+        },
+        {
+          "n": "Resto del mundo",
+          "pct": 4
+        }
       ],
       "extra": "En las sierras de Córdoba y San Luis también hubo minas de fluorita."
     },
-    "valor": { "nivel": 1, "texto": "Los octaedros chicos son baratos. Cubos grandes, transparentes y de color intenso, o con varios colores en capas, valen mucho más." },
-    "abundancia": { "nivel": 4, "texto": "Bastante común. Es la fuente principal de flúor del mundo, por eso varios países la consideran un mineral estratégico." },
+    "valor": {
+      "nivel": 1,
+      "texto": "Los octaedros chicos son baratos. Cubos grandes, transparentes y de color intenso, o con varios colores en capas, valen mucho más."
+    },
+    "abundancia": {
+      "nivel": 4,
+      "texto": "Bastante común. Es la fuente principal de flúor del mundo, por eso varios países la consideran un mineral estratégico."
+    },
     "dureza": 4,
     "usos": [
       "De ella sale el ácido fluorhídrico, punto de partida del teflón, los gases de heladeras y aires acondicionados y las baterías de litio.",
@@ -125,7 +220,11 @@
       "Se raya con un cuchillo y hasta con un vidrio. Guardala separada de piedras más duras."
     ],
     "textura": "Lisa, con brillo de vidrio. Caras triangulares planas, a veces con escaloncitos. Violeta, verde, azul, amarillo o incolora, a menudo con varios colores en la misma pieza.",
-    "toxicidad": { "nivel": "cuidado", "titulo": "Segura al tacto, no se come ni se mezcla con ácidos", "texto": "Tocarla no hace nada. No hay que tragarla ni ponerla en ácidos fuertes: ahí puede liberar compuestos de flúor peligrosos. Tu pieza es muy chica: lejos de la boca y de hermanos menores." },
+    "toxicidad": {
+      "nivel": "cuidado",
+      "titulo": "Segura al tacto, no se come ni se mezcla con ácidos",
+      "texto": "Tocarla no hace nada. No hay que tragarla ni ponerla en ácidos fuertes: ahí puede liberar compuestos de flúor peligrosos. Tu pieza es muy chica: lejos de la boca y de hermanos menores."
+    },
     "experimento": "Si conseguís una linterna de luz ultravioleta, apagá la luz e iluminala. Muchas fluoritas brillan azul violáceo. Si la tuya no brilla, también es un dato: no todas lo hacen."
   },
   {
@@ -136,8 +235,16 @@
     "tipo": "Mineral",
     "familia": "Sulfato (yeso con arena)",
     "formula": "CaSO₄·2H₂O",
-    "color": { "a": "#dcae7c", "b": "#f5e6d3", "ink": "#4a2c10" },
-    "pieza": { "largo": "2 cm", "peso": "5,4 g", "frasco": false },
+    "color": {
+      "a": "#dcae7c",
+      "b": "#f5e6d3",
+      "ink": "#4a2c10"
+    },
+    "pieza": {
+      "largo": "2 cm",
+      "peso": "5,4 g",
+      "frasco": false
+    },
     "descripcion": "Parece una flor petrificada, pero nunca estuvo viva. Son cristales de yeso en forma de pétalos que crecieron bajo la arena del desierto y la atraparon adentro.",
     "composicion": "Sulfato de calcio con agua en su estructura (yeso), mezclado con granos de arena que quedaron encerrados mientras el cristal crecía. Algunas rosas, como las de Oklahoma, son de baritina en lugar de yeso.",
     "formacion": "En desiertos con lagunas saladas poco profundas, el agua subterránea sube cargada de sales. Al evaporarse, el yeso cristaliza entre los granos de arena en láminas con forma de lenteja que se cruzan como pétalos. Cuanto más lenta la evaporación, más grande la rosa.",
@@ -146,15 +253,36 @@
       "tipo": "Dónde aparecen",
       "nota": "No hay estadística oficial: es un mineral de recolección artesanal.",
       "lista": [
-        { "n": "Túnez", "nota": "El origen clásico de las rosas del Sahara" },
-        { "n": "Argelia", "nota": "Grandes racimos en el desierto del sur" },
-        { "n": "Marruecos", "nota": "Muy presentes en el comercio" },
-        { "n": "México", "nota": "Chihuahua" },
-        { "n": "Estados Unidos", "nota": "Oklahoma: rosas rojizas de baritina" }
+        {
+          "n": "Túnez",
+          "nota": "El origen clásico de las rosas del Sahara"
+        },
+        {
+          "n": "Argelia",
+          "nota": "Grandes racimos en el desierto del sur"
+        },
+        {
+          "n": "Marruecos",
+          "nota": "Muy presentes en el comercio"
+        },
+        {
+          "n": "México",
+          "nota": "Chihuahua"
+        },
+        {
+          "n": "Estados Unidos",
+          "nota": "Oklahoma: rosas rojizas de baritina"
+        }
       ]
     },
-    "valor": { "nivel": 1, "texto": "Económica. Valen más los racimos grandes, con muchos pétalos enteros y finos." },
-    "abundancia": { "nivel": 3, "texto": "Abundante en los pocos lugares donde se dan las condiciones, y ausente en casi todo el resto del mundo." },
+    "valor": {
+      "nivel": 1,
+      "texto": "Económica. Valen más los racimos grandes, con muchos pétalos enteros y finos."
+    },
+    "abundancia": {
+      "nivel": 3,
+      "texto": "Abundante en los pocos lugares donde se dan las condiciones, y ausente en casi todo el resto del mundo."
+    },
     "dureza": 2,
     "usos": [
       "Decoración y colección.",
@@ -166,7 +294,11 @@
       "El agua está dentro del cristal: si se calienta mucho el yeso, la pierde y se convierte en el polvo blanco con el que se hacen los yesos para fracturas."
     ],
     "textura": "Áspera como lija fina, por la arena pegada. Pétalos curvos y delgados. Color arena, beige o rojizo según el desierto de origen.",
-    "toxicidad": { "nivel": "cuidado", "titulo": "Segura, pero frágil y enemiga del agua", "texto": "No es tóxica. El cuidado es para la piedra: no la mojes, porque el yeso se disuelve de a poco y los pétalos se despegan. No la aprietes ni la lleves en el bolsillo." },
+    "toxicidad": {
+      "nivel": "cuidado",
+      "titulo": "Segura, pero frágil y enemiga del agua",
+      "texto": "No es tóxica. El cuidado es para la piedra: no la mojes, porque el yeso se disuelve de a poco y los pétalos se despegan. No la aprietes ni la lleves en el bolsillo."
+    },
     "experimento": "Mirala con lupa o con el zoom del celular. Vas a ver los granos de arena individuales atrapados dentro de cada pétalo."
   },
   {
@@ -177,8 +309,16 @@
     "tipo": "Mineral",
     "familia": "Cuarzo",
     "formula": "SiO₂",
-    "color": { "a": "#b9dbe6", "b": "#eaf5f8", "ink": "#12333d" },
-    "pieza": { "largo": "5 mm", "peso": "0,2 g", "frasco": true },
+    "color": {
+      "a": "#b9dbe6",
+      "b": "#eaf5f8",
+      "ink": "#12333d"
+    },
+    "pieza": {
+      "largo": "5 mm",
+      "peso": "0,2 g",
+      "frasco": true
+    },
     "descripcion": "No es un diamante: es un cuarzo excepcionalmente transparente que nace con dos puntas y dieciocho caras, ya facetado por la naturaleza. Lleva el nombre del único lugar del mundo donde aparece el original.",
     "composicion": "Dióxido de silicio casi puro. La mayoría de los cuarzos tiene impurezas o burbujas que los enturbian; estos son tan limpios que parecen tallados. Algunos tienen puntitos negros adentro: es antraxolita, un material parecido al carbón.",
     "formacion": "Crecieron dentro de huecos de una roca de casi 500 millones de años llamada dolomita, en lo que hoy es el estado de Nueva York. Como se formaron muy lentamente y casi sin tocar las paredes del hueco, pudieron terminar en punta por los dos extremos. Un cuarzo común crece pegado a la roca y solo tiene una.",
@@ -187,11 +327,21 @@
       "tipo": "Único origen del nombre",
       "nota": "Cuarzos parecidos aparecen en Pakistán, China y Afganistán, y se venden como tipo Herkimer.",
       "lista": [
-        { "n": "Estados Unidos", "pct": 100, "nota": "Condado de Herkimer y valle del Mohawk, Nueva York" }
+        {
+          "n": "Estados Unidos",
+          "pct": 100,
+          "nota": "Condado de Herkimer y valle del Mohawk, Nueva York"
+        }
       ]
     },
-    "valor": { "nivel": 3, "texto": "Caro para ser cuarzo, y el precio se dispara con el tamaño: uno de 5 mm es accesible, uno limpio de varios centímetros puede costar cientos de dólares." },
-    "abundancia": { "nivel": 2, "texto": "El cuarzo es de los minerales más comunes de la Tierra, pero con esta transparencia y dos puntas sale de una sola región." },
+    "valor": {
+      "nivel": 3,
+      "texto": "Caro para ser cuarzo, y el precio se dispara con el tamaño: uno de 5 mm es accesible, uno limpio de varios centímetros puede costar cientos de dólares."
+    },
+    "abundancia": {
+      "nivel": 2,
+      "texto": "El cuarzo es de los minerales más comunes de la Tierra, pero con esta transparencia y dos puntas sale de una sola región."
+    },
     "dureza": 7,
     "usos": [
       "Joyería: se monta tal cual sale, sin tallar.",
@@ -204,7 +354,11 @@
       "Algunos tienen una gota de agua atrapada adentro desde que se formaron."
     ],
     "textura": "Liso y brillante como vidrio recién lavado, con aristas marcadas. Incoloro y transparente; a veces con inclusiones negras.",
-    "toxicidad": { "nivel": "cuidado", "titulo": "Seguro, pero diminuto", "texto": "El cuarzo no es tóxico. El riesgo es el tamaño: mide medio centímetro, se pierde fácil y no debe ir a la boca ni quedar al alcance de chicos pequeños. Mejor siempre dentro de su frasquito." },
+    "toxicidad": {
+      "nivel": "cuidado",
+      "titulo": "Seguro, pero diminuto",
+      "texto": "El cuarzo no es tóxico. El riesgo es el tamaño: mide medio centímetro, se pierde fácil y no debe ir a la boca ni quedar al alcance de chicos pequeños. Mejor siempre dentro de su frasquito."
+    },
     "experimento": "Ponelo sobre un papel con letras bien chicas y miralo con lupa: contá las caras de cada punta. Después probá si raya un frasco de vidrio viejo (con permiso)."
   },
   {
@@ -215,8 +369,16 @@
     "tipo": "Mineral",
     "familia": "Cuarzo fibroso",
     "formula": "SiO₂ + óxidos de hierro",
-    "color": { "a": "#c98a2e", "b": "#f3dfbd", "ink": "#3d2203" },
-    "pieza": { "largo": "1,6 cm", "peso": "3,7 g", "frasco": true },
+    "color": {
+      "a": "#c98a2e",
+      "b": "#f3dfbd",
+      "ink": "#3d2203"
+    },
+    "pieza": {
+      "largo": "1,6 cm",
+      "peso": "3,7 g",
+      "frasco": false
+    },
     "descripcion": "Al girarla, una banda de luz dorada recorre la piedra como la pupila de un gato. Ese efecto tiene nombre propio, chatoyancia, y sale de miles de fibras microscópicas alineadas.",
     "composicion": "Cuarzo con fibras muy finas y paralelas, teñidas de dorado y marrón por óxidos de hierro. La versión azul grisácea, sin oxidar, se llama ojo de halcón.",
     "formacion": "Empieza con vetas de un mineral fibroso azul llamado crocidolita. Con el tiempo, agua con sílice va reemplazando o envolviendo esas fibras con cuarzo y el hierro se oxida, pasando del azul al dorado. Los geólogos todavía discuten los detalles exactos del proceso.",
@@ -225,15 +387,36 @@
       "tipo": "Principales zonas de extracción",
       "nota": "No hay estadística oficial por país.",
       "lista": [
-        { "n": "Sudáfrica", "nota": "Provincia del Cabo Norte: la fuente principal del mundo" },
-        { "n": "Australia", "nota": "Pilbara: de ahí sale también el hierro de tigre" },
-        { "n": "Namibia", "nota": "Variedades azuladas" },
-        { "n": "India", "nota": "Extracción y tallado" },
-        { "n": "Brasil", "nota": "Producción menor" }
+        {
+          "n": "Sudáfrica",
+          "nota": "Provincia del Cabo Norte: la fuente principal del mundo"
+        },
+        {
+          "n": "Australia",
+          "nota": "Pilbara: de ahí sale también el hierro de tigre"
+        },
+        {
+          "n": "Namibia",
+          "nota": "Variedades azuladas"
+        },
+        {
+          "n": "India",
+          "nota": "Extracción y tallado"
+        },
+        {
+          "n": "Brasil",
+          "nota": "Producción menor"
+        }
       ]
     },
-    "valor": { "nivel": 1, "texto": "Muy accesible. Valen más las piezas con la franja de luz bien definida y contraste fuerte entre bandas." },
-    "abundancia": { "nivel": 3, "texto": "Frecuente en el comercio, aunque casi todo sale de unas pocas zonas de Sudáfrica y Australia." },
+    "valor": {
+      "nivel": 1,
+      "texto": "Muy accesible. Valen más las piezas con la franja de luz bien definida y contraste fuerte entre bandas."
+    },
+    "abundancia": {
+      "nivel": 3,
+      "texto": "Frecuente en el comercio, aunque casi todo sale de unas pocas zonas de Sudáfrica y Australia."
+    },
     "dureza": 7,
     "usos": [
       "Joyería, cuentas y tallas.",
@@ -246,7 +429,11 @@
       "El hierro de tigre es una roca que combina ojo de tigre, jaspe rojo y hematita gris en bandas."
     ],
     "textura": "Pulido, liso y sedoso al tacto. Bandas doradas, miel y marrón oscuro que cambian de brillo con el ángulo.",
-    "toxicidad": { "nivel": "segura", "titulo": "Segura si está pulida", "texto": "Las fibras originales quedan selladas dentro del cuarzo, así que una pieza pulida se puede tocar sin riesgo. No hay que lijarla, cortarla ni molerla: el polvo no se debe respirar." },
+    "toxicidad": {
+      "nivel": "segura",
+      "titulo": "Segura si está pulida",
+      "texto": "Las fibras originales quedan selladas dentro del cuarzo, así que una pieza pulida se puede tocar sin riesgo. No hay que lijarla, cortarla ni molerla: el polvo no se debe respirar."
+    },
     "experimento": "Ponela bajo una sola luz fuerte y girala despacio. Marcá con el dedo dónde está la franja y fijate que siempre cruza las bandas en ángulo recto."
   },
   {
@@ -257,8 +444,16 @@
     "tipo": "Mineral",
     "familia": "Feldespato",
     "formula": "(Ca,Na)(Al,Si)₄O₈",
-    "color": { "a": "#6f8fa6", "b": "#dbe5ec", "ink": "#0f2633" },
-    "pieza": { "largo": "2,5 cm", "peso": "8,1 g", "frasco": false },
+    "color": {
+      "a": "#6f8fa6",
+      "b": "#dbe5ec",
+      "ink": "#0f2633"
+    },
+    "pieza": {
+      "largo": "2,5 cm",
+      "peso": "8,1 g",
+      "frasco": false
+    },
     "descripcion": "Gris y apagada de frente; azul eléctrico, verde o dorado cuando le da la luz en el ángulo justo. Ese destello se llama labradorescencia y no es un color pintado: es luz jugando con la estructura del cristal.",
     "composicion": "Un feldespato de calcio y sodio. Por dentro está formado por láminas finísimas, más delgadas que la longitud de onda de la luz, de composición apenas distinta entre sí.",
     "formacion": "Cristaliza cuando el magma se enfría lentamente a gran profundidad. Mientras se enfría, el cristal se separa en esas láminas microscópicas. La luz rebota en ellas y las ondas se refuerzan o se anulan entre sí, igual que en una pompa de jabón o en una mancha de aceite sobre agua.",
@@ -267,15 +462,36 @@
       "tipo": "Principales zonas de extracción",
       "nota": "No hay estadística oficial por país para la labradorita de colección.",
       "lista": [
-        { "n": "Madagascar", "nota": "La mayor fuente comercial actual" },
-        { "n": "Finlandia", "nota": "Espectrolita: la variedad con todos los colores" },
-        { "n": "Canadá", "nota": "Labrador: donde se describió por primera vez, en 1770" },
-        { "n": "Ucrania", "nota": "Grandes canteras de roca ornamental" },
-        { "n": "India", "nota": "Extracción y tallado" }
+        {
+          "n": "Madagascar",
+          "nota": "La mayor fuente comercial actual"
+        },
+        {
+          "n": "Finlandia",
+          "nota": "Espectrolita: la variedad con todos los colores"
+        },
+        {
+          "n": "Canadá",
+          "nota": "Labrador: donde se describió por primera vez, en 1770"
+        },
+        {
+          "n": "Ucrania",
+          "nota": "Grandes canteras de roca ornamental"
+        },
+        {
+          "n": "India",
+          "nota": "Extracción y tallado"
+        }
       ]
     },
-    "valor": { "nivel": 2, "texto": "Accesible en piezas roladas. La espectrolita finlandesa y las piezas con destello en toda la superficie valen bastante más." },
-    "abundancia": { "nivel": 3, "texto": "Los feldespatos son el grupo de minerales más abundante de la corteza terrestre. Con destello de buena calidad hay muchos menos." },
+    "valor": {
+      "nivel": 2,
+      "texto": "Accesible en piezas roladas. La espectrolita finlandesa y las piezas con destello en toda la superficie valen bastante más."
+    },
+    "abundancia": {
+      "nivel": 3,
+      "texto": "Los feldespatos son el grupo de minerales más abundante de la corteza terrestre. Con destello de buena calidad hay muchos menos."
+    },
     "dureza": 6.5,
     "usos": [
       "Joyería y tallas.",
@@ -288,7 +504,11 @@
       "La espectrolita se descubrió en Finlandia durante la Segunda Guerra Mundial, mientras se construían defensas."
     ],
     "textura": "Lisa si está rolada. Base gris oscura o verdosa, con parches que se encienden en azul, verde, dorado o naranja al moverla.",
-    "toxicidad": { "nivel": "segura", "titulo": "Segura", "texto": "Se puede tocar y lavar con agua sin problema. Es algo frágil ante los golpes: puede partirse en planos lisos." },
+    "toxicidad": {
+      "nivel": "segura",
+      "titulo": "Segura",
+      "texto": "Se puede tocar y lavar con agua sin problema. Es algo frágil ante los golpes: puede partirse en planos lisos."
+    },
     "experimento": "Con una sola luz, girala muy despacio hasta que se encienda. Sacale una foto en ese ángulo y otra apenas corrida: parecen dos piedras distintas."
   },
   {
@@ -299,8 +519,16 @@
     "tipo": "Roca",
     "familia": "Vidrio volcánico",
     "formula": "≈ 70–75 % SiO₂",
-    "color": { "a": "#5d6166", "b": "#e3e5e7", "ink": "#101214" },
-    "pieza": { "largo": "3,2 cm", "peso": "8,3 g", "frasco": false },
+    "color": {
+      "a": "#5d6166",
+      "b": "#e3e5e7",
+      "ink": "#101214"
+    },
+    "pieza": {
+      "largo": "3,2 cm",
+      "peso": "8,3 g",
+      "frasco": false
+    },
     "descripcion": "No es un mineral: es vidrio natural. Lava que se enfrió tan rápido que los átomos no tuvieron tiempo de ordenarse en cristales. Los copos blancos son el lugar donde, mucho después, empezó a cristalizar.",
     "composicion": "Mayormente sílice, con una química parecida a la del granito, pero sin estructura cristalina. Los copos son esferitas de cristobalita, una forma de sílice que crece en racimos dentro del vidrio.",
     "formacion": "Sale de erupciones de lava muy espesa y rica en sílice. En los bordes de la colada, donde el enfriamiento es brusco, la lava se congela como vidrio negro. Con el paso de miles de años el vidrio empieza a ordenarse de a poco, y aparecen los copos.",
@@ -309,13 +537,25 @@
       "tipo": "Principales zonas de extracción",
       "nota": "No hay estadística oficial por país.",
       "lista": [
-        { "n": "Estados Unidos", "nota": "Utah: la fuente clásica de obsidiana nevada" },
-        { "n": "México", "nota": "Grandes yacimientos, explotados desde tiempos aztecas" }
+        {
+          "n": "Estados Unidos",
+          "nota": "Utah: la fuente clásica de obsidiana nevada"
+        },
+        {
+          "n": "México",
+          "nota": "Grandes yacimientos, explotados desde tiempos aztecas"
+        }
       ],
       "extra": "Hay obsidiana común en casi todas las regiones volcánicas, incluida la Patagonia y la Puna argentinas."
     },
-    "valor": { "nivel": 1, "texto": "Económica. La obsidiana arcoíris y la de reflejos dorados o plateados cuestan más." },
-    "abundancia": { "nivel": 3, "texto": "Frecuente en zonas volcánicas jóvenes. La variedad con copos es menos común que la negra lisa." },
+    "valor": {
+      "nivel": 1,
+      "texto": "Económica. La obsidiana arcoíris y la de reflejos dorados o plateados cuestan más."
+    },
+    "abundancia": {
+      "nivel": 3,
+      "texto": "Frecuente en zonas volcánicas jóvenes. La variedad con copos es menos común que la negra lisa."
+    },
     "dureza": 5.5,
     "usos": [
       "Puntas de flecha, cuchillos y raspadores durante cientos de miles de años.",
@@ -328,7 +568,11 @@
       "Casi no existe obsidiana muy antigua: con el tiempo geológico todo el vidrio termina cristalizando."
     ],
     "textura": "Lisa y brillante donde se quebró, opaca donde está gastada. Negra con manchas gris claro en forma de copos. Bordes que pueden ser filosos.",
-    "toxicidad": { "nivel": "cuidado", "titulo": "No es tóxica, pero puede cortar", "texto": "Tu pieza está en bruto: revisá los bordes pasando un papel antes que el dedo. No la golpees ni intentes partirla sin protección en los ojos." },
+    "toxicidad": {
+      "nivel": "cuidado",
+      "titulo": "No es tóxica, pero puede cortar",
+      "texto": "Tu pieza está en bruto: revisá los bordes pasando un papel antes que el dedo. No la golpees ni intentes partirla sin protección en los ojos."
+    },
     "experimento": "Buscá con lupa una superficie de fractura y mirá las ondas curvas. Compará con el borde roto de un vidrio grueso (sin tocarlo): son el mismo dibujo."
   },
   {
@@ -339,8 +583,16 @@
     "tipo": "Roca",
     "familia": "Roca fosilífera silicificada",
     "formula": "SiO₂ + fósiles",
-    "color": { "a": "#8a6a4f", "b": "#ece2d8", "ink": "#2b1a0c" },
-    "pieza": { "largo": "2 cm", "peso": "4,4 g", "frasco": false },
+    "color": {
+      "a": "#8a6a4f",
+      "b": "#ece2d8",
+      "ink": "#2b1a0c"
+    },
+    "pieza": {
+      "largo": "2 cm",
+      "peso": "4,4 g",
+      "frasco": false
+    },
     "descripcion": "Las espirales blancas son caracoles de verdad. Vivieron en un lago enorme hace unos 50 millones de años, se hundieron en el barro del fondo y terminaron convertidos en piedra. Es el fósil de tu colección.",
     "composicion": "Calcedonia marrón oscura (la misma sílice del ágata) que rellena y rodea caparazones de caracoles de agua dulce. El caparazón original también fue reemplazado por sílice.",
     "formacion": "En el Eoceno, lo que hoy es Wyoming estaba cubierto por lagos. Millones de caracoles se acumularon en el fondo formando capas. Después, agua rica en sílice se filtró entre ellos y lo endureció todo en una sola roca.",
@@ -349,11 +601,21 @@
       "tipo": "Único origen clásico",
       "nota": "El material con este nombre viene de una sola formación geológica.",
       "lista": [
-        { "n": "Estados Unidos", "pct": 100, "nota": "Wyoming, con extensiones en Colorado y Utah" }
+        {
+          "n": "Estados Unidos",
+          "pct": 100,
+          "nota": "Wyoming, con extensiones en Colorado y Utah"
+        }
       ]
     },
-    "valor": { "nivel": 1, "texto": "Económica. Se paga más cuando los caracoles se ven enteros y bien contrastados." },
-    "abundancia": { "nivel": 2, "texto": "Abundante en su zona de origen, pero no existe en ningún otro lugar del mundo." },
+    "valor": {
+      "nivel": 1,
+      "texto": "Económica. Se paga más cuando los caracoles se ven enteros y bien contrastados."
+    },
+    "abundancia": {
+      "nivel": 2,
+      "texto": "Abundante en su zona de origen, pero no existe en ningún otro lugar del mundo."
+    },
     "dureza": 7,
     "usos": [
       "Joyería y cabujones.",
@@ -365,7 +627,11 @@
       "Cada espiral blanca es un corte distinto del caracol: algunos se ven de costado y otros de punta."
     ],
     "textura": "Lisa si está pulida. Fondo marrón oscuro a negro, con espirales y medialunas blancas o crema.",
-    "toxicidad": { "nivel": "segura", "titulo": "Segura", "texto": "Se puede tocar y lavar sin problema." },
+    "toxicidad": {
+      "nivel": "segura",
+      "titulo": "Segura",
+      "texto": "Se puede tocar y lavar sin problema."
+    },
     "experimento": "Con lupa, buscá un caracol cortado a lo largo y contá cuántas vueltas tiene la espiral. Buscá otro cortado de punta: se ve como un círculo con otro adentro."
   },
   {
@@ -376,8 +642,16 @@
     "tipo": "Roca",
     "familia": "Roca metamórfica",
     "formula": "Lazurita + calcita + pirita",
-    "color": { "a": "#2f55b0", "b": "#dbe3f5", "ink": "#f4f7ff" },
-    "pieza": { "largo": "3 cm", "peso": "4,7 g", "frasco": false },
+    "color": {
+      "a": "#2f55b0",
+      "b": "#dbe3f5",
+      "ink": "#f4f7ff"
+    },
+    "pieza": {
+      "largo": "3 cm",
+      "peso": "4,7 g",
+      "frasco": false
+    },
     "descripcion": "Azul profundo con vetas blancas y chispas doradas, como un cielo de noche. Es una roca, no un mineral: una mezcla de varios. Se extrae de las mismas montañas desde hace más de 6.000 años.",
     "composicion": "El azul es lazurita, un silicato con azufre. Lo blanco es calcita y los puntos dorados son pirita, la misma de tu cubo. Cuanta más lazurita y menos calcita, más valiosa la pieza.",
     "formacion": "Se forma cuando rocas calizas quedan cerca de magma caliente: el calor y los fluidos transforman la caliza en mármol y hacen crecer la lazurita adentro. Es un proceso raro, por eso hay tan pocos yacimientos.",
@@ -386,14 +660,32 @@
       "tipo": "Principales yacimientos",
       "nota": "No hay estadística oficial confiable por país.",
       "lista": [
-        { "n": "Afganistán", "nota": "Sar-e-Sang, Badajshán: el mejor y el más antiguo" },
-        { "n": "Chile", "nota": "Cordillera de Ovalle, a 3.600 m: piedra nacional chilena" },
-        { "n": "Rusia", "nota": "Cerca del lago Baikal" },
-        { "n": "Pakistán", "nota": "Yacimientos menores" }
+        {
+          "n": "Afganistán",
+          "nota": "Sar-e-Sang, Badajshán: el mejor y el más antiguo"
+        },
+        {
+          "n": "Chile",
+          "nota": "Cordillera de Ovalle, a 3.600 m: piedra nacional chilena"
+        },
+        {
+          "n": "Rusia",
+          "nota": "Cerca del lago Baikal"
+        },
+        {
+          "n": "Pakistán",
+          "nota": "Yacimientos menores"
+        }
       ]
     },
-    "valor": { "nivel": 3, "texto": "De precio medio. Sube mucho con un azul parejo e intenso, poca calcita y pirita fina bien repartida." },
-    "abundancia": { "nivel": 2, "texto": "Escasa: pocos yacimientos en el mundo, casi todos en alta montaña." },
+    "valor": {
+      "nivel": 3,
+      "texto": "De precio medio. Sube mucho con un azul parejo e intenso, poca calcita y pirita fina bien repartida."
+    },
+    "abundancia": {
+      "nivel": 2,
+      "texto": "Escasa: pocos yacimientos en el mundo, casi todos en alta montaña."
+    },
     "dureza": 5.5,
     "usos": [
       "Joyería y tallas desde el antiguo Egipto y la Mesopotamia: la máscara de Tutankamón lo lleva en las cejas y el contorno de los ojos.",
@@ -406,7 +698,11 @@
       "La pirita ayuda a reconocerlo: las imitaciones de vidrio o plástico no tienen puntos dorados metálicos."
     ],
     "textura": "Lisa en la cara pulida, más áspera en el resto. Azul intenso, con vetas blancas y puntitos dorados metálicos.",
-    "toxicidad": { "nivel": "segura", "titulo": "Segura", "texto": "Se puede tocar sin problema. Limpiala solo con un paño seco: el agua caliente, el jabón fuerte y los ácidos como el vinagre opacan el pulido." },
+    "toxicidad": {
+      "nivel": "segura",
+      "titulo": "Segura",
+      "texto": "Se puede tocar sin problema. Limpiala solo con un paño seco: el agua caliente, el jabón fuerte y los ácidos como el vinagre opacan el pulido."
+    },
     "experimento": "Con lupa, buscá los puntos dorados y comparalos con tu cubo de pirita: mismo mineral, otro tamaño. Contá cuántos encontrás en la cara pulida."
   },
   {
@@ -417,8 +713,16 @@
     "tipo": "Mineral",
     "familia": "Filosilicato (grupo de las micas)",
     "formula": "KAl₂(AlSi₃O₁₀)(OH)₂",
-    "color": { "a": "#e0cf6a", "b": "#f7f2cf", "ink": "#3b3305" },
-    "pieza": { "largo": "2 cm", "peso": "5 g", "frasco": false },
+    "color": {
+      "a": "#e0cf6a",
+      "b": "#f7f2cf",
+      "ink": "#3b3305"
+    },
+    "pieza": {
+      "largo": "2 cm",
+      "peso": "5 g",
+      "frasco": false
+    },
     "descripcion": "Un libro de piedra: miles de hojas transparentes, flexibles y brillantes, apiladas una sobre otra. Con cuidado se pueden separar láminas más finas que un papel.",
     "composicion": "Silicato de aluminio y potasio. Sus átomos forman capas fuertes unidas entre sí por enlaces muy débiles, y por eso se abre siempre en hojas. La fórmula de la ficha es la de la moscovita, la mica clara más común; el tono amarillo viene de trazas de hierro.",
     "formacion": "Crece en granitos y sobre todo en pegmatitas, rocas donde el magma se enfrió tan despacio que los cristales tuvieron tiempo de hacerse enormes. También aparece en rocas metamórficas, a las que les da el brillo plateado.",
@@ -427,18 +731,46 @@
       "tipo": "Producción mundial de mica en escamas en 2025",
       "nota": "Fuente: USGS, Mineral Commodity Summaries 2026. Total mundial: unas 350.000 toneladas.",
       "lista": [
-        { "n": "China", "pct": 24 },
-        { "n": "Madagascar", "pct": 20 },
-        { "n": "Finlandia", "pct": 16 },
-        { "n": "Estados Unidos", "pct": 7 },
-        { "n": "Corea del Sur", "pct": 4 },
-        { "n": "Canadá, Francia e India", "pct": 12, "nota": "alrededor de 4 % cada uno" },
-        { "n": "Resto del mundo", "pct": 17 }
+        {
+          "n": "China",
+          "pct": 24
+        },
+        {
+          "n": "Madagascar",
+          "pct": 20
+        },
+        {
+          "n": "Finlandia",
+          "pct": 16
+        },
+        {
+          "n": "Estados Unidos",
+          "pct": 7
+        },
+        {
+          "n": "Corea del Sur",
+          "pct": 4
+        },
+        {
+          "n": "Canadá, Francia e India",
+          "pct": 12,
+          "nota": "alrededor de 4 % cada uno"
+        },
+        {
+          "n": "Resto del mundo",
+          "pct": 17
+        }
       ],
       "extra": "Las sierras de Córdoba y San Luis tienen pegmatitas con mica, y Argentina la exportó durante buena parte del siglo XX."
     },
-    "valor": { "nivel": 1, "texto": "Muy barata. Solo las hojas grandes, limpias y sin grietas tienen valor industrial alto." },
-    "abundancia": { "nivel": 5, "texto": "Muy común: las micas están en la mayoría de los granitos. El brillito de la arena de muchos ríos serranos es mica." },
+    "valor": {
+      "nivel": 1,
+      "texto": "Muy barata. Solo las hojas grandes, limpias y sin grietas tienen valor industrial alto."
+    },
+    "abundancia": {
+      "nivel": 5,
+      "texto": "Muy común: las micas están en la mayoría de los granitos. El brillito de la arena de muchos ríos serranos es mica."
+    },
     "dureza": 2.5,
     "usos": [
       "Aislante eléctrico y térmico: las láminas que sostienen la resistencia de una tostadora son de mica.",
@@ -451,7 +783,11 @@
       "Aguanta más de 500 °C sin quemarse ni derretirse."
     ],
     "textura": "Suave y algo resbalosa. Brillo perlado o plateado, con reflejos al moverla. Amarillo pálido a dorado; las hojas sueltas son casi transparentes.",
-    "toxicidad": { "nivel": "cuidado", "titulo": "Segura al tacto, suelta escamas", "texto": "No es tóxica. Se descama con facilidad: no la frotes ni la muelas, y no respires el polvo. Lavate las manos si quedaron brillitos, sobre todo antes de tocarte los ojos." },
+    "toxicidad": {
+      "nivel": "cuidado",
+      "titulo": "Segura al tacto, suelta escamas",
+      "texto": "No es tóxica. Se descama con facilidad: no la frotes ni la muelas, y no respires el polvo. Lavate las manos si quedaron brillitos, sobre todo antes de tocarte los ojos."
+    },
     "experimento": "Con la uña o la punta de un cuchillo sin filo, separá una lámina del borde. Mirá a través de ella y después doblala apenas: vuelve sola a su forma."
   },
   {
@@ -462,8 +798,16 @@
     "tipo": "Mineral",
     "familia": "Yeso fibroso o ulexita",
     "formula": "CaSO₄·2H₂O",
-    "color": { "a": "#cfd8dc", "b": "#f1f4f5", "ink": "#1c2a30" },
-    "pieza": { "largo": "5,3 cm", "peso": "49,3 g", "frasco": false },
+    "color": {
+      "a": "#cfd8dc",
+      "b": "#f1f4f5",
+      "ink": "#1c2a30"
+    },
+    "pieza": {
+      "largo": "5,3 cm",
+      "peso": "49,3 g",
+      "frasco": false
+    },
     "descripcion": "Un bloque de fibras paralelas que conduce la luz de una cara a la otra, como un manojo de cables de fibra óptica. Tu pieza trae además un misterio para resolver: hay dos minerales que se venden con este nombre.",
     "composicion": "Puede ser yeso fibroso (sulfato de calcio con agua, lo que los vendedores llaman selenita) o ulexita (un borato de sodio y calcio), que es la verdadera piedra televisión. A simple vista son casi iguales: blancas, sedosas y fibrosas. El experimento de abajo las distingue.",
     "formacion": "Las dos nacen de agua que se evapora. El yeso se deposita en mares y lagunas saladas que se secan. La ulexita aparece en salares de zonas volcánicas, donde el agua trae boro. En ambos casos los cristales crecen como fibras apretadas, todas en la misma dirección.",
@@ -472,18 +816,45 @@
       "tipo": "Producción mundial de yeso en 2025",
       "nota": "Fuente: USGS, Mineral Commodity Summaries 2026. Total mundial: unos 160 millones de toneladas.",
       "lista": [
-        { "n": "Estados Unidos", "pct": 13 },
-        { "n": "Irán", "pct": 10 },
-        { "n": "Omán", "pct": 9 },
-        { "n": "China", "pct": 8 },
-        { "n": "España", "pct": 7 },
-        { "n": "Turquía", "pct": 6 },
-        { "n": "Resto del mundo", "pct": 47 }
+        {
+          "n": "Estados Unidos",
+          "pct": 13
+        },
+        {
+          "n": "Irán",
+          "pct": 10
+        },
+        {
+          "n": "Omán",
+          "pct": 9
+        },
+        {
+          "n": "China",
+          "pct": 8
+        },
+        {
+          "n": "España",
+          "pct": 7
+        },
+        {
+          "n": "Turquía",
+          "pct": 6
+        },
+        {
+          "n": "Resto del mundo",
+          "pct": 47
+        }
       ],
       "extra": "La ulexita sale sobre todo de Turquía, Estados Unidos (California), Chile y los salares de la Puna argentina."
     },
-    "valor": { "nivel": 1, "texto": "Económica en cualquiera de sus dos versiones. Valen más los bloques grandes con el efecto bien nítido." },
-    "abundancia": { "nivel": 4, "texto": "El yeso es uno de los minerales más comunes del planeta. La ulexita es bastante menos frecuente, pero abundante en los salares donde aparece." },
+    "valor": {
+      "nivel": 1,
+      "texto": "Económica en cualquiera de sus dos versiones. Valen más los bloques grandes con el efecto bien nítido."
+    },
+    "abundancia": {
+      "nivel": 4,
+      "texto": "El yeso es uno de los minerales más comunes del planeta. La ulexita es bastante menos frecuente, pero abundante en los salares donde aparece."
+    },
     "dureza": 2,
     "usos": [
       "Yeso: placas de construcción, cemento, tizas, moldes y yesos para fracturas.",
@@ -496,7 +867,11 @@
       "Es tan blanda que se raya con la uña."
     ],
     "textura": "Sedosa, con fibras que se notan al pasar la uña a lo largo. Blanca a incolora, con un brillo que se mueve como en una cinta de raso.",
-    "toxicidad": { "nivel": "cuidado", "titulo": "Segura al tacto, no se moja ni se chupa", "texto": "Ninguna de las dos hace daño al tocarla. No la mojes: el yeso se disuelve de a poco y la ulexita se arruina con agua caliente. No la chupes: los boratos no se deben ingerir. Se raya y se astilla fácil." },
+    "toxicidad": {
+      "nivel": "cuidado",
+      "titulo": "Segura al tacto, no se moja ni se chupa",
+      "texto": "Ninguna de las dos hace daño al tocarla. No la mojes: el yeso se disuelve de a poco y la ulexita se arruina con agua caliente. No la chupes: los boratos no se deben ingerir. Se raya y se astilla fácil."
+    },
     "experimento": "Apoyá la piedra sobre un texto impreso, con las fibras en vertical. Si las letras parecen subir y quedar dibujadas en la cara de arriba, nítidas, es ulexita: una piedra televisión auténtica. Si solo ves un brillo borroso, es yeso fibroso."
   }
 ]
