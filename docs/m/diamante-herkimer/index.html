@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diamante Herkimer | Litoteca</title>
+<title>Diamante Herkimer | Litoteca de Thiago</title>
 <meta name="description" content="No es un diamante: es un cuarzo excepcionalmente transparente que nace con dos puntas y dieciocho caras, ya facetado por la naturaleza. Lleva el nombre del único lugar del mundo donde aparece el original.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 2 30 16 16 30 2 16z%27 fill=%27%231d6f73%27/%3E%3Cpath d=%27M16 2 20 17 2 16z%27 fill=%27%23fff%27 opacity=%27.35%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -323,12 +323,92 @@ button[disabled] { opacity: .5; cursor: wait; }
 .caja .celda .rot b { font-family: var(--display); }
 .caja .celda .rot i { display: block; color: var(--tinta2); }
 .caja .celda.libre { --a: var(--tinta2); border-style: dotted; }
+
+/* =====================================================================
+   Tema «vitrina de noche»: fondo de basalto, cartas que brillan,
+   hojas claras para leer. Va al final para pisar lo anterior.
+   ===================================================================== */
+:root { --fondo: #0f171c; --fondo2: #18242b; --luz: #e9f0ee; --luz2: #9db0b3; --noche: #6fd9c8; --oro: #e7c65a; }
+body { background: var(--fondo); color: var(--luz); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(900px 520px at 85% -10%, rgba(111,217,200,.16), transparent 65%), radial-gradient(700px 480px at -10% 30%, rgba(231,198,90,.09), transparent 60%); }
+a { color: var(--noche); }
+a:focus-visible, button:focus-visible, input:focus-visible, .tira:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.nota { color: var(--luz2); }
+.barra { align-items: center; padding-top: 14px; }
+.barra .marca { color: var(--luz); display: inline-flex; align-items: center; gap: 8px; }
+.barra a:not(.marca) { color: var(--luz); border: 1.5px solid rgba(233,240,238,.3); border-radius: 999px; padding: 5px 13px; font-size: .92rem; }
+.barra a:not(.marca):hover { border-color: var(--noche); color: var(--noche); }
+
+/* Portada */
+.heroe { display: grid; gap: 26px; align-items: center; padding: 10px 0 6px; }
+.portada h1 { font-size: clamp(2.5rem, 10vw, 4.6rem); margin-top: 12px; }
+.portada p { color: var(--luz); opacity: .9; }
+.rango { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; }
+.rango b { display: block; font-family: var(--display); font-weight: 800; font-size: 1.45rem; line-height: 1.1; color: var(--oro); }
+.rango span { font-size: .95rem; color: var(--luz2); }
+.progreso-barra { background: rgba(233,240,238,.12); border-color: rgba(233,240,238,.55); }
+.progreso-barra span { background: linear-gradient(90deg, var(--oro), #f4dc8c); }
+.abanico { --s: .5; position: relative; height: calc(532px * var(--s) + 50px); width: 100%; max-width: 420px; margin: 0 auto; }
+.abanico a { position: absolute; left: 50%; top: 26px; width: calc(380px * var(--s)); height: calc(532px * var(--s)); margin-left: calc(-190px * var(--s)); transform-origin: 50% 130%; transform: rotate(var(--g)); transition: transform .25s ease-out; text-decoration: none; }
+.abanico a:nth-child(1) { --g: -14deg; } .abanico a:nth-child(2) { --g: 0deg; z-index: 2; } .abanico a:nth-child(3) { --g: 14deg; }
+.abanico a:hover, .abanico a:focus-visible { transform: rotate(var(--g)) translateY(-16px); z-index: 3; }
+.abanico .carta { width: 380px; max-width: none; transform: scale(var(--s)); transform-origin: 0 0; box-shadow: 0 30px 50px -20px rgba(0,0,0,.8), 0 0 0 2px rgba(255,255,255,.12); }
+.abanico .carta h3 { margin: 2px 0 0; font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; font-size: 1.9rem; line-height: 1.02; }
+.abanico .carta::after { animation: none; opacity: 0; }
+@media (min-width: 860px) { .heroe { grid-template-columns: 1.15fr 1fr; } .abanico { --s: .62; } }
+@media (max-width: 430px) { .barra a:not(.marca) { font-size: .82rem; padding: 4px 10px; } .barra .marca { font-size: 1.08rem; } }
+@media (prefers-reduced-motion: reduce) { .abanico a { transition: none; } }
+
+/* Corte de estratos: las seis familias, una capa cada una */
+.estratos { display: grid; margin: 26px 0 6px; border-radius: 14px; overflow: hidden; max-width: 760px; }
+.estratos a { display: flex; justify-content: space-between; gap: 12px; padding: 9px 16px; background: var(--c); color: #10181c; text-decoration: none; font-weight: 800; font-family: var(--display); }
+.estratos a:nth-child(even) { padding-left: 22px; } .estratos a:nth-child(3n) { padding-top: 12px; }
+.estratos a span:last-child { font-family: var(--texto); font-weight: 600; font-variant-numeric: tabular-nums; }
+.estratos a:hover { filter: brightness(1.12); }
+.estratos a:last-child { color: #fff; }
+
+.mapa > p, .mohs-mision p { color: var(--luz); opacity: .9; }
+.caja { color: var(--tinta); box-shadow: 0 24px 40px -24px rgba(0,0,0,.7); border-color: #c9d6d3; }
+.escalera a, .escalera li > span { background: var(--oro); color: #1c2a2e; }
+.escalera li.falta a { color: var(--luz); border-color: var(--luz2); }
+.escalera li.imposible > span { color: var(--luz2); border-color: var(--luz2); }
+.fila-caja { margin-top: 40px; }
+.fila-caja h2 { display: flex; align-items: center; gap: 10px; }
+.fila-caja h2::before { content: ""; width: 14px; height: 14px; transform: rotate(45deg); background: var(--c); border-radius: 2px; flex: none; }
+.mini { box-shadow: 0 14px 22px -14px rgba(0,0,0,.8); transition: transform .18s ease-out; }
+.mini:hover, .mini:focus-visible { transform: translateY(-4px) rotate(-1deg); }
+.mini.falta { filter: saturate(.3) brightness(.8); }
+@media (prefers-reduced-motion: reduce) { .mini { transition: none; } .mini:hover { transform: none; } }
+.pie { color: var(--luz2); }
+
+/* Ficha: la carta sobre un resplandor de su color y el texto en una hoja */
+.ficha { position: relative; }
+.ficha::before { content: ""; position: absolute; left: -60px; top: -40px; width: 520px; height: 620px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--a) 55%, transparent), transparent); opacity: .55; }
+.ficha .carta { box-shadow: 0 34px 60px -26px rgba(0,0,0,.85), 0 0 0 2px rgba(255,255,255,.14); }
+.texto { background: var(--papel); color: var(--tinta); border-radius: 22px; padding: 22px 20px 26px; max-width: 68ch; }
+@media (min-width: 880px) { .texto { padding: 30px 34px 34px; } }
+.texto a { color: var(--ui); }
+.texto .nota { color: var(--tinta2); }
+.texto h2 { display: flex; align-items: baseline; gap: 9px; }
+.texto > h2::before { content: ""; width: 10px; height: 10px; transform: rotate(45deg) translateY(-1px); background: var(--a); outline: 1.5px solid var(--tinta); flex: none; }
+.texto .fotos { margin-top: 18px; }
+.texto .vecinos a { color: var(--ui); }
+
+/* Botones, paneles y formularios */
+button, .boton { background: var(--oro); color: #1c2a2e; border-color: var(--oro); }
+button.sec, .boton.sec { background: transparent; color: inherit; border-color: currentColor; }
+.panel, .aviso, .candidatos li, .mio { color: var(--tinta); }
+.panel a, .aviso a { color: var(--ui); }
+.etq-tapa i { display: block; font-style: normal; font-weight: 600; font-size: 10pt; margin-top: 1.5mm; }
+@media print { body { background: #fff; color: #111; } body::before { display: none; } }
+.estratos a span:last-child { white-space: nowrap; }
 </style>
 </head>
 <body>
-<nav class="barra"><a class="marca" href="/litoteca/">Litoteca</a><a href="/litoteca/#caja">La caja</a><a href="/litoteca/mi-coleccion/">Mis hallazgos</a></nav>
+<nav class="barra"><a class="marca" href="/litoteca/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 2 30 13 16 30 2 13z" fill="#6fd9c8"/><path d="M16 2 21 13 16 30 11 13z" fill="#fff" opacity=".45"/><path d="M2 13h28" stroke="#0f171c" stroke-width="1.2"/></svg>Litoteca de Thiago</a><a href="/litoteca/#caja">La caja</a><a href="/litoteca/mi-coleccion/">Mis hallazgos</a></nav>
 <main>
-<div class="ficha">
+<div class="ficha" style="--a:#b9dbe6">
 <article class="carta r3" data-slug="diamante-herkimer" style="--a:#b9dbe6;--b:#eaf5f8;--ink:#12333d">
 <ol class="mohs" aria-label="Dureza 7 en la escala de Mohs, de 1 a 10"><li class="on">1</li><li class="on">2</li><li class="on">3</li><li class="on">4</li><li class="on">5</li><li class="on">6</li><li class="on">7</li><li>8</li><li>9</li><li>10</li></ol>
 <header>
@@ -365,7 +445,7 @@ button[disabled] { opacity: .5; cursor: wait; }
 </div>
 </div>
 </main>
-<script>window.LITO = {"total":32,"base":["pirita-cubica","fluorita-octaedrica","rosa-del-desierto","selenita-tv","diamante-herkimer","ojo-de-tigre","geoda-de-agata","labradorita","mica-amarilla","obsidiana-nevada","lapislazuli","agata-turritella"]};</script>
+<script>window.LITO = {"total":32,"base":["pirita-cubica","fluorita-octaedrica","rosa-del-desierto","selenita-tv","diamante-herkimer","ojo-de-tigre","geoda-de-agata","labradorita","mica-amarilla","obsidiana-nevada","lapislazuli","agata-turritella"],"rangos":[[0,"Aprendiz"],[12,"Explorador"],[18,"Geólogo de campo"],[25,"Maestro de minerales"],[32,"Leyenda de la litoteca"]]};</script>
 <script src="/litoteca/album.js"></script>
 
 </body>

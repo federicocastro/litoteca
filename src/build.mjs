@@ -33,6 +33,8 @@ const MOHS = [
   [6, "Feldespato", "labradorita"], [7, "Cuarzo", "diamante-herkimer"], [8, "Topacio", "topacio"], [9, "Corindón", "corindon"], [10, "Diamante", null],
 ];
 const tengo = minerales.filter((m) => m.estado === "tengo");
+const FAM_COLOR = ["", "#d9b24a", "#62c2a2", "#e6d3ad", "#b094e6", "#7fb0d2", "#9a6243"];
+const RANGOS = [[0, "Aprendiz"], [12, "Explorador"], [18, "Geólogo de campo"], [25, "Maestro de minerales"], [total, "Leyenda de la litoteca"]];
 
 const rareza = (m) => RAREZA[m.abundancia.nivel];
 const pips = (n) => `<span class="pips" aria-label="${n} de 5">${[1, 2, 3, 4, 5].map((i) => `<i${i <= n ? ' class="on"' : ""}>$</i>`).join("")}</span>`;
@@ -63,11 +65,11 @@ const pagina = ({ titulo, desc, cuerpo, scripts = "" }) => `<!doctype html>
 <style>${css}</style>
 </head>
 <body>
-<nav class="barra"><a class="marca" href="${BASE}/">${esc(col.marca)}</a><a href="${BASE}/#caja">La caja</a><a href="${BASE}/mi-coleccion/">Mis hallazgos</a></nav>
+<nav class="barra"><a class="marca" href="${BASE}/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 2 30 13 16 30 2 13z" fill="#6fd9c8"/><path d="M16 2 21 13 16 30 11 13z" fill="#fff" opacity=".45"/><path d="M2 13h28" stroke="#0f171c" stroke-width="1.2"/></svg>${esc(col.marca)}</a><a href="${BASE}/#caja">La caja</a><a href="${BASE}/mi-coleccion/">Mis hallazgos</a></nav>
 <main>
 ${cuerpo}
 </main>
-<script>window.LITO = ${JSON.stringify({ total, base: tengo.map((m) => m.slug) })};</script>
+<script>window.LITO = ${JSON.stringify({ total, base: tengo.map((m) => m.slug), rangos: RANGOS })};</script>
 <script src="${BASE}/album.js"></script>
 ${scripts}
 </body>
@@ -139,7 +141,7 @@ minerales.forEach((m, i) => {
 <p class="si-tengo">Conseguida. Ya ocupa su lugar, el ${lugar}.</p>
 <div class="acciones"><button type="button" class="si-falta" data-conseguir="${m.slug}">Ya la conseguí</button><button type="button" class="sec si-tengo" data-soltar="${m.slug}">Me equivoqué, todavía no</button></div>
 </section>`;
-  const cuerpo = `<div class="ficha">
+  const cuerpo = `<div class="ficha" style="--a:${m.color.a}">
 ${carta(m)}
 <div class="texto">
 <p class="bajada">${esc(m.descripcion)}</p>
@@ -172,7 +174,7 @@ ${galeria(m)}
 const mini = (m) =>
   `<a class="mini ${clases(m)}" data-slug="${m.slug}" href="${BASE}/m/${m.slug}/" style="${estilo(m)}"><div class="arte">${artFor(m.slug, "i", m.color.a)}<span class="incognita" aria-hidden="true">?</span></div><span class="num">N.º ${dos(m.n)} <em>${rareza(m)[0]}</em></span><strong>${esc(m.nombre)}</strong></a>`;
 const filasHtml = [1, 2, 3, 4, 5, 6]
-  .map((f) => `<section class="fila-caja"><h2>${FILAS[f]}</h2><div class="grilla">${minerales.filter((m) => m.fila === f).map(mini).join("\n")}</div></section>`)
+  .map((f) => `<section class="fila-caja" id="fila-${f}" data-fila="${f}" style="--c:${FAM_COLOR[f]}"><h2>${FILAS[f]}</h2><div class="grilla">${minerales.filter((m) => m.fila === f).map(mini).join("\n")}</div></section>`)
   .join("\n");
 // ---------- Mapa de la caja: bisagra arriba, una columna por familia ----------
 const FILA_CORTA = ["", "Metales", "Carbonatos", "Sulfatos", "Cuarzos", "Silicatos", "Rocas"];
@@ -193,11 +195,28 @@ const mapaCaja = (() => {
     })
     .join("");
   const quitar = [1, 2, 3, 4, 5, 6].map((f) => `${FILA_CORTA[f]}: ${minerales.filter((m) => m.fila === f).reduce((a, m) => a + m.celdas - 1, 0)}`).join(" · ");
-  return `<section class="mapa" id="caja"><h2>El mapa de la caja</h2><p>Así va cada pieza, con la bisagra arriba y la traba hacia vos. Cada columna es una familia; adentro, las piezas van por número desde la bisagra. Las fotos son las que ya tenés; los signos de pregunta, piezas por conseguir; el signo más, un lugar libre para algo que encuentres vos.</p>
+  return `<section class="mapa" id="caja"><h2>El mapa de la caja</h2><p>Así va cada pieza, con la bisagra arriba y la traba hacia vos. Cada columna es una familia; adentro, las piezas van por número desde la bisagra. Las fotos son las que ya tenés; los signos de pregunta, piezas por conseguir.</p>
 <div class="caja"><div class="bisagra">bisagra</div><div class="cols">${cols}</div><div class="traba">traba · frente</div></div>
 <p class="nota">La selenita ocupa tres celdas y las dos placas de Petri, dos cada una: para eso se sacan paletitas divisorias. Paletitas a quitar por columna: ${quitar}.</p></section>`;
 })();
 
+const rangoDe = (n) => {
+  let i = 0;
+  RANGOS.forEach((r, k) => { if (n >= r[0]) i = k; });
+  const sig = RANGOS[i + 1];
+  return [RANGOS[i][1], sig ? `Te faltan ${sig[0] - n} ${sig[0] - n === 1 ? "pieza" : "piezas"} para ser ${sig[1]}.` : "Completaste la caja entera."];
+};
+const abanico = ["fluorita-octaedrica", "lapislazuli", "ojo-de-tigre"]
+  .map((sl) => minerales.find((m) => m.slug === sl))
+  .filter(Boolean)
+  .map((m) => `<a href="${BASE}/m/${m.slug}/" aria-label="${esc(m.nombre)}">${carta(m, "h3").replace(/url\(#c/g, "url(#h").replace(/id="c/g, 'id="h')}</a>`)
+  .join("");
+const estratos = [1, 2, 3, 4, 5, 6]
+  .map((f) => {
+    const todos = minerales.filter((m) => m.fila === f);
+    return `<a href="#fila-${f}" style="--c:${FAM_COLOR[f]}"><span>${FILAS[f]}</span><span data-cuenta="${f}">${todos.filter((m) => m.estado === "tengo").length} de ${todos.length}</span></a>`;
+  })
+  .join("");
 const escalera = MOHS.map(([n, nombre, slug]) => {
   const m = slug && minerales.find((x) => x.slug === slug);
   return m
@@ -210,9 +229,12 @@ escribir(
   pagina({
     titulo: `${col.titulo} | ${col.marca}`,
     desc: col.bajada,
-    cuerpo: `<section class="portada"><h1>${esc(col.titulo)}</h1><p>${esc(col.bajada)}</p>
+    cuerpo: `<section class="portada heroe"><div class="hero-txt"><h1>${esc(col.titulo)}</h1><p>${esc(col.bajada)}</p>
+<div class="rango"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><path d="M24 3 45 19 24 45 3 19z" fill="#e7c65a"/><path d="M24 3 31 19 24 45 17 19z" fill="#fff" opacity=".5"/><path d="M3 19h42M24 3 17 19M24 3l7 16" stroke="#3a2c05" stroke-width="1.4" fill="none"/></svg><div><b id="rango-nombre">${rangoDe(tengo.length)[0]}</b><span id="rango-sig">${rangoDe(tengo.length)[1]}</span></div></div>
 <div class="progreso" aria-live="polite"><div class="progreso-barra"><span id="progreso-fill" style="width:${Math.round((tengo.length / total) * 100)}%"></span></div><p><strong id="progreso-n">${tengo.length}</strong> de ${total} piezas conseguidas</p></div>
+</div><div class="abanico">${abanico}</div>
 </section>
+<nav class="estratos" aria-label="Las seis familias de la caja">${estratos}</nav>
 ${mapaCaja}
 <section class="mohs-mision"><h2>Misión: completar la escala de Mohs</h2><p>Diez escalones de dureza, del mineral más blando al más duro. Cada uno raya a todos los anteriores. El diamante es el único que no tiene lugar en la caja: ese queda para algún día.</p><ol class="escalera">${escalera}</ol></section>
 ${filasHtml}
@@ -236,6 +258,7 @@ escribir(
 <script>
 const DATOS = ${JSON.stringify(datosEtq)};
 const TITULO = ${JSON.stringify(col.titulo)};
+const NOMBRE = new URLSearchParams(location.search).get("nombre") || "";
 const base = document.getElementById("base");
 const guardada = (() => { try { return localStorage.getItem("litoteca-base"); } catch (e) { return null; } })();
 base.value = guardada || (location.origin + ${JSON.stringify(BASE)});
@@ -252,7 +275,7 @@ function dibujar() {
   try { localStorage.setItem("litoteca-base", b); } catch (err) {}
   const celdas = DATOS.map((m) => '<div class="etq etq-celda' + (m.falta ? " falta" : "") + '" style="--a:' + m.a + '"><div class="izq"><div class="fig">' + m.art + (m.falta ? '<span class="incognita">?</span>' : "") + '</div><div class="t"><span>N.º ' + m.n + (m.falta ? " por conseguir" : "") + "</span><b>" + e(m.nombre) + "</b></div></div>" + qr(b + "/q/" + m.n, 15) + "</div>").join("");
   const petri = DATOS.filter((m) => m.petri).map((m) => '<div class="etq etq-petri" style="--a:' + m.a + '">' + qr(b + "/q/" + m.n, 15) + '<div class="t"><b>' + m.n + " " + e(m.nombre) + "</b></div></div>").join("");
-  const tapa = '<div class="etq etq-tapa">' + qr(b + "/", 40) + '<div class="t"><b>' + e(TITULO) + "</b><span>" + DATOS.length + " lugares, " + DATOS.filter((m) => !m.falta).length + " piezas para empezar. Escaneá este código para ver la caja completa y lo que falta conseguir.</span></div></div>";
+  const tapa = '<div class="etq etq-tapa">' + qr(b + "/", 40) + '<div class="t"><b>' + e(TITULO) + "</b>" + (NOMBRE ? "<i>Colección de " + e(NOMBRE) + "</i>" : "") + "<span>" + DATOS.length + " lugares, " + DATOS.filter((m) => !m.falta).length + " piezas para empezar. Escaneá este código para ver la caja completa y lo que falta conseguir.</span></div></div>";
   document.getElementById("hojas").innerHTML =
     '<section class="grupo-etq"><h2>Tapa de la caja (95 × 55 mm)</h2><div class="hoja">' + tapa + "</div></section>" +
     '<section class="grupo-etq"><h2>Fondo de cada celda (40 × 24 mm)</h2><div class="hoja">' + celdas + "</div></section>" +

@@ -20,6 +20,18 @@
     const num = document.getElementById("progreso-n"), barra = document.getElementById("progreso-fill");
     if (num) num.textContent = n;
     if (barra) barra.style.width = Math.round((n / info.total) * 100) + "%";
+    const rn = document.getElementById("rango-nombre"), rs = document.getElementById("rango-sig");
+    if (rn && info.rangos) {
+      let i = 0;
+      info.rangos.forEach((r, k) => { if (n >= r[0]) i = k; });
+      const sig = info.rangos[i + 1];
+      rn.textContent = info.rangos[i][1];
+      rs.textContent = sig ? "Te faltan " + (sig[0] - n) + (sig[0] - n === 1 ? " pieza" : " piezas") + " para ser " + sig[1] + "." : "Completaste la caja entera.";
+    }
+    document.querySelectorAll("[data-cuenta]").forEach((el) => {
+      const sec = document.querySelector('[data-fila="' + el.dataset.cuenta + '"]');
+      if (sec) el.textContent = sec.querySelectorAll(".mini:not(.falta)").length + " de " + sec.querySelectorAll(".mini").length;
+    });
   }
 
   document.addEventListener("click", (ev) => {
