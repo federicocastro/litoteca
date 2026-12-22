@@ -195,7 +195,7 @@ const mapaCaja = (() => {
   const quitar = [1, 2, 3, 4, 5, 6].map((f) => `${FILA_CORTA[f]}: ${minerales.filter((m) => m.fila === f).reduce((a, m) => a + m.celdas - 1, 0)}`).join(" · ");
   return `<section class="mapa" id="caja"><h2>El mapa de la caja</h2><p>Así va cada pieza, con la bisagra arriba y la traba hacia vos. Cada columna es una familia; adentro, las piezas van por número desde la bisagra. Las fotos son las que ya tenés; los signos de pregunta, piezas por conseguir; el signo más, un lugar libre para algo que encuentres vos.</p>
 <div class="caja"><div class="bisagra">bisagra</div><div class="cols">${cols}</div><div class="traba">traba · frente</div></div>
-<p class="nota">Las piezas grandes ocupan dos o tres celdas: para eso se sacan paletitas divisorias. Paletitas a quitar por columna: ${quitar}.</p></section>`;
+<p class="nota">La selenita ocupa tres celdas y las dos placas de Petri, dos cada una: para eso se sacan paletitas divisorias. Paletitas a quitar por columna: ${quitar}.</p></section>`;
 })();
 
 const escalera = MOHS.map(([n, nombre, slug]) => {

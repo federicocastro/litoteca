@@ -362,6 +362,87 @@ Object.assign(art, {
         `<path d="M150,72 V166M131,66 V166M169,66 V166" stroke="#5a2407" stroke-width="1" opacity=".45"/><rect x="118" y="78" width="8" height="78" fill="#fff" opacity=".5"/></g>`,
       "Cristal alargado de topacio color miel con punta en cuña"
     ),
+
+  baritina: () => {
+    const tab = (x, y, w, h, r, c1, c2) =>
+      `<g transform="rotate(${r} ${x + w / 2} ${y + h})"><polygon points="${x},${y + h} ${x},${y + 14} ${x + w * 0.25},${y} ${x + w * 0.75},${y} ${x + w},${y + 14} ${x + w},${y + h}" fill="${c1}" stroke="#5b4a2a" stroke-width="1.3"/><polygon points="${x + w * 0.75},${y} ${x + w},${y + 14} ${x + w},${y + h} ${x + w * 0.75},${y + h}" fill="${c2}" opacity=".75"/><rect x="${x + 5}" y="${y + 20}" width="5" height="${h - 28}" fill="#fff" opacity=".6"/></g>`;
+    return wrap(
+      `<path d="M56,166 C82,150 222,150 246,166 C232,181 74,181 56,166Z" fill="#9a8f80" stroke="#463d30" stroke-width="1.2"/>` +
+        tab(84, 84, 46, 82, -16, "#f3e6c8", "#cdb27c") + tab(170, 78, 50, 88, 14, "#f3e6c8", "#cdb27c") + tab(122, 46, 58, 120, 0, "#fbf3df", "#d9c08c"),
+      "Cristales tabulares de baritina color crema"
+    );
+  },
+
+  "cuarzo-rosa": (id) =>
+    wrap(
+      `<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde4ea"/><stop offset=".55" stop-color="#f3a9ba"/><stop offset="1" stop-color="#cf6f88"/></linearGradient></defs>` +
+        `<polygon points="70,132 84,84 124,48 176,40 222,66 240,112 214,154 150,168 96,160" fill="url(#${id}g)" stroke="#7a2740" stroke-width="1.5"/>` +
+        `<polygon points="124,48 176,40 168,92 118,98" fill="#fff" opacity=".35"/><polygon points="176,40 222,66 240,112 168,92" fill="#cf6f88" opacity=".35"/>` +
+        `<path d="M118,98 L168,92 L214,154M118,98 L96,160M168,92 L150,168M84,84 L118,98" stroke="#7a2740" stroke-width="1" opacity=".45" fill="none"/>` +
+        `<path d="M96,112 C120,104 140,120 160,112" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>`,
+      "Trozo de cuarzo rosa en bruto, translúcido"
+    ),
+
+  "granate-almandino": (id) =>
+    wrap(
+      `<defs><radialGradient id="${id}g" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#e0566c"/><stop offset=".6" stop-color="#9a1f36"/><stop offset="1" stop-color="#4f0a18"/></radialGradient></defs>` +
+        `<path d="M48,150 C70,120 236,116 256,150 C240,176 66,178 48,150Z" fill="#8d9299" stroke="#3a3f45" stroke-width="1.2"/><path d="M70,150 L232,146M84,160 L220,158" stroke="#c9ced4" stroke-width="1.2" opacity=".6"/>` +
+        `<polygon points="150,36 196,58 212,102 190,144 150,158 110,144 88,102 104,58" fill="url(#${id}g)" stroke="#3d0611" stroke-width="1.5"/>` +
+        `<path d="M150,36 L150,80 L104,58M150,80 L196,58M150,80 L176,116 L212,102M176,116 L190,144M176,116 L150,158M150,80 L124,116 L88,102M124,116 L110,144M124,116 L150,158" stroke="#3d0611" stroke-width="1" fill="none" opacity=".6"/>` +
+        `<polygon points="150,36 104,58 150,80" fill="#fff" opacity=".28"/><polygon points="150,80 124,116 150,158 176,116" fill="#fff" opacity=".1"/>`,
+      "Cristal de granate rojo oscuro de doce caras sobre esquisto gris"
+    ),
+
+  "turmalina-negra": () => {
+    const prisma = (x, top, w, r) => {
+      let est = "";
+      for (let i = 1; i < 5; i++) est += `<line x1="${x + (w * i) / 5}" y1="${top + 14}" x2="${x + (w * i) / 5}" y2="166" stroke="#8c93a1" stroke-width="1" opacity=".55"/>`;
+      return `<g transform="rotate(${r} ${x + w / 2} 166)"><polygon points="${x},166 ${x},${top + 14} ${x + w * 0.3},${top} ${x + w * 0.8},${top + 4} ${x + w},${top + 18} ${x + w},166" fill="#25272d" stroke="#0b0c0f" stroke-width="1.4"/><polygon points="${x},${top + 14} ${x + w * 0.3},${top} ${x + w * 0.8},${top + 4} ${x + w},${top + 18} ${x + w * 0.5},${top + 24}" fill="#4a4e59"/>${est}<rect x="${x + 3}" y="${top + 22}" width="4" height="${140 - top}" fill="#fff" opacity=".35"/></g>`;
+    };
+    return wrap(
+      `<path d="M60,166 C84,152 220,152 242,166 C228,180 76,180 60,166Z" fill="#e9e4da" stroke="#5a554b" stroke-width="1.2"/>` + prisma(92, 78, 34, -14) + prisma(178, 70, 36, 12) + prisma(130, 34, 42, 0),
+      "Prismas negros y estriados de turmalina"
+    );
+  },
+
+  "piedra-pomez": () => {
+    let poros = "";
+    const P = [[98, 96, 9, 6], [128, 78, 6, 4], [156, 92, 11, 7], [188, 82, 7, 5], [212, 104, 8, 6], [118, 122, 8, 5], [150, 130, 6, 4], [182, 124, 10, 6], [206, 136, 6, 4], [96, 136, 5, 3], [136, 104, 4, 3], [170, 108, 4, 3], [226, 122, 4, 3], [140, 148, 7, 4], [84, 114, 4, 3], [170, 66, 5, 3], [196, 150, 5, 3], [112, 70, 4, 3]];
+    P.forEach(([x, y, a, b]) => (poros += `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#6f6a60"/><ellipse cx="${x - 1}" cy="${y + 1.5}" rx="${a * 0.8}" ry="${b * 0.7}" fill="#8f897d"/>`));
+    return wrap(
+      `<path d="M30,150 C70,138 110,160 150,150 C190,140 230,160 270,150 L270,186 L30,186Z" fill="#6fb6d6" opacity=".85"/>` +
+        `<path d="M66,126 C58,92 92,56 142,50 C192,44 240,70 244,110 C248,142 212,164 160,166 C112,168 72,154 66,126Z" fill="#d9d4c9" stroke="#4b463d" stroke-width="1.5"/>` + poros +
+        `<path d="M40,158 C76,148 112,168 150,158 C188,148 226,168 262,158" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>`,
+      "Piedra pómez llena de poros flotando en el agua"
+    );
+  },
+
+  "madera-petrificada": (id) => {
+    let anillos = "";
+    [[58, 44, "#7a3418"], [50, 38, "#c8743c"], [42, 32, "#8b3d1c"], [34, 26, "#e0a05e"], [26, 20, "#a14f24"], [18, 13, "#f0c68a"], [9, 7, "#7a3418"]].forEach(([a, b, c]) => (anillos += `<ellipse cx="150" cy="96" rx="${a}" ry="${b}" fill="${c}"/>`));
+    return wrap(
+      `<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b2a12"/><stop offset=".5" stop-color="#9a5a34"/><stop offset="1" stop-color="#4a200c"/></linearGradient></defs>` +
+        `<path d="M84,96 L84,150 C84,176 216,176 216,150 L216,96Z" fill="url(#${id}g)" stroke="#2c1206" stroke-width="1.5"/>` +
+        `<path d="M100,112 V160M118,116 V166M140,118 V170M166,118 V170M188,116 V166M204,110 V158" stroke="#2c1206" stroke-width="1.4" opacity=".55"/>` +
+        `<ellipse cx="150" cy="96" rx="66" ry="50" fill="#4a200c" stroke="#2c1206" stroke-width="1.5"/>` + anillos +
+        `<path d="M150,96 L204,74M150,96 L112,132" stroke="#2c1206" stroke-width="1.2" opacity=".6"/><path d="M106,74 C126,58 160,54 186,62" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/>`,
+      "Rodaja de tronco petrificado con anillos de colores"
+    );
+  },
+
+  granito: (id) => {
+    let granos = "";
+    const G = [[92, 92, 12, "#f1c9bf"], [124, 70, 10, "#fbf7f2"], [158, 84, 13, "#f1c9bf"], [196, 76, 9, "#aeb2b8"], [220, 108, 11, "#f1c9bf"], [108, 126, 10, "#aeb2b8"], [142, 116, 9, "#fbf7f2"], [178, 122, 12, "#f1c9bf"], [204, 142, 8, "#fbf7f2"], [130, 148, 10, "#f1c9bf"], [164, 152, 8, "#aeb2b8"], [86, 118, 7, "#fbf7f2"]];
+    G.forEach(([x, y, r, c], i) => (granos += `<polygon points="${x - r},${y - r * 0.4} ${x - r * 0.3},${y - r} ${x + r * 0.8},${y - r * 0.7} ${x + r},${y + r * 0.3} ${x + r * 0.2},${y + r} ${x - r * 0.8},${y + r * 0.6}" fill="${c}" transform="rotate(${i * 37} ${x} ${y})"/>`));
+    let micas = "";
+    [[110, 96], [140, 90], [176, 100], [208, 90], [124, 108], [156, 134], [190, 138], [98, 142], [222, 126], [146, 62], [180, 62], [118, 160]].forEach(([x, y], i) => (micas += `<rect x="${x}" y="${y}" width="7" height="4" fill="#1e1f23" transform="rotate(${i * 53} ${x} ${y})"/>`));
+    return wrap(
+      `<defs><clipPath id="${id}c"><path d="M62,124 C56,88 92,54 144,48 C196,42 242,70 246,112 C250,146 212,168 160,170 C110,172 68,156 62,124Z"/></clipPath></defs>` +
+        `<path d="M62,124 C56,88 92,54 144,48 C196,42 242,70 246,112 C250,146 212,168 160,170 C110,172 68,156 62,124Z" fill="#d8b0a6" stroke="#4a2c26" stroke-width="1.5"/>` +
+        `<g clip-path="url(#${id}c)">${granos}${micas}</g><path d="M96,74 C124,58 168,54 204,66" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".45"/>`,
+      "Bloque de granito rosado con granos claros, grises y negros"
+    );
+  },
 });
 
 const estrella = (x, y, r, o = 0.9) =>

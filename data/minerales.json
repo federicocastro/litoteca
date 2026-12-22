@@ -76,9 +76,6 @@
  },
  {
   "n": 2,
-  "fila": 1,
-  "celdas": 1,
-  "estado": "falta",
   "slug": "cobre-nativo",
   "nombre": "Cobre nativo",
   "apodo": "Metal en estado salvaje",
@@ -144,13 +141,13 @@
    "texto": "Se puede tocar sin problema. Lavate las manos después: deja olor metálico y la pátina verde no se debe ingerir."
   },
   "experimento": "Frotá una parte opaca con un algodón mojado en vinagre con una pizca de sal. En segundos aparece el cobre brillante. Enjuagalo y secalo bien después.",
+  "fila": 1,
+  "celdas": 1,
+  "estado": "falta",
   "buscar": "Buscá piezas rojizas y pesadas que se doblan en vez de quebrarse. En Estados Unidos es un clásico de Michigan: en cualquier tienda de minerales lo piden como native copper."
  },
  {
   "n": 3,
-  "fila": 1,
-  "celdas": 1,
-  "estado": "falta",
   "slug": "hematita",
   "nombre": "Hematita",
   "apodo": "La piedra que sangra",
@@ -215,13 +212,13 @@
    "texto": "Se puede tocar y lavar sin problema. Puede manchar de rojo las manos o la ropa si está en bruto."
   },
   "experimento": "Raspala contra el reverso sin esmalte de un azulejo. Aunque la piedra sea gris o negra, la raya sale rojo ladrillo. Es la prueba que la distingue de todas las demás piedras oscuras.",
+  "fila": 1,
+  "celdas": 1,
+  "estado": "falta",
   "buscar": "Es fácil de encontrar rolada en cualquier tienda. Llevá un azulejo chico o pedí permiso para hacer la prueba de la raya roja: si la raya es negra, es otra cosa."
  },
  {
   "n": 4,
-  "fila": 1,
-  "celdas": 1,
-  "estado": "falta",
   "slug": "magnetita",
   "nombre": "Magnetita",
   "apodo": "El imán que fabrica la Tierra",
@@ -286,13 +283,13 @@
    "texto": "Se puede tocar sin problema. Guardala seca para que no se oxide, y lejos de la brújula si querés que la brújula siga funcionando."
   },
   "experimento": "Acercale un imán: se pega. Después probá si ella sola levanta un clip o desvía la aguja de una brújula. Si lo hace, tenés una piedra imán.",
+  "fila": 1,
+  "celdas": 1,
+  "estado": "falta",
   "buscar": "Llevá un imán chico en el bolsillo: es la prueba definitiva. También podés pasar un imán envuelto en una bolsita por arena oscura de playa o de río y ver qué queda pegado."
  },
  {
   "n": 5,
-  "fila": 1,
-  "celdas": 1,
-  "estado": "falta",
   "slug": "corindon",
   "nombre": "Corindón",
   "apodo": "Rubí y zafiro son el mismo mineral",
@@ -361,13 +358,13 @@
    "texto": "Se puede tocar y lavar sin problema. Cuidado con lo que tiene cerca: raya el vidrio, el acero y casi todas tus otras piedras."
   },
   "experimento": "Con permiso, probá rayar un frasco de vidrio viejo: lo marca sin esfuerzo. Después intentá rayarlo a él con una llave de acero: no le hace nada.",
+  "fila": 1,
+  "celdas": 1,
+  "estado": "falta",
   "buscar": "Pedí rubí o zafiro en bruto: es opaco y barato. En Franklin, Carolina del Norte, y en Montana hay minas turísticas donde lavás grava y te quedás con lo que encontrás."
  },
  {
   "n": 6,
-  "fila": 1,
-  "celdas": 1,
-  "estado": "falta",
   "slug": "meteorito-de-hierro",
   "nombre": "Meteorito de hierro",
   "apodo": "Un pedazo del núcleo de otro mundo",
@@ -437,6 +434,9 @@
    "texto": "Se puede tocar sin problema. Es hierro: la humedad y el sudor de las manos lo oxidan. Guardalo seco y pasale un paño después de tocarlo."
   },
   "experimento": "Acercale un imán: se pega con fuerza. Después sopesalo en una mano contra una piedra común del mismo tamaño: pesa más del doble.",
+  "fila": 1,
+  "celdas": 1,
+  "estado": "falta",
   "buscar": "Compralo solo en tiendas de museos o vendedores serios, y pedí el nombre de la caída. En el Cráter del Meteoro, en Arizona, venden fragmentos de Canyon Diablo. Desconfiá de los baratos: las pruebas son imán, mucho peso y ninguna burbuja."
  },
  {
@@ -525,9 +525,6 @@
  },
  {
   "n": 8,
-  "fila": 2,
-  "celdas": 1,
-  "estado": "falta",
   "slug": "calcita",
   "nombre": "Calcita",
   "apodo": "La que hace ver doble",
@@ -596,13 +593,13 @@
    "texto": "Se puede tocar sin problema. Es blanda: se raya con una moneda. No la limpies con vinagre ni limón, porque se disuelve."
   },
   "experimento": "Raspá un poquito de polvo con un clavo y echale una gota de vinagre: salen burbujitas de dióxido de carbono. Si tu pieza es transparente, apoyala sobre un texto y vas a ver cada letra dos veces.",
+  "fila": 2,
+  "celdas": 1,
+  "estado": "falta",
   "buscar": "Para el truco de ver doble pedí calcita óptica o Iceland spar. Para reconocerla en el campo: se raya con una moneda y burbujea con vinagre."
  },
  {
   "n": 9,
-  "fila": 2,
-  "celdas": 1,
-  "estado": "falta",
   "slug": "malaquita",
   "nombre": "Malaquita",
   "apodo": "Anillos verdes de cobre",
@@ -671,13 +668,13 @@
    "texto": "Una pieza pulida se puede tocar sin riesgo. No la lijes, no la muelas ni la chupes: el polvo contiene mucho cobre. Lavate las manos después de manipular una en bruto y no la mojes con vinagre ni limón."
   },
   "experimento": "Con lupa, seguí una banda desde el borde hasta el centro y contá cuántas capas tiene. Después comparala con tu cobre nativo: es el mismo elemento, antes y después de oxidarse.",
+  "fila": 2,
+  "celdas": 1,
+  "estado": "falta",
   "buscar": "Elegí una pulida. La verdadera tiene bandas irregulares, es fría al tacto y pesa; las imitaciones de plástico tienen rayas demasiado parejas y son livianas."
  },
  {
   "n": 10,
-  "fila": 2,
-  "celdas": 1,
-  "estado": "falta",
   "slug": "apatito",
   "nombre": "Apatito",
   "apodo": "El mineral de tus dientes",
@@ -746,13 +743,13 @@
    "texto": "Se puede tocar y lavar sin problema. Es algo frágil: puede saltarse con un golpe."
   },
   "experimento": "Probalo contra tu escala: tiene que rayar a la fluorita (4) y dejarse rayar por un cuchillo de acero. Si las dos cosas se cumplen, es un 5.",
+  "fila": 2,
+  "celdas": 1,
+  "estado": "falta",
   "buscar": "El azul neón de Madagascar es el más vistoso y fácil de encontrar rolado. Ojo: se parece mucho a la fluorita y al aguamarina; la prueba de dureza lo delata."
  },
  {
   "n": 11,
-  "fila": 2,
-  "celdas": 1,
-  "estado": "falta",
   "slug": "rodocrosita",
   "nombre": "Rodocrosita",
   "apodo": "La piedra nacional argentina",
@@ -817,6 +814,9 @@
    "texto": "Se puede tocar sin problema. Es blanda y se raya fácil. No la limpies con vinagre ni limón, porque se disuelve."
   },
   "experimento": "Con lupa, buscá el centro de los anillos: ahí estaba el eje de la estalactita. Seguí las bandas y fijate si alguna cambia de grosor.",
+  "fila": 2,
+  "celdas": 1,
+  "estado": "falta",
   "buscar": "Esta es la única que conviene buscar en Argentina: se consigue en ferias de artesanos y tiendas de minerales de todo el país. Una misión para la vuelta."
  },
  {
@@ -985,9 +985,6 @@
  },
  {
   "n": 14,
-  "fila": 3,
-  "celdas": 1,
-  "estado": "falta",
   "slug": "celestina",
   "nombre": "Celestina",
   "apodo": "El celeste de los fuegos artificiales",
@@ -1056,10 +1053,88 @@
    "texto": "Se puede tocar sin problema. Se parte con facilidad: no la lleves suelta en el bolsillo. Guardala lejos del sol directo."
   },
   "experimento": "Sopesala en una mano y una piedra común del mismo tamaño en la otra. La celestina gana, y por mucho: el estroncio es un elemento pesado.",
+  "fila": 3,
+  "celdas": 1,
+  "estado": "falta",
   "buscar": "Se vende casi siempre como trozo de geoda de Madagascar. Elegí uno con cristales enteros y color parejo, y pedí que te lo envuelvan bien."
  },
  {
   "n": 15,
+  "slug": "baritina",
+  "nombre": "Baritina",
+  "apodo": "La piedra que pesa de más",
+  "tipo": "Mineral",
+  "familia": "Sulfato",
+  "formula": "BaSO₄",
+  "color": {
+   "a": "#e8dcc6",
+   "b": "#f6f0e4",
+   "ink": "#3b2f1c"
+  },
+  "pieza": null,
+  "descripcion": "Parece una piedra clara cualquiera hasta que la levantás: pesa casi el doble de lo que esperás. Su nombre viene del griego barys, pesado.",
+  "composicion": "Sulfato de bario. Es hermana de la celestina: la misma estructura, pero con bario en lugar de estroncio.",
+  "formacion": "Crece en vetas por donde circuló agua caliente, muchas veces junto a fluorita, calcita y minerales de plomo. También aparece en rocas sedimentarias.",
+  "extraccion": "Se saca de canteras y minas de veta. Después se muele hasta dejarla como un polvo blanco muy fino.",
+  "paises": {
+   "tipo": "Principales orígenes",
+   "nota": "No hay estadística oficial por país para piezas de colección.",
+   "lista": [
+    {
+     "n": "India",
+     "nota": "Uno de los mayores productores del mundo"
+    },
+    {
+     "n": "China",
+     "nota": "Gran productor, con cristales de colección azules y amarillos"
+    },
+    {
+     "n": "Marruecos",
+     "nota": "Cristales grandes y abundantes"
+    },
+    {
+     "n": "Estados Unidos",
+     "nota": "Nevada para la industria; Oklahoma por sus «rosas» rojizas"
+    },
+    {
+     "n": "Inglaterra",
+     "nota": "Cristales clásicos de las minas de Cumbria"
+    }
+   ]
+  },
+  "valor": {
+   "nivel": 1,
+   "texto": "Un trozo de cristal cuesta muy poco. Los grupos de cristales enteros y con color valen más."
+  },
+  "abundancia": {
+   "nivel": 4,
+   "texto": "Común: es el mineral de bario más abundante."
+  },
+  "dureza": 3,
+  "usos": [
+   "Molida, se mezcla con el lodo que se bombea al perforar pozos de petróleo: su peso mantiene el pozo bajo control.",
+   "Es el líquido blanco que se toma antes de algunas radiografías del estómago: frena los rayos X y dibuja el recorrido.",
+   "Relleno pesado y blanco en pinturas, plásticos y papel."
+  ],
+  "particularidades": [
+   "También forma rosas del desierto: las de Oklahoma son de baritina y no de yeso como la tuya.",
+   "Pesa unas cuatro veces y media lo que pesa el agua; una piedra común, unas dos veces y media.",
+   "Los mineros la llamaban «espato pesado»."
+  ],
+  "textura": "Cristales en forma de tablas o cuchillas, con brillo de vidrio a nácar. Blanca, crema, celeste o color miel. Se parte en láminas con caras planas.",
+  "toxicidad": {
+   "nivel": "segura",
+   "titulo": "Segura",
+   "texto": "Se puede tocar sin problema: no se disuelve en agua ni en el cuerpo. Es blanda y se parte fácil, así que guardala con algodón."
+  },
+  "experimento": "Sopesala contra la calcita o contra una piedra común del mismo tamaño, una en cada mano y con los ojos cerrados. La baritina se nota enseguida.",
+  "fila": 3,
+  "celdas": 1,
+  "estado": "falta",
+  "buscar": "En tiendas de minerales aparece como «barite». Buscá un trozo con caras planas y brillo. Si no estás seguro de que sea baritina, sopesala: tiene que sorprenderte."
+ },
+ {
+  "n": 16,
   "slug": "diamante-herkimer",
   "nombre": "Diamante Herkimer",
   "apodo": "El cuarzo de dos puntas",
@@ -1122,7 +1197,7 @@
   "estado": "tengo"
  },
  {
-  "n": 16,
+  "n": 17,
   "slug": "ojo-de-tigre",
   "nombre": "Ojo de tigre",
   "apodo": "La franja de luz que se mueve",
@@ -1200,7 +1275,7 @@
   "estado": "tengo"
  },
  {
-  "n": 17,
+  "n": 18,
   "slug": "geoda-de-agata",
   "nombre": "Geoda de ágata",
   "apodo": "Una burbuja de lava rellena",
@@ -1274,14 +1349,11 @@
   },
   "experimento": "Iluminala desde atrás con la linterna del celular en un cuarto oscuro. Las bandas más finas dejan pasar la luz y aparecen dibujos que a simple vista no se ven.",
   "fila": 4,
-  "celdas": 2,
+  "celdas": 1,
   "estado": "tengo"
  },
  {
-  "n": 18,
-  "fila": 4,
-  "celdas": 1,
-  "estado": "falta",
+  "n": 19,
   "slug": "amatista",
   "nombre": "Amatista",
   "apodo": "El cuarzo violeta",
@@ -1350,10 +1422,88 @@
    "texto": "Se puede tocar y lavar sin problema. Guardala lejos del sol directo para que no se aclare."
   },
   "experimento": "Mirá un cristal de costado a contraluz: el color no es parejo, va en franjas o se concentra en la punta. Esa distribución despareja es señal de que es natural.",
+  "fila": 4,
+  "celdas": 1,
+  "estado": "falta",
   "buscar": "Está en todas las tiendas. Buscá una drusa chica con varias puntas enteras, o una punta suelta. Las de Uruguay son las más oscuras."
  },
  {
-  "n": 19,
+  "n": 20,
+  "slug": "cuarzo-rosa",
+  "nombre": "Cuarzo rosa",
+  "apodo": "El cuarzo que casi nunca hace cristales",
+  "tipo": "Mineral",
+  "familia": "Cuarzo",
+  "formula": "SiO₂",
+  "color": {
+   "a": "#f0a9b8",
+   "b": "#fbe3e8",
+   "ink": "#4a1524"
+  },
+  "pieza": null,
+  "descripcion": "El mismo mineral que tu Herkimer y que la amatista, pero rosado y sin puntas: casi siempre aparece en bloques macizos, como hielo teñido.",
+  "composicion": "Dióxido de silicio, igual que todo cuarzo. El rosa parece venir de fibras microscópicas de otro mineral atrapadas adentro; todavía se sigue estudiando.",
+  "formacion": "Se forma en el corazón de las pegmatitas, rocas de cristales gigantes que quedan cuando termina de enfriarse un granito.",
+  "extraccion": "Se saca en bloques de canteras de pegmatita, las mismas de donde salen feldespato, mica y gemas.",
+  "paises": {
+   "tipo": "Principales orígenes",
+   "nota": "No hay estadística oficial por país para piezas de colección.",
+   "lista": [
+    {
+     "n": "Brasil",
+     "nota": "Minas Gerais: de ahí sale la mayor parte"
+    },
+    {
+     "n": "Madagascar",
+     "nota": "Rosa intenso, muy buscado"
+    },
+    {
+     "n": "Estados Unidos",
+     "nota": "Dakota del Sur: es su mineral oficial"
+    },
+    {
+     "n": "Namibia",
+     "nota": "Buen color y bloques grandes"
+    },
+    {
+     "n": "Argentina",
+     "nota": "San Luis y Córdoba tienen canteras de cuarzo rosado"
+    }
+   ]
+  },
+  "valor": {
+   "nivel": 1,
+   "texto": "Muy accesible, en bruto o pulido. Los cristales con caras, rarísimos, valen muchísimo más."
+  },
+  "abundancia": {
+   "nivel": 4,
+   "texto": "Común en bloque. En cristales bien formados es de lo más raro que hay."
+  },
+  "dureza": 7,
+  "usos": [
+   "Piedra de adorno: esferas, figuras talladas y cuentas.",
+   "En bruto, como piedra decorativa en jardines y construcciones.",
+   "Pieza clásica de cualquier colección para completar la familia del cuarzo."
+  ],
+  "particularidades": [
+   "Durante mucho tiempo se creyó que no formaba cristales. Los primeros se encontraron recién en el siglo veinte.",
+   "Algunas esferas pulidas muestran una estrella de seis puntas cuando les da una luz fuerte.",
+   "Raya el vidrio, igual que el resto de los cuarzos."
+  ],
+  "textura": "Macizo, translúcido, con brillo de vidrio. Rosa pálido a rosa fuerte, a veces lechoso. Se rompe en superficies curvas, sin caras planas.",
+  "toxicidad": {
+   "nivel": "segura",
+   "titulo": "Segura",
+   "texto": "Se puede tocar y lavar sin problema. En bruto puede tener bordes filosos."
+  },
+  "experimento": "Ponelo al lado del Herkimer y la amatista. Son el mismo mineral: buscá en qué se parecen (brillo, dureza, cómo se rompen) y en qué no.",
+  "fila": 4,
+  "celdas": 1,
+  "estado": "falta",
+  "buscar": "Es de lo más fácil de conseguir: «rose quartz». Elegí un trozo en bruto de rosa parejo y sin teñir; si el color se junta en las grietas, está teñido."
+ },
+ {
+  "n": 21,
   "slug": "labradorita",
   "nombre": "Labradorita",
   "apodo": "Una aurora atrapada en piedra",
@@ -1427,11 +1577,11 @@
   },
   "experimento": "Con una sola luz, girala muy despacio hasta que se encienda. Sacale una foto en ese ángulo y otra apenas corrida: parecen dos piedras distintas.",
   "fila": 5,
-  "celdas": 2,
+  "celdas": 1,
   "estado": "tengo"
  },
  {
-  "n": 20,
+  "n": 22,
   "slug": "mica-amarilla",
   "nombre": "Mica amarilla",
   "apodo": "El mineral que se deshoja",
@@ -1515,14 +1665,11 @@
   },
   "experimento": "Con la uña o la punta de un cuchillo sin filo, separá una lámina del borde. Mirá a través de ella y después doblala apenas: vuelve sola a su forma.",
   "fila": 5,
-  "celdas": 2,
+  "celdas": 1,
   "estado": "tengo"
  },
  {
-  "n": 21,
-  "fila": 5,
-  "celdas": 1,
-  "estado": "falta",
+  "n": 23,
   "slug": "talco",
   "nombre": "Talco",
   "apodo": "El mineral más blando del mundo",
@@ -1591,13 +1738,13 @@
    "texto": "Una pieza sólida se puede tocar sin problema. No la lijes ni la muelas: el polvo fino de cualquier mineral no se debe respirar."
   },
   "experimento": "Rayalo con la uña: es el único mineral de tu colección con el que vas a poder. Después probá escribir con él sobre una tela oscura.",
-  "buscar": "Pedí talco en bruto o piedra jabón, soapstone en inglés. La prueba es la uña: si no lo raya, no es talco."
- },
- {
-  "n": 22,
   "fila": 5,
   "celdas": 1,
   "estado": "falta",
+  "buscar": "Pedí talco en bruto o piedra jabón, soapstone en inglés. La prueba es la uña: si no lo raya, no es talco."
+ },
+ {
+  "n": 24,
   "slug": "topacio",
   "nombre": "Topacio",
   "apodo": "Duro como pocos, frágil como el vidrio",
@@ -1666,10 +1813,163 @@
    "texto": "Se puede tocar y lavar sin problema. No lo golpees ni lo dejes caer: se parte en un plano liso. Raya a casi todas tus otras piedras."
   },
   "experimento": "Probalo contra tu Herkimer o cualquier cuarzo en un rincón que no se vea: el topacio lo raya. Es la forma de confirmar que es un 8 y no un cuarzo.",
+  "fila": 5,
+  "celdas": 1,
+  "estado": "falta",
   "buscar": "Pedí topacio natural en bruto, no azul tratado. En Topaz Mountain, Utah, se pueden buscar cristales color jerez directamente en la roca."
  },
  {
-  "n": 23,
+  "n": 25,
+  "slug": "granate-almandino",
+  "nombre": "Granate almandino",
+  "apodo": "La pelota de doce caras",
+  "tipo": "Mineral",
+  "familia": "Silicato (grupo de los granates)",
+  "formula": "Fe₃Al₂(SiO₄)₃",
+  "color": {
+   "a": "#8f1f33",
+   "b": "#f1d5da",
+   "ink": "#fff5f6"
+  },
+  "pieza": null,
+  "descripcion": "Un cristal rojo oscuro que crece casi redondo, con doce caras en forma de rombo. Muchas veces viene todavía clavado en la roca brillante donde se formó.",
+  "composicion": "Silicato de hierro y aluminio. «Granate» es una familia entera; el almandino es el más común y el de color rojo vino.",
+  "formacion": "Nace cuando una roca arcillosa queda enterrada a gran profundidad: con la presión y el calor, los átomos se reordenan y aparecen los granates dentro del esquisto.",
+  "extraccion": "Se separa de la roca triturada o se junta en arenas de río y de playa, donde se acumula porque es pesado y resistente.",
+  "paises": {
+   "tipo": "Principales orígenes",
+   "nota": "No hay estadística oficial por país para piezas de colección.",
+   "lista": [
+    {
+     "n": "India",
+     "nota": "Gran productor de granate de playa y de gemas"
+    },
+    {
+     "n": "Australia",
+     "nota": "Arenas de granate para la industria"
+    },
+    {
+     "n": "Estados Unidos",
+     "nota": "Nueva York: es su gema oficial. Alaska e Idaho dan cristales famosos"
+    },
+    {
+     "n": "Sri Lanka",
+     "nota": "Gemas rojas desde hace siglos"
+    },
+    {
+     "n": "Austria",
+     "nota": "Cristales clásicos en esquisto de los Alpes"
+    }
+   ]
+  },
+  "valor": {
+   "nivel": 1,
+   "texto": "Un cristal en bruto o en su roca cuesta poco. Tallado y transparente es una gema de precio moderado."
+  },
+  "abundancia": {
+   "nivel": 4,
+   "texto": "Común en rocas metamórficas de todo el mundo."
+  },
+  "dureza": 7.5,
+  "usos": [
+   "Molido, es el grano de muchas lijas.",
+   "Mezclado con agua a altísima presión, corta acero y piedra.",
+   "Gema roja desde la antigüedad."
+  ],
+  "particularidades": [
+   "Su nombre viene de la granada: los cristales rojos dentro de la roca recuerdan a los granos de esa fruta.",
+   "Los geólogos lo usan como termómetro: su composición indica a qué profundidad y temperatura se formó la roca.",
+   "En Idaho hay granates que, pulidos, muestran una estrella."
+  ],
+  "textura": "Cristales redondeados de caras en rombo, brillo de vidrio. Rojo oscuro a casi negro; al trasluz, rojo vino. Pesado y duro.",
+  "toxicidad": {
+   "nivel": "segura",
+   "titulo": "Segura",
+   "texto": "Se puede tocar sin problema. Es más dura que el acero: no la guardes suelta junto a piezas blandas porque las raya."
+  },
+  "experimento": "Acercale un imán fuerte de neodimio colgando el granate de un hilo: por el hierro que tiene, se mueve apenas hacia el imán. Un imán de heladera no alcanza.",
+  "fila": 5,
+  "celdas": 1,
+  "estado": "falta",
+  "buscar": "Pedí «almandine garnet», mejor todavía si viene en su roca («garnet in schist»). Contale las caras: los buenos muestran rombos bien marcados."
+ },
+ {
+  "n": 26,
+  "slug": "turmalina-negra",
+  "nombre": "Turmalina negra",
+  "apodo": "El cristal que atrae cenizas",
+  "tipo": "Mineral",
+  "familia": "Silicato con boro",
+  "formula": "NaFe₃Al₆(BO₃)₃Si₆O₁₈(OH)₄",
+  "color": {
+   "a": "#2b2d33",
+   "b": "#d8dade",
+   "ink": "#f3f4f6"
+  },
+  "pieza": null,
+  "descripcion": "Prismas negros con rayas a lo largo, como un lápiz de carbón. Si se calienta o se aprieta, se carga de electricidad.",
+  "composicion": "Un silicato complicado con boro, hierro, aluminio y sodio. La variedad negra, rica en hierro, se llama chorlo y es la turmalina más común.",
+  "formacion": "Crece en granitos y pegmatitas, en la última etapa del enfriamiento, cuando queda un líquido rico en boro.",
+  "extraccion": "Sale de las mismas canteras de pegmatita que el cuarzo, el feldespato y la mica. Las de colores se buscan a mano en bolsones dentro de la roca.",
+  "paises": {
+   "tipo": "Principales orígenes",
+   "nota": "No hay estadística oficial por país para piezas de colección.",
+   "lista": [
+    {
+     "n": "Brasil",
+     "nota": "Minas Gerais: de todos los colores"
+    },
+    {
+     "n": "Estados Unidos",
+     "nota": "Maine y California tienen minas históricas"
+    },
+    {
+     "n": "Namibia",
+     "nota": "Cristales negros grandes y brillantes"
+    },
+    {
+     "n": "Pakistán",
+     "nota": "Cristales sobre cuarzo y feldespato"
+    },
+    {
+     "n": "Argentina",
+     "nota": "Común en las pegmatitas de Córdoba y San Luis"
+    }
+   ]
+  },
+  "valor": {
+   "nivel": 1,
+   "texto": "La negra cuesta poco. Las de colores transparentes (rosa, verde, azul) son gemas caras."
+  },
+  "abundancia": {
+   "nivel": 4,
+   "texto": "La negra es común. Las de colores son mucho más raras."
+  },
+  "dureza": 7,
+  "usos": [
+   "Las de colores son gemas.",
+   "Sus propiedades eléctricas se usaron en instrumentos para medir presión.",
+   "La negra es pieza clásica de colección y de estudio."
+  ],
+  "particularidades": [
+   "Al calentarse, una punta se carga positiva y la otra negativa. Los comerciantes holandeses la usaban para sacar la ceniza de sus pipas.",
+   "Cortada de través, no es redonda ni hexagonal: es un triángulo de lados curvos.",
+   "Hay cristales de dos o tres colores a la vez; a los verdes por fuera y rosas por dentro les dicen «sandía»."
+  ],
+  "textura": "Prismas alargados con estrías finas a lo largo, brillo de vidrio. Negro opaco. Se quiebra de través con fractura irregular.",
+  "toxicidad": {
+   "nivel": "segura",
+   "titulo": "Segura, pero quebradiza",
+   "texto": "Se puede tocar sin problema. Los prismas largos se parten si se caen: guardala acostada y con algodón."
+  },
+  "experimento": "Mirá la punta rota con lupa y buscá el triángulo de lados curvos. Después pasá la uña a lo largo y a lo ancho del prisma: las estrías se sienten en un solo sentido.",
+  "fila": 5,
+  "celdas": 1,
+  "estado": "falta",
+  "buscar": "Pedí «black tourmaline» o «schorl». Elegí un prisma con las estrías bien visibles y al menos una punta entera; evitá los trozos rodados y pulidos, que pierden la forma."
+ },
+ {
+  "n": 27,
   "slug": "obsidiana-nevada",
   "nombre": "Obsidiana nevada",
   "apodo": "Vidrio de volcán con copos",
@@ -1732,11 +2032,11 @@
   },
   "experimento": "Buscá con lupa una superficie de fractura y mirá las ondas curvas. Compará con el borde roto de un vidrio grueso (sin tocarlo): son el mismo dibujo.",
   "fila": 6,
-  "celdas": 2,
+  "celdas": 1,
   "estado": "tengo"
  },
  {
-  "n": 24,
+  "n": 28,
   "slug": "lapislazuli",
   "nombre": "Lapislázuli",
   "apodo": "El azul que valía más que el oro",
@@ -1806,11 +2106,11 @@
   },
   "experimento": "Con lupa, buscá los puntos dorados y comparalos con tu cubo de pirita: mismo mineral, otro tamaño. Contá cuántos encontrás en la cara pulida.",
   "fila": 6,
-  "celdas": 2,
+  "celdas": 1,
   "estado": "tengo"
  },
  {
-  "n": 25,
+  "n": 29,
   "slug": "agata-turritella",
   "nombre": "Ágata turritella",
   "apodo": "Un lago de hace 50 millones de años",
@@ -1868,7 +2168,232 @@
   },
   "experimento": "Con lupa, buscá un caracol cortado a lo largo y contá cuántas vueltas tiene la espiral. Buscá otro cortado de punta: se ve como un círculo con otro adentro.",
   "fila": 6,
-  "celdas": 2,
+  "celdas": 1,
   "estado": "tengo"
+ },
+ {
+  "n": 30,
+  "slug": "piedra-pomez",
+  "nombre": "Piedra pómez",
+  "apodo": "La roca que flota",
+  "tipo": "Roca",
+  "familia": "Roca volcánica",
+  "formula": "Vidrio volcánico con burbujas (sin fórmula fija)",
+  "color": {
+   "a": "#b8b2a7",
+   "b": "#eceae5",
+   "ink": "#2c2924"
+  },
+  "pieza": null,
+  "descripcion": "Espuma de volcán convertida en piedra. Tiene tantas burbujas que pesa menos que el agua: es la única roca de tu caja que flota.",
+  "composicion": "Es vidrio, igual que tu obsidiana, pero lleno de burbujas de gas que quedaron atrapadas. No tiene cristales ni fórmula fija.",
+  "formacion": "En una erupción explosiva, la lava sale cargada de gas, como una gaseosa agitada. Se enfría en el aire en segundos y las burbujas quedan congeladas.",
+  "extraccion": "Se saca con palas y máquinas de depósitos sueltos cerca de volcanes. Es tan liviana que casi no hace falta triturarla.",
+  "paises": {
+   "tipo": "Principales orígenes",
+   "nota": "No hay estadística oficial por país para piezas de colección.",
+   "lista": [
+    {
+     "n": "Turquía",
+     "nota": "El mayor productor del mundo"
+    },
+    {
+     "n": "Italia",
+     "nota": "Isla de Lípari: canteras blancas famosas"
+    },
+    {
+     "n": "Estados Unidos",
+     "nota": "Oregón, Idaho y California"
+    },
+    {
+     "n": "Grecia",
+     "nota": "Islas volcánicas del mar Egeo"
+    },
+    {
+     "n": "Argentina y Chile",
+     "nota": "La erupción del Puyehue en 2011 cubrió lagos patagónicos con pómez flotante"
+    }
+   ]
+  },
+  "valor": {
+   "nivel": 1,
+   "texto": "De lo más barato que hay: se vende hasta en farmacias."
+  },
+  "abundancia": {
+   "nivel": 5,
+   "texto": "Muy común alrededor de volcanes explosivos."
+  },
+  "dureza": 6,
+  "usos": [
+   "Para pulir y lijar: desde talones hasta piezas de metal.",
+   "Con ella se gastan los jeans «lavados a la piedra».",
+   "Hormigón liviano: los romanos ya la usaban para alivianar sus construcciones."
+  ],
+  "particularidades": [
+   "Después de erupciones submarinas se forman «balsas» de pómez de kilómetros que cruzan océanos durante meses.",
+   "Sobre esas balsas viajan cangrejos, corales y algas de una isla a otra.",
+   "Tarde o temprano se hunde: cuando el agua termina de llenar los poros."
+  ],
+  "textura": "Áspera, llena de poros, liviana como un corcho. Blanca, gris o crema. Raspa.",
+  "toxicidad": {
+   "nivel": "segura",
+   "titulo": "Segura",
+   "texto": "Se puede tocar y mojar sin problema. Suelta polvo fino si se raspa: no la frotes cerca de los ojos."
+  },
+  "experimento": "Ponela en un vaso de agua junto a la obsidiana. Las dos son vidrio volcánico: una flota y la otra se va al fondo. La diferencia son las burbujas.",
+  "fila": 6,
+  "celdas": 1,
+  "estado": "falta",
+  "buscar": "«Pumice». La encontrás en tiendas de minerales, en museos de volcanes y hasta en farmacias. Probala en agua antes de etiquetarla: si no flota, es escoria y no pómez."
+ },
+ {
+  "n": 31,
+  "slug": "madera-petrificada",
+  "nombre": "Madera petrificada",
+  "apodo": "El árbol que se volvió piedra",
+  "tipo": "Fósil",
+  "familia": "Fósil vegetal silicificado",
+  "formula": "SiO₂ (reemplazando a la madera)",
+  "color": {
+   "a": "#a5562c",
+   "b": "#f2ddd0",
+   "ink": "#fff6ef"
+  },
+  "pieza": null,
+  "descripcion": "Fue un tronco de verdad hace millones de años. Hoy es piedra maciza, pero conserva la corteza, los anillos y hasta las células.",
+  "composicion": "Cuarzo en granos microscópicos (calcedonia) u ópalo, que ocuparon el lugar de la madera. Los colores vienen de hierro y manganeso.",
+  "formacion": "Un árbol queda enterrado de golpe por barro o ceniza volcánica, sin aire para pudrirse. Agua cargada de sílice lo atraviesa durante milenios y va reemplazando la madera célula por célula.",
+  "extraccion": "Los troncos quedan al descubierto cuando la erosión se lleva la roca blanda que los rodea. Se juntan en campos privados; después se cortan y pulen.",
+  "paises": {
+   "tipo": "Principales orígenes",
+   "nota": "No hay estadística oficial por país para piezas de colección.",
+   "lista": [
+    {
+     "n": "Estados Unidos",
+     "nota": "Arizona: bosque petrificado de unos 225 millones de años"
+    },
+    {
+     "n": "Argentina",
+     "nota": "Santa Cruz: troncos de araucaria de hasta 30 metros"
+    },
+    {
+     "n": "Madagascar",
+     "nota": "Rodajas pulidas muy coloridas"
+    },
+    {
+     "n": "Indonesia",
+     "nota": "Madera opalizada"
+    },
+    {
+     "n": "Grecia",
+     "nota": "Bosque petrificado de la isla de Lesbos"
+    }
+   ]
+  },
+  "valor": {
+   "nivel": 1,
+   "texto": "Un trozo o una rodaja chica cuesta poco. Las rodajas grandes y de colores vivos valen bastante más."
+  },
+  "abundancia": {
+   "nivel": 3,
+   "texto": "Poco común: hacen falta condiciones muy especiales para que un árbol se petrifique."
+  },
+  "dureza": 7,
+  "usos": [
+   "Pieza de colección y de museo.",
+   "Pulida, se usa en mesas, mostradores y adornos.",
+   "Los científicos leen en sus anillos cómo era el clima cuando el árbol vivía."
+  ],
+  "particularidades": [
+   "Pesa como piedra porque es piedra: de la madera original no queda casi nada.",
+   "Con lupa se ven los anillos de crecimiento, igual que en un tronco recién cortado.",
+   "En los parques nacionales está prohibido llevarse aunque sea una astilla."
+  ],
+  "textura": "Por fuera parece corteza; cortada y pulida es lisa, con brillo de vidrio. Marrones, rojos, amarillos y negros en vetas y anillos.",
+  "toxicidad": {
+   "nivel": "segura",
+   "titulo": "Segura",
+   "texto": "Se puede tocar sin problema. Los trozos en bruto pueden tener bordes filosos."
+  },
+  "experimento": "Con una lupa, buscá los anillos y contalos: cada uno es un año de vida del árbol. Después sopesala contra un pedazo de madera del mismo tamaño.",
+  "fila": 6,
+  "celdas": 1,
+  "estado": "falta",
+  "buscar": "«Petrified wood». Comprala en una tienda de minerales o de museo, que la obtienen de campos privados. Nunca la levantes de un parque nacional: es ilegal y le quita el bosque a los que vienen después."
+ },
+ {
+  "n": 32,
+  "slug": "granito",
+  "nombre": "Granito",
+  "apodo": "Tres minerales en una sola roca",
+  "tipo": "Roca",
+  "familia": "Roca ígnea",
+  "formula": "Cuarzo + feldespato + mica (sin fórmula fija)",
+  "color": {
+   "a": "#d6a39a",
+   "b": "#f5e6e2",
+   "ink": "#3a1f1a"
+  },
+  "pieza": null,
+  "descripcion": "La roca de la que están hechos los continentes. A simple vista se distinguen sus tres ingredientes, y los tres ya tienen lugar en tu caja.",
+  "composicion": "Granos de cuarzo (grises, como vidrio), feldespato (rosados o blancos, con caras planas) y mica (láminas negras o plateadas que brillan).",
+  "formacion": "Es magma que nunca llegó a salir: se enfrió a kilómetros de profundidad durante cientos de miles de años. Por enfriarse tan lento, los cristales crecieron hasta verse a simple vista.",
+  "extraccion": "Se corta en canteras con hilos de diamante y se saca en bloques del tamaño de un auto, que después se sierran en placas.",
+  "paises": {
+   "tipo": "Principales orígenes",
+   "nota": "No hay estadística oficial por país para piezas de colección.",
+   "lista": [
+    {
+     "n": "Estados Unidos",
+     "nota": "El Capitán en Yosemite y el monte Rushmore son granito"
+    },
+    {
+     "n": "Argentina",
+     "nota": "Buena parte de las sierras de Córdoba, como la pampa de Achala"
+    },
+    {
+     "n": "Brasil",
+     "nota": "Gran exportador de placas de todos los colores"
+    },
+    {
+     "n": "India",
+     "nota": "Granitos negros y rojos muy usados en construcción"
+    },
+    {
+     "n": "China",
+     "nota": "El mayor productor de piedra cortada"
+    }
+   ]
+  },
+  "valor": {
+   "nivel": 1,
+   "texto": "Un trozo no cuesta nada: se puede juntar. Lo que vale es cortarlo y pulirlo."
+  },
+  "abundancia": {
+   "nivel": 5,
+   "texto": "Muy común: forma el corazón de casi todas las cordilleras."
+  },
+  "dureza": 6.5,
+  "usos": [
+   "Mesadas, pisos y frentes de edificios.",
+   "Monumentos y esculturas que tienen que durar siglos.",
+   "Adoquines y piedra partida para caminos."
+  ],
+  "particularidades": [
+   "Si lo ves en la superficie, es porque la erosión se llevó kilómetros de roca que tenía encima.",
+   "El color lo decide el feldespato: rosado, blanco, gris o rojizo.",
+   "Su hermana que sí salió del volcán, con los mismos ingredientes, es la riolita; la obsidiana es esa misma lava enfriada de golpe."
+  ],
+  "textura": "Granos entrelazados de varios colores, del tamaño de un grano de arroz. Áspero al tacto en bruto; pulido, liso y brillante.",
+  "toxicidad": {
+   "nivel": "segura",
+   "titulo": "Segura",
+   "texto": "Se puede tocar sin problema. Es dura y áspera: puede rayar las piezas blandas si viajan juntas."
+  },
+  "experimento": "Con una lupa, encontrá los tres minerales en tu trozo y comparalos con las piezas de la caja: el cuarzo con el Herkimer, el feldespato con la labradorita, la mica con tu mica amarilla.",
+  "fila": 6,
+  "celdas": 1,
+  "estado": "falta",
+  "buscar": "«Granite». Podés juntarlo vos mismo en un corte de ruta o en una playa de río, fuera de parques protegidos. Elegí uno donde se vean bien los tres colores de grano."
  }
 ]
