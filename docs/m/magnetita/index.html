@@ -301,10 +301,31 @@ button[disabled] { opacity: .5; cursor: wait; }
 @media print { .fotos { display: none; } }
 .tira figure.mia { border: 2px solid var(--tinta); }
 .tira figure.mia figcaption strong { display: block; font-family: var(--display); }
+
+/* ---------- Mapa de la caja ---------- */
+.barra { flex-wrap: wrap; }
+.barra .marca { margin-right: auto; }
+.mapa { margin-top: 30px; }
+.mapa h2 { font-family: var(--display); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.01em; margin: 0 0 6px; }
+.mapa > p { max-width: 62ch; }
+.caja { background: #dfe6e4; border: 3px solid var(--tinta); border-radius: 14px; padding: 0 8px; max-width: 760px; }
+.caja .bisagra, .caja .traba { text-align: center; font-size: .72rem; color: var(--tinta2); padding: 3px 0; }
+.caja .bisagra { border-bottom: 3px double var(--tinta); margin: 0 -8px 8px; }
+.caja .traba { margin-top: 6px; }
+.caja .cols { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.caja .col h3 { font-family: var(--display); font-size: clamp(.58rem, 1.9vw, .85rem); margin: 0 0 4px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.caja .celdas { display: grid; grid-template-rows: repeat(6, clamp(44px, 11.5vw, 84px)); gap: 3px; }
+.caja .celda { position: relative; display: block; overflow: hidden; border-radius: 6px; background: var(--blanco); border: 2px solid var(--a); text-decoration: none; color: var(--tinta); }
+.caja .celda img { width: 100%; height: 100%; object-fit: cover; }
+.caja .celda .hueco { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 1.3rem; color: var(--a); }
+.caja .celda.falta { border-style: dashed; }
+.caja .celda .rot { position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 3px; background: rgba(251,252,251,.9); font-size: clamp(.5rem, 1.55vw, .72rem); line-height: 1.15; }
+.caja .celda .rot b { font-family: var(--display); }
+.caja .celda .rot i { display: block; color: var(--tinta2); }
 </style>
 </head>
 <body>
-<nav class="barra"><a class="marca" href="/litoteca/">Litoteca</a><a href="/litoteca/mi-coleccion/">Mis hallazgos</a></nav>
+<nav class="barra"><a class="marca" href="/litoteca/">Litoteca</a><a href="/litoteca/#caja">La caja</a><a href="/litoteca/mi-coleccion/">Mis hallazgos</a></nav>
 <main>
 <div class="ficha">
 <article class="carta r1 falta" data-slug="magnetita" style="--a:#4b4f57;--b:#dfe1e5;--ink:#f3f4f6">

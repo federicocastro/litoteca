@@ -63,7 +63,7 @@ const pagina = ({ titulo, desc, cuerpo, scripts = "" }) => `<!doctype html>
 <style>${css}</style>
 </head>
 <body>
-<nav class="barra"><a class="marca" href="${BASE}/">${esc(col.marca)}</a><a href="${BASE}/mi-coleccion/">Mis hallazgos</a></nav>
+<nav class="barra"><a class="marca" href="${BASE}/">${esc(col.marca)}</a><a href="${BASE}/#caja">La caja</a><a href="${BASE}/mi-coleccion/">Mis hallazgos</a></nav>
 <main>
 ${cuerpo}
 </main>
@@ -174,6 +174,28 @@ const mini = (m) =>
 const filasHtml = [1, 2, 3, 4, 5, 6]
   .map((f) => `<section class="fila-caja"><h2>${FILAS[f]}</h2><div class="grilla">${minerales.filter((m) => m.fila === f).map(mini).join("\n")}</div></section>`)
   .join("\n");
+// ---------- Mapa de la caja: bisagra arriba, una columna por familia ----------
+const FILA_CORTA = ["", "Metales", "Carbonatos", "Sulfatos", "Cuarzos", "Silicatos", "Rocas"];
+const mapaCaja = (() => {
+  const cols = [1, 2, 3, 4, 5, 6]
+    .map((f) => {
+      const celdas = minerales
+        .filter((m) => m.fila === f)
+        .map((m) => {
+          const propia = existsSync(new URL(`../public/fotos/${m.slug}.jpg`, import.meta.url));
+          const dentro = propia ? `<img src="${BASE}/fotos/${m.slug}.jpg" alt="" loading="lazy">` : `<span class="hueco" aria-hidden="true">?</span>`;
+          return `<a class="celda${m.estado === "falta" ? " falta" : ""}" data-slug="${m.slug}" href="${BASE}/m/${m.slug}/" style="--a:${m.color.a};grid-row:span ${m.celdas}">${dentro}<span class="rot"><b>${dos(m.n)}</b> ${esc(m.nombre)}${m.pieza && m.pieza.frasco ? " <i>en Petri</i>" : ""}</span></a>`;
+        })
+        .join("");
+      return `<div class="col"><h3>${FILA_CORTA[f]}</h3><div class="celdas">${celdas}</div></div>`;
+    })
+    .join("");
+  const quitar = [1, 2, 3, 4, 5, 6].map((f) => `${FILA_CORTA[f]}: ${minerales.filter((m) => m.fila === f).reduce((a, m) => a + m.celdas - 1, 0)}`).join(" · ");
+  return `<section class="mapa" id="caja"><h2>El mapa de la caja</h2><p>Así va cada pieza, con la bisagra arriba y la traba hacia vos. Cada columna es una familia; adentro, las piezas van por número desde la bisagra. Las fotos son las que ya tenés; los signos de pregunta, lugares que te esperan.</p>
+<div class="caja"><div class="bisagra">bisagra</div><div class="cols">${cols}</div><div class="traba">traba · frente</div></div>
+<p class="nota">Las piezas grandes ocupan dos o tres celdas: para eso se sacan paletitas divisorias. Paletitas a quitar por columna: ${quitar}.</p></section>`;
+})();
+
 const escalera = MOHS.map(([n, nombre, slug]) => {
   const m = slug && minerales.find((x) => x.slug === slug);
   return m
@@ -189,6 +211,7 @@ escribir(
     cuerpo: `<section class="portada"><h1>${esc(col.titulo)}</h1><p>${esc(col.bajada)}</p>
 <div class="progreso" aria-live="polite"><div class="progreso-barra"><span id="progreso-fill" style="width:${Math.round((tengo.length / total) * 100)}%"></span></div><p><strong id="progreso-n">${tengo.length}</strong> de ${total} piezas conseguidas</p></div>
 </section>
+${mapaCaja}
 <section class="mohs-mision"><h2>Misión: completar la escala de Mohs</h2><p>Diez escalones de dureza, del mineral más blando al más duro. Cada uno raya a todos los anteriores. El diamante es el único que no tiene lugar en la caja: ese queda para algún día.</p><ol class="escalera">${escalera}</ol></section>
 ${filasHtml}
 <p class="pie"><a href="${BASE}/mi-coleccion/">Sumar un hallazgo que no está en la lista</a><a href="${BASE}/etiquetas/">Imprimir etiquetas con QR</a></p>`,
