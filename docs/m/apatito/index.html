@@ -288,6 +288,17 @@ button[disabled] { opacity: .5; cursor: wait; }
 }
 .arte svg, .fig svg { overflow: visible; }
 .falta .rayos { opacity: .5; }
+
+/* ---------- Fotos reales ---------- */
+.fotos { margin: 22px 0 8px; }
+.fotos h2 { margin-bottom: 2px; }
+.fotos .nota { margin-top: 0; }
+.tira { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; margin: 0 -2px; -webkit-overflow-scrolling: touch; }
+.tira figure { flex: 0 0 min(82%, 420px); margin: 0; scroll-snap-align: start; background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.tira img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0e131b; }
+.tira figcaption { padding: 10px 14px 12px; font-size: .95rem; line-height: 1.4; }
+.tira figcaption small { display: block; margin-top: 6px; color: var(--tinta2); font-size: .72rem; line-height: 1.35; }
+@media print { .fotos { display: none; } }
 </style>
 </head>
 <body>
@@ -319,6 +330,7 @@ button[disabled] { opacity: .5; cursor: wait; }
 <p class="si-tengo">Conseguida. Ya ocupa su lugar, el N.º 10 de la caja, en la fila de haluros, carbonatos y fosfatos.</p>
 <div class="acciones"><button type="button" class="si-falta" data-conseguir="apatito">Ya la conseguí</button><button type="button" class="sec si-tengo" data-soltar="apatito">Me equivoqué, todavía no</button></div>
 </section>
+<section class="fotos" aria-label="Fotos reales"><h2>Así se ve de verdad</h2><p class="nota">Fotos de otros ejemplares, en museos, colecciones y en el lugar donde aparecen. Para que la reconozcas cuando la encuentres. Deslizá para ver más.</p><div class="tira" tabindex="0"><figure><a href="https://commons.wikimedia.org/wiki/File:Apatite_crystal_anisotropy_03.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Apatite%20crystal%20anisotropy%2003.jpg?width=960" alt="Apatito: Un cristal azul. El apatito engaña: se parece a varias gemas más caras." loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>Un cristal azul. El apatito engaña: se parece a varias gemas más caras.<small>Foto: Masha Milshina, CC BY 4.0, vía Wikimedia Commons</small></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Apatite_crystal_anisotropy_02.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Apatite%20crystal%20anisotropy%2002.jpg?width=960" alt="Apatito: El mismo mineral en amarillo verdoso." loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>El mismo mineral en amarillo verdoso.<small>Foto: Masha Milshina, CC BY 4.0, vía Wikimedia Commons</small></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Fluorapatite_HMNH1.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fluorapatite%20HMNH1.jpg?width=960" alt="Apatito: Un prisma de seis lados todavía pegado a la roca." loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>Un prisma de seis lados todavía pegado a la roca.<small>Foto: Alcinoe, Dominio público, vía Wikimedia Commons</small></figcaption></figure></div></section>
 <h2>De qué está hecha</h2><p>Fosfato de calcio con flúor, cloro o agua. La versión con agua es la que fabrica tu cuerpo. El flúor de la pasta dental la transforma en la versión con flúor, que resiste mejor los ácidos y las caries.</p><p class="nota">Fosfato. Fórmula: Ca₅(PO₄)₃(F,Cl,OH)</p>
 <h2>Cómo se forma</h2><p>Cristaliza en pequeñas cantidades en casi todas las rocas volcánicas. Los grandes depósitos se formaron en fondos marinos, a partir de restos de huesos, dientes y excrementos acumulados durante millones de años.</p>
 <h2>Cómo se extrae</h2><p>La roca fosfórica se extrae en minas a cielo abierto gigantes para fabricar fertilizantes. Los cristales de colección vienen de vetas donde tuvieron lugar para crecer.</p>

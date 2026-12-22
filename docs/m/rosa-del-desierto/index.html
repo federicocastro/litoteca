@@ -288,6 +288,17 @@ button[disabled] { opacity: .5; cursor: wait; }
 }
 .arte svg, .fig svg { overflow: visible; }
 .falta .rayos { opacity: .5; }
+
+/* ---------- Fotos reales ---------- */
+.fotos { margin: 22px 0 8px; }
+.fotos h2 { margin-bottom: 2px; }
+.fotos .nota { margin-top: 0; }
+.tira { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; margin: 0 -2px; -webkit-overflow-scrolling: touch; }
+.tira figure { flex: 0 0 min(82%, 420px); margin: 0; scroll-snap-align: start; background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.tira img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0e131b; }
+.tira figcaption { padding: 10px 14px 12px; font-size: .95rem; line-height: 1.4; }
+.tira figcaption small { display: block; margin-top: 6px; color: var(--tinta2); font-size: .72rem; line-height: 1.35; }
+@media print { .fotos { display: none; } }
 </style>
 </head>
 <body>
@@ -313,6 +324,7 @@ button[disabled] { opacity: .5; cursor: wait; }
 <div class="texto">
 <p class="bajada">Parece una flor petrificada, pero nunca estuvo viva. Son cristales de yeso en forma de pétalos que crecieron bajo la arena del desierto y la atraparon adentro.</p>
 <p class="pieza">Tu pieza mide 2 cm y pesa 5,4 g. Su lugar es el N.º 12 de la caja, en la fila de sulfatos.</p>
+<section class="fotos" aria-label="Fotos reales"><h2>Así se ve de verdad</h2><p class="nota">Fotos de otros ejemplares, en museos, colecciones y en el lugar donde aparecen. La tuya es única: comparala. Deslizá para ver más.</p><div class="tira" tabindex="0"><figure><a href="https://commons.wikimedia.org/wiki/File:Roses_des_Sables_Tunisie.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Roses%20des%20Sables%20Tunisie.jpg?width=960" alt="Rosa del desierto: Rosas del desierto de Túnez: pétalos de yeso con arena atrapada adentro." loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>Rosas del desierto de Túnez: pétalos de yeso con arena atrapada adentro.<small>Foto: Didier Descouens, CC BY-SA 4.0, vía Wikimedia Commons</small></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Gypsum_-_Desert_Rose_(2932194787).jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gypsum%20-%20Desert%20Rose%20(2932194787).jpg?width=960" alt="Rosa del desierto: Una roseta sola, más cerrada y clara." loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>Una roseta sola, más cerrada y clara.<small>Foto: Stephanie Clifford, CC BY 2.0, vía Wikimedia Commons</small></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Desert-rose-mineral.jpg_Natural_%E2%80%9CDesert_Rose%E2%80%9D_formation_made_of_gypsum_or_baryte%2C_with_rosette-like_structure_and_embedded_sand_grains.png" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Desert-rose-mineral.jpg%20Natural%20%E2%80%9CDesert%20Rose%E2%80%9D%20formation%20made%20of%20gypsum%20or%20baryte%2C%20with%20rosette-like%20structure%20and%20embedded%20sand%20grains.png?width=960" alt="Rosa del desierto: Un grupo grande, con los pétalos bien abiertos." loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>Un grupo grande, con los pétalos bien abiertos.<small>Foto: Δανάη Κωτσιομύτη, CC BY-SA 4.0, vía Wikimedia Commons</small></figcaption></figure></div></section>
 <h2>De qué está hecha</h2><p>Sulfato de calcio con agua en su estructura (yeso), mezclado con granos de arena que quedaron encerrados mientras el cristal crecía. Algunas rosas, como las de Oklahoma, son de baritina en lugar de yeso.</p><p class="nota">Sulfato (yeso con arena). Fórmula: CaSO₄·2H₂O</p>
 <h2>Cómo se forma</h2><p>En desiertos con lagunas saladas poco profundas, el agua subterránea sube cargada de sales. Al evaporarse, el yeso cristaliza entre los granos de arena en láminas con forma de lenteja que se cruzan como pétalos. Cuanto más lenta la evaporación, más grande la rosa.</p>
 <h2>Cómo se extrae</h2><p>No hay minas: se recogen a mano. En el Sahara se escarba la arena cerca de lagunas secas, a veces a pocos centímetros de profundidad y a veces a varios metros, y se sacan racimos enteros con cuidado porque son frágiles.</p>

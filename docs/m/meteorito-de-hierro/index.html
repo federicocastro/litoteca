@@ -288,6 +288,17 @@ button[disabled] { opacity: .5; cursor: wait; }
 }
 .arte svg, .fig svg { overflow: visible; }
 .falta .rayos { opacity: .5; }
+
+/* ---------- Fotos reales ---------- */
+.fotos { margin: 22px 0 8px; }
+.fotos h2 { margin-bottom: 2px; }
+.fotos .nota { margin-top: 0; }
+.tira { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; margin: 0 -2px; -webkit-overflow-scrolling: touch; }
+.tira figure { flex: 0 0 min(82%, 420px); margin: 0; scroll-snap-align: start; background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.tira img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0e131b; }
+.tira figcaption { padding: 10px 14px 12px; font-size: .95rem; line-height: 1.4; }
+.tira figcaption small { display: block; margin-top: 6px; color: var(--tinta2); font-size: .72rem; line-height: 1.35; }
+@media print { .fotos { display: none; } }
 </style>
 </head>
 <body>
@@ -319,6 +330,7 @@ button[disabled] { opacity: .5; cursor: wait; }
 <p class="si-tengo">Conseguida. Ya ocupa su lugar, el N.º 06 de la caja, en la fila de metales y óxidos.</p>
 <div class="acciones"><button type="button" class="si-falta" data-conseguir="meteorito-de-hierro">Ya la conseguí</button><button type="button" class="sec si-tengo" data-soltar="meteorito-de-hierro">Me equivoqué, todavía no</button></div>
 </section>
+<section class="fotos" aria-label="Fotos reales"><h2>Así se ve de verdad</h2><p class="nota">Fotos de otros ejemplares, en museos, colecciones y en el lugar donde aparecen. Para que la reconozcas cuando la encuentres. Deslizá para ver más.</p><div class="tira" tabindex="0"><figure><a href="https://commons.wikimedia.org/wiki/File:Iron_meteorite._Toluca%2C_Mexico-8913.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Iron%20meteorite.%20Toluca%2C%20Mexico-8913.jpg?width=960" alt="Meteorito de hierro: Meteorito Toluca cortado y atacado con ácido: aparece el dibujo de líneas cruzadas que solo se forma en el espacio." loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>Meteorito Toluca cortado y atacado con ácido: aparece el dibujo de líneas cruzadas que solo se forma en el espacio.<small>Foto: Raimond Spekking, CC BY-SA 4.0, vía Wikimedia Commons</small></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Campo_del_Cielo_Meteorite_17g.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Campo%20del%20Cielo%20Meteorite%2017g.jpg?width=960" alt="Meteorito de hierro: Un fragmento de Campo del Cielo, el meteorito que cayó en el Chaco argentino." loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>Un fragmento de Campo del Cielo, el meteorito que cayó en el Chaco argentino.<small>Foto: Geo Lightspeed7, CC BY-SA 4.0, vía Wikimedia Commons</small></figcaption></figure></div></section>
 <h2>De qué está hecha</h2><p>Una aleación natural de hierro con algo de níquel, la misma mezcla que se cree que forma el centro de nuestro planeta. Tener uno es lo más cerca que vas a estar de tocar el núcleo de un mundo.</p><p class="nota">Hierro y níquel. Fórmula: Fe + Ni</p>
 <h2>Cómo se forma</h2><p>Dentro de asteroides grandes, el metal fundido se hundió hasta el centro y se enfrió durante millones de años. Después, choques entre asteroides los destrozaron y liberaron fragmentos de ese núcleo.</p>
 <h2>Cómo se extrae</h2><p>No se extrae: se encuentra. Se buscan con detectores de metales en desiertos y campos donde se sabe que hubo una caída, o sobre el hielo de la Antártida, donde resaltan a simple vista.</p>

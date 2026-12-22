@@ -288,6 +288,17 @@ button[disabled] { opacity: .5; cursor: wait; }
 }
 .arte svg, .fig svg { overflow: visible; }
 .falta .rayos { opacity: .5; }
+
+/* ---------- Fotos reales ---------- */
+.fotos { margin: 22px 0 8px; }
+.fotos h2 { margin-bottom: 2px; }
+.fotos .nota { margin-top: 0; }
+.tira { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; margin: 0 -2px; -webkit-overflow-scrolling: touch; }
+.tira figure { flex: 0 0 min(82%, 420px); margin: 0; scroll-snap-align: start; background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.tira img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0e131b; }
+.tira figcaption { padding: 10px 14px 12px; font-size: .95rem; line-height: 1.4; }
+.tira figcaption small { display: block; margin-top: 6px; color: var(--tinta2); font-size: .72rem; line-height: 1.35; }
+@media print { .fotos { display: none; } }
 </style>
 </head>
 <body>
@@ -313,6 +324,7 @@ button[disabled] { opacity: .5; cursor: wait; }
 <div class="texto">
 <p class="bajada">No es un diamante: es un cuarzo excepcionalmente transparente que nace con dos puntas y dieciocho caras, ya facetado por la naturaleza. Lleva el nombre del único lugar del mundo donde aparece el original.</p>
 <p class="pieza">Tu pieza mide 5 mm y pesa 0,2 g. Va guardada en su placa de Petri. Su lugar es el N.º 15 de la caja, en la fila de familia del cuarzo.</p>
+<section class="fotos" aria-label="Fotos reales"><h2>Así se ve de verdad</h2><p class="nota">Fotos de otros ejemplares, en museos, colecciones y en el lugar donde aparecen. La tuya es única: comparala. Deslizá para ver más.</p><div class="tira" tabindex="0"><figure><a href="https://commons.wikimedia.org/wiki/File:Quartz-154873.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Quartz-154873.jpg?width=960" alt="Diamante Herkimer: En la naturaleza: cristales de dos puntas dentro de los huecos de la roca gris donde se formaron." loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>En la naturaleza: cristales de dos puntas dentro de los huecos de la roca gris donde se formaron.<small>Foto: Robert M. Lavinsky, CC BY-SA 3.0, vía Wikimedia Commons</small></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Quartz-212101.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Quartz-212101.jpg?width=960" alt="Diamante Herkimer: Otro bloque de roca con sus cristales asomando." loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>Otro bloque de roca con sus cristales asomando.<small>Foto: Robert M. Lavinsky, CC BY-SA 3.0, vía Wikimedia Commons</small></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:A_variety_of_quartz_Maramure%C5%9F_diamonds%2C_edited.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/A%20variety%20of%20quartz%20Maramure%C5%9F%20diamonds%2C%20edited.jpg?width=960" alt="Diamante Herkimer: Primos lejanos: los «diamantes de Maramureș», de Rumania, son cuarzos de dos puntas igual que los Herkimer." loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>Primos lejanos: los «diamantes de Maramureș», de Rumania, son cuarzos de dos puntas igual que los Herkimer.<small>Foto: Cortez Salvatore De Leon, editada por W.carter, CC BY 4.0, vía Wikimedia Commons</small></figcaption></figure></div></section>
 <h2>De qué está hecha</h2><p>Dióxido de silicio casi puro. La mayoría de los cuarzos tiene impurezas o burbujas que los enturbian; estos son tan limpios que parecen tallados. Algunos tienen puntitos negros adentro: es antraxolita, un material parecido al carbón.</p><p class="nota">Cuarzo. Fórmula: SiO₂</p>
 <h2>Cómo se forma</h2><p>Crecieron dentro de huecos de una roca de casi 500 millones de años llamada dolomita, en lo que hoy es el estado de Nueva York. Como se formaron muy lentamente y casi sin tocar las paredes del hueco, pudieron terminar en punta por los dos extremos. Un cuarzo común crece pegado a la roca y solo tiene una.</p>
 <h2>Cómo se extrae</h2><p>A mano, con mazas, cuñas y cinceles. La dolomita es durísima: hay que romper roca hasta dar con un hueco y, con suerte, encontrarlo lleno de cristales sueltos. Varias canteras están abiertas al público y cualquiera puede pagar una entrada y buscar los suyos.</p>

@@ -288,6 +288,17 @@ button[disabled] { opacity: .5; cursor: wait; }
 }
 .arte svg, .fig svg { overflow: visible; }
 .falta .rayos { opacity: .5; }
+
+/* ---------- Fotos reales ---------- */
+.fotos { margin: 22px 0 8px; }
+.fotos h2 { margin-bottom: 2px; }
+.fotos .nota { margin-top: 0; }
+.tira { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; margin: 0 -2px; -webkit-overflow-scrolling: touch; }
+.tira figure { flex: 0 0 min(82%, 420px); margin: 0; scroll-snap-align: start; background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.tira img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0e131b; }
+.tira figcaption { padding: 10px 14px 12px; font-size: .95rem; line-height: 1.4; }
+.tira figcaption small { display: block; margin-top: 6px; color: var(--tinta2); font-size: .72rem; line-height: 1.35; }
+@media print { .fotos { display: none; } }
 </style>
 </head>
 <body>
@@ -319,6 +330,7 @@ button[disabled] { opacity: .5; cursor: wait; }
 <p class="si-tengo">Conseguida. Ya ocupa su lugar, el N.º 04 de la caja, en la fila de metales y óxidos.</p>
 <div class="acciones"><button type="button" class="si-falta" data-conseguir="magnetita">Ya la conseguí</button><button type="button" class="sec si-tengo" data-soltar="magnetita">Me equivoqué, todavía no</button></div>
 </section>
+<section class="fotos" aria-label="Fotos reales"><h2>Así se ve de verdad</h2><p class="nota">Fotos de otros ejemplares, en museos, colecciones y en el lugar donde aparecen. Para que la reconozcas cuando la encuentres. Deslizá para ver más.</p><div class="tira" tabindex="0"><figure><a href="https://commons.wikimedia.org/wiki/File:Lodestone_(Magnet_Cove_Complex%2C_mid-Cretaceous%2C_96-102_Ma%3B_Magnet_Cove%2C_Arkansas%2C_USA)_4.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lodestone%20(Magnet%20Cove%20Complex%2C%20mid-Cretaceous%2C%2096-102%20Ma%3B%20Magnet%20Cove%2C%20Arkansas%2C%20USA)%204.jpg?width=960" alt="Magnetita: Piedra imán de Arkansas sosteniendo clavos: magnetita imantada por la naturaleza." loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>Piedra imán de Arkansas sosteniendo clavos: magnetita imantada por la naturaleza.<small>Foto: James St. John, CC BY 2.0, vía Wikimedia Commons</small></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Magnetite_crystals_(Magnet_Cove_Complex%2C_mid-Cretaceous%2C_96-102_Ma%3B_Perovskite_Hill%2C_Magnet_Cove%2C_Arkansas%2C_USA)_2.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Magnetite%20crystals%20(Magnet%20Cove%20Complex%2C%20mid-Cretaceous%2C%2096-102%20Ma%3B%20Perovskite%20Hill%2C%20Magnet%20Cove%2C%20Arkansas%2C%20USA)%202.jpg?width=960" alt="Magnetita: Cristales negros de magnetita tal como se juntan en el campo." loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>Cristales negros de magnetita tal como se juntan en el campo.<small>Foto: James St. John, CC BY 2.0, vía Wikimedia Commons</small></figcaption></figure></div></section>
 <h2>De qué está hecha</h2><p>Óxido de hierro con una proporción distinta a la hematita: tres átomos de hierro por cada cuatro de oxígeno. Esa diferencia mínima es la que la vuelve magnética.</p><p class="nota">Óxido. Fórmula: Fe₃O₄</p>
 <h2>Cómo se forma</h2><p>Cristaliza en magmas que se enfrían y en rocas transformadas por calor y presión. Como es dura y pesada, cuando la roca se desgasta termina concentrada en las arenas negras de ríos y playas.</p>
 <h2>Cómo se extrae</h2><p>Se extrae en minas de hierro a cielo abierto. Como es magnética, se separa del resto de la roca molida usando imanes gigantes.</p>

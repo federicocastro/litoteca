@@ -288,6 +288,17 @@ button[disabled] { opacity: .5; cursor: wait; }
 }
 .arte svg, .fig svg { overflow: visible; }
 .falta .rayos { opacity: .5; }
+
+/* ---------- Fotos reales ---------- */
+.fotos { margin: 22px 0 8px; }
+.fotos h2 { margin-bottom: 2px; }
+.fotos .nota { margin-top: 0; }
+.tira { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; margin: 0 -2px; -webkit-overflow-scrolling: touch; }
+.tira figure { flex: 0 0 min(82%, 420px); margin: 0; scroll-snap-align: start; background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.tira img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0e131b; }
+.tira figcaption { padding: 10px 14px 12px; font-size: .95rem; line-height: 1.4; }
+.tira figcaption small { display: block; margin-top: 6px; color: var(--tinta2); font-size: .72rem; line-height: 1.35; }
+@media print { .fotos { display: none; } }
 </style>
 </head>
 <body>
@@ -319,6 +330,7 @@ button[disabled] { opacity: .5; cursor: wait; }
 <p class="si-tengo">Conseguida. Ya ocupa su lugar, el N.º 09 de la caja, en la fila de haluros, carbonatos y fosfatos.</p>
 <div class="acciones"><button type="button" class="si-falta" data-conseguir="malaquita">Ya la conseguí</button><button type="button" class="sec si-tengo" data-soltar="malaquita">Me equivoqué, todavía no</button></div>
 </section>
+<section class="fotos" aria-label="Fotos reales"><h2>Así se ve de verdad</h2><p class="nota">Fotos de otros ejemplares, en museos, colecciones y en el lugar donde aparecen. Para que la reconozcas cuando la encuentres. Deslizá para ver más.</p><div class="tira" tabindex="0"><figure><a href="https://commons.wikimedia.org/wiki/File:Tumble-polished_malachite_1.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tumble-polished%20malachite%201.jpg?width=960" alt="Malaquita: Pulida: aparecen las bandas de verdes que la hacen inconfundible." loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>Pulida: aparecen las bandas de verdes que la hacen inconfundible.<small>Foto: W.carter, CC BY-SA 4.0, vía Wikimedia Commons</small></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Azurite-malachite_on_gossan_(Morenci_Mine%2C_Arizona%2C_USA)_(27890565095).jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Azurite-malachite%20on%20gossan%20(Morenci%20Mine%2C%20Arizona%2C%20USA)%20(27890565095).jpg?width=960" alt="Malaquita: En la naturaleza: malaquita verde y azurita azul sobre roca oxidada, en una mina de cobre de Arizona." loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>En la naturaleza: malaquita verde y azurita azul sobre roca oxidada, en una mina de cobre de Arizona.<small>Foto: James St. John, CC BY 2.0, vía Wikimedia Commons</small></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Malachite-Azurite-209785.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Malachite-Azurite-209785.jpg?width=960" alt="Malaquita: En bruto, sin pulir: una costra de cristales verde oscuro." loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>En bruto, sin pulir: una costra de cristales verde oscuro.<small>Foto: Robert M. Lavinsky, CC BY-SA 3.0, vía Wikimedia Commons</small></figcaption></figure></div></section>
 <h2>De qué está hecha</h2><p>Carbonato de cobre con agua. Más de la mitad de su peso es cobre, y por eso fue una de las primeras fuentes de ese metal.</p><p class="nota">Carbonato de cobre. Fórmula: Cu₂CO₃(OH)₂</p>
 <h2>Cómo se forma</h2><p>Aparece en la parte de arriba de los yacimientos de cobre, donde el agua de lluvia que se filtra ataca los minerales originales. Crece en costras redondeadas, capa sobre capa, como las de una cebolla.</p>
 <h2>Cómo se extrae</h2><p>Se saca junto con otros minerales de cobre, en minas a cielo abierto o subterráneas. Las piezas con buenas bandas se separan a mano, se cortan y se pulen.</p>

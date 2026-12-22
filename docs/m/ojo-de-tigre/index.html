@@ -288,6 +288,17 @@ button[disabled] { opacity: .5; cursor: wait; }
 }
 .arte svg, .fig svg { overflow: visible; }
 .falta .rayos { opacity: .5; }
+
+/* ---------- Fotos reales ---------- */
+.fotos { margin: 22px 0 8px; }
+.fotos h2 { margin-bottom: 2px; }
+.fotos .nota { margin-top: 0; }
+.tira { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; margin: 0 -2px; -webkit-overflow-scrolling: touch; }
+.tira figure { flex: 0 0 min(82%, 420px); margin: 0; scroll-snap-align: start; background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.tira img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0e131b; }
+.tira figcaption { padding: 10px 14px 12px; font-size: .95rem; line-height: 1.4; }
+.tira figcaption small { display: block; margin-top: 6px; color: var(--tinta2); font-size: .72rem; line-height: 1.35; }
+@media print { .fotos { display: none; } }
 </style>
 </head>
 <body>
@@ -313,6 +324,7 @@ button[disabled] { opacity: .5; cursor: wait; }
 <div class="texto">
 <p class="bajada">Al girarla, una banda de luz dorada recorre la piedra como la pupila de un gato. Ese efecto tiene nombre propio, chatoyancia, y sale de miles de fibras microscópicas alineadas.</p>
 <p class="pieza">Tu pieza mide 1,6 cm y pesa 3,7 g. Su lugar es el N.º 16 de la caja, en la fila de familia del cuarzo.</p>
+<section class="fotos" aria-label="Fotos reales"><h2>Así se ve de verdad</h2><p class="nota">Fotos de otros ejemplares, en museos, colecciones y en el lugar donde aparecen. La tuya es única: comparala. Deslizá para ver más.</p><div class="tira" tabindex="0"><figure><a href="https://commons.wikimedia.org/wiki/File:Tiger's_eye_quartz_7.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tiger's%20eye%20quartz%207.jpg?width=960" alt="Ojo de tigre: En bruto: las bandas de fibras doradas, antes de pulir." loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>En bruto: las bandas de fibras doradas, antes de pulir.<small>Foto: James St. John, CC BY 2.0, vía Wikimedia Commons</small></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Tiger_eye_stone.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tiger%20eye%20stone.jpg?width=960" alt="Ojo de tigre: Pulido aparece la franja de luz que se mueve al girarlo." loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>Pulido aparece la franja de luz que se mueve al girarlo.<small>Foto: Ikigai azma nasreen, CC0, vía Wikimedia Commons</small></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Blue_tiger_eye_-_falcon_eye.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Blue%20tiger%20eye%20-%20falcon%20eye.jpg?width=960" alt="Ojo de tigre: La versión azul se llama ojo de halcón." loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>La versión azul se llama ojo de halcón.<small>Foto: Linas Juozėnas, CC BY-SA 4.0, vía Wikimedia Commons</small></figcaption></figure></div></section>
 <h2>De qué está hecha</h2><p>Cuarzo con fibras muy finas y paralelas, teñidas de dorado y marrón por óxidos de hierro. La versión azul grisácea, sin oxidar, se llama ojo de halcón.</p><p class="nota">Cuarzo fibroso. Fórmula: SiO₂ + óxidos de hierro</p>
 <h2>Cómo se forma</h2><p>Empieza con vetas de un mineral fibroso azul llamado crocidolita. Con el tiempo, agua con sílice va reemplazando o envolviendo esas fibras con cuarzo y el hierro se oxida, pasando del azul al dorado. Los geólogos todavía discuten los detalles exactos del proceso.</p>
 <h2>Cómo se extrae</h2><p>Se saca en canteras a cielo abierto, en capas delgadas dentro de rocas ricas en hierro de más de 2.000 millones de años. Luego se corta siguiendo la dirección de las fibras: si se corta mal, el efecto no aparece.</p>

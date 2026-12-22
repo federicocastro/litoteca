@@ -288,6 +288,17 @@ button[disabled] { opacity: .5; cursor: wait; }
 }
 .arte svg, .fig svg { overflow: visible; }
 .falta .rayos { opacity: .5; }
+
+/* ---------- Fotos reales ---------- */
+.fotos { margin: 22px 0 8px; }
+.fotos h2 { margin-bottom: 2px; }
+.fotos .nota { margin-top: 0; }
+.tira { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; margin: 0 -2px; -webkit-overflow-scrolling: touch; }
+.tira figure { flex: 0 0 min(82%, 420px); margin: 0; scroll-snap-align: start; background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.tira img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0e131b; }
+.tira figcaption { padding: 10px 14px 12px; font-size: .95rem; line-height: 1.4; }
+.tira figcaption small { display: block; margin-top: 6px; color: var(--tinta2); font-size: .72rem; line-height: 1.35; }
+@media print { .fotos { display: none; } }
 </style>
 </head>
 <body>
@@ -313,6 +324,7 @@ button[disabled] { opacity: .5; cursor: wait; }
 <div class="texto">
 <p class="bajada">Azul profundo con vetas blancas y chispas doradas, como un cielo de noche. Es una roca, no un mineral: una mezcla de varios. Se extrae de las mismas montañas desde hace más de 6.000 años.</p>
 <p class="pieza">Tu pieza mide 3 cm y pesa 4,7 g. Su lugar es el N.º 24 de la caja, en la fila de rocas.</p>
+<section class="fotos" aria-label="Fotos reales"><h2>Así se ve de verdad</h2><p class="nota">Fotos de otros ejemplares, en museos, colecciones y en el lugar donde aparecen. La tuya es única: comparala. Deslizá para ver más.</p><div class="tira" tabindex="0"><figure><a href="https://commons.wikimedia.org/wiki/File:Lapis_lazuli_(lazuritic_metamorphite)_(Sar-e-Sang_Deposit%2C_Sakhi_Formation%2C_Precambrian%2C_2.4-2.7_Ga_(%3F)%3B_Sar-e-Sang_Mining_District%2C_Hindu-Kush_Mountains%2C_Afghanistan)_15.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lapis%20lazuli%20(lazuritic%20metamorphite)%20(Sar-e-Sang%20Deposit%2C%20Sakhi%20Formation%2C%20Precambrian%2C%202.4-2.7%20Ga%20(%3F)%3B%20Sar-e-Sang%20Mining%20District%2C%20Hindu-Kush%20Mountains%2C%20Afghanistan)%2015.jpg?width=960" alt="Lapislázuli: De Sar-e-Sang, Afganistán: las minas de donde sale hace más de seis mil años." loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>De Sar-e-Sang, Afganistán: las minas de donde sale hace más de seis mil años.<small>Foto: James St. John, CC BY 2.0, vía Wikimedia Commons</small></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Lapis-lazuli_hg.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lapis-lazuli%20hg.jpg?width=960" alt="Lapislázuli: Pulido: azul profundo con chispas doradas de pirita." loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>Pulido: azul profundo con chispas doradas de pirita.<small>Foto: Hannes Grobe, CC BY-SA 2.5, vía Wikimedia Commons</small></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:Lazurite-159353.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lazurite-159353.jpg?width=960" alt="Lapislázuli: El mineral que le da el color, la lazurita, en un cristal sobre mármol blanco." loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>El mineral que le da el color, la lazurita, en un cristal sobre mármol blanco.<small>Foto: Robert M. Lavinsky, CC BY-SA 3.0, vía Wikimedia Commons</small></figcaption></figure></div></section>
 <h2>De qué está hecha</h2><p>El azul es lazurita, un silicato con azufre. Lo blanco es calcita y los puntos dorados son pirita, la misma de tu cubo. Cuanta más lazurita y menos calcita, más valiosa la pieza.</p><p class="nota">Roca metamórfica. Fórmula: Lazurita + calcita + pirita</p>
 <h2>Cómo se forma</h2><p>Se forma cuando rocas calizas quedan cerca de magma caliente: el calor y los fluidos transforman la caliza en mármol y hacen crecer la lazurita adentro. Es un proceso raro, por eso hay tan pocos yacimientos.</p>
 <h2>Cómo se extrae</h2><p>En Afganistán las minas están a más de 3.000 metros de altura y solo se puede trabajar en los meses sin nieve. Antiguamente se calentaba la roca con fuego y se le echaba agua fría para partirla; hoy se usan perforadoras y explosivos. Los bloques bajan de la montaña a lomo de mula.</p>

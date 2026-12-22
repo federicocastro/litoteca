@@ -105,6 +105,22 @@ const paises = (p) => {
 };
 const lista = (a) => `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
 
+// ---------- Fotos reales (Wikimedia Commons, con licencia libre y crédito) ----------
+const FOTOS = JSON.parse(readFileSync(new URL("../data/fotos.json", import.meta.url), "utf8"));
+const commons = (f) => "https://commons.wikimedia.org/wiki/";
+const galeria = (m) => {
+  const fs_ = FOTOS[m.slug] || [];
+  if (!fs_.length) return "";
+  const figs = fs_
+    .map((x, i) => {
+      const src = `${commons()}Special:FilePath/${encodeURIComponent(x.f)}?width=960`;
+      const pag = `${commons()}File:${encodeURIComponent(x.f.replace(/ /g, "_"))}`;
+      return `<figure><a href="${pag}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(m.nombre)}: ${esc(x.t)}" loading="${i ? "lazy" : "eager"}" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>${esc(x.t)}<small>Foto: ${esc(x.by)}, ${esc(x.lic)}, vía Wikimedia Commons</small></figcaption></figure>`;
+    })
+    .join("");
+  return `<section class="fotos" aria-label="Fotos reales"><h2>Así se ve de verdad</h2><p class="nota">Fotos de otros ejemplares, en museos, colecciones y en el lugar donde aparecen. ${m.estado === "tengo" ? "La tuya es única: comparala." : "Para que la reconozcas cuando la encuentres."} Deslizá para ver más.</p><div class="tira" tabindex="0">${figs}</div></section>`;
+};
+
 // ---------- Fichas ----------
 minerales.forEach((m, i) => {
   const ant = minerales[(i - 1 + total) % total], sig = minerales[(i + 1) % total];
@@ -124,6 +140,7 @@ ${carta(m)}
 <div class="texto">
 <p class="bajada">${esc(m.descripcion)}</p>
 ${estado}
+${galeria(m)}
 <h2>De qué está hecha</h2><p>${esc(m.composicion)}</p><p class="nota">${esc(m.familia)}. Fórmula: ${esc(m.formula)}</p>
 <h2>Cómo se forma</h2><p>${esc(m.formacion)}</p>
 <h2>Cómo se extrae</h2><p>${esc(m.extraccion)}</p>

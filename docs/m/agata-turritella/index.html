@@ -288,6 +288,17 @@ button[disabled] { opacity: .5; cursor: wait; }
 }
 .arte svg, .fig svg { overflow: visible; }
 .falta .rayos { opacity: .5; }
+
+/* ---------- Fotos reales ---------- */
+.fotos { margin: 22px 0 8px; }
+.fotos h2 { margin-bottom: 2px; }
+.fotos .nota { margin-top: 0; }
+.tira { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; margin: 0 -2px; -webkit-overflow-scrolling: touch; }
+.tira figure { flex: 0 0 min(82%, 420px); margin: 0; scroll-snap-align: start; background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.tira img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0e131b; }
+.tira figcaption { padding: 10px 14px 12px; font-size: .95rem; line-height: 1.4; }
+.tira figcaption small { display: block; margin-top: 6px; color: var(--tinta2); font-size: .72rem; line-height: 1.35; }
+@media print { .fotos { display: none; } }
 </style>
 </head>
 <body>
@@ -313,6 +324,7 @@ button[disabled] { opacity: .5; cursor: wait; }
 <div class="texto">
 <p class="bajada">Las espirales blancas son caracoles de verdad. Vivieron en un lago enorme hace unos 50 millones de años, se hundieron en el barro del fondo y terminaron convertidos en piedra. Es el fósil de tu colección.</p>
 <p class="pieza">Tu pieza mide 2 cm y pesa 4,4 g. Su lugar es el N.º 25 de la caja, en la fila de rocas.</p>
+<section class="fotos" aria-label="Fotos reales"><h2>Así se ve de verdad</h2><p class="nota">Fotos de otros ejemplares, en museos, colecciones y en el lugar donde aparecen. La tuya es única: comparala. Deslizá para ver más.</p><div class="tira" tabindex="0"><figure><a href="https://commons.wikimedia.org/wiki/File:Elimia_tenera_fossil_gastropods_in_lacustrine_fossiliferous_chert_(%22Turritella_Agate%22%2C_Green_River_Formation%2C_Lower_Eocene%3B_southern_Wyoming%2C_USA)_(15043934260).jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Elimia%20tenera%20fossil%20gastropods%20in%20lacustrine%20fossiliferous%20chert%20(%22Turritella%20Agate%22%2C%20Green%20River%20Formation%2C%20Lower%20Eocene%3B%20southern%20Wyoming%2C%20USA)%20(15043934260).jpg?width=960" alt="Ágata turritella: De Wyoming: cientos de caracoles de agua dulce de hace unos 50 millones de años, convertidos en piedra." loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>De Wyoming: cientos de caracoles de agua dulce de hace unos 50 millones de años, convertidos en piedra.<small>Foto: James St. John, CC BY 2.0, vía Wikimedia Commons</small></figcaption></figure><figure><a href="https://commons.wikimedia.org/wiki/File:%22Turritella_Agate%22_(chertified_fossiliferous_lacustrine_limestone)_(Laney_Member%2C_Green_River_Formation%2C_Middle_Eocene%3B_North_Barrel_Springs_Draw%2C_south_of_Wamsutter%2C_Wyoming%2C_USA)_4_(19253036294).jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%22Turritella%20Agate%22%20(chertified%20fossiliferous%20lacustrine%20limestone)%20(Laney%20Member%2C%20Green%20River%20Formation%2C%20Middle%20Eocene%3B%20North%20Barrel%20Springs%20Draw%2C%20south%20of%20Wamsutter%2C%20Wyoming%2C%20USA)%204%20(19253036294).jpg?width=960" alt="Ágata turritella: Sin pulir: así se ve la roca en el campo, con los caracoles asomando." loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>Sin pulir: así se ve la roca en el campo, con los caracoles asomando.<small>Foto: James St. John, CC BY 2.0, vía Wikimedia Commons</small></figcaption></figure></div></section>
 <h2>De qué está hecha</h2><p>Calcedonia marrón oscura (la misma sílice del ágata) que rellena y rodea caparazones de caracoles de agua dulce. El caparazón original también fue reemplazado por sílice.</p><p class="nota">Roca fosilífera silicificada. Fórmula: SiO₂ + fósiles</p>
 <h2>Cómo se forma</h2><p>En el Eoceno, lo que hoy es Wyoming estaba cubierto por lagos. Millones de caracoles se acumularon en el fondo formando capas. Después, agua rica en sílice se filtró entre ellos y lo endureció todo en una sola roca.</p>
 <h2>Cómo se extrae</h2><p>Se saca en superficie, en afloramientos de la Formación Green River. Se levantan lajas con palancas y martillos y luego se cortan y pulen para que aparezcan los cortes de los caracoles.</p>
