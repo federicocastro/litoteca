@@ -1,5 +1,5 @@
 // Genera el sitio estático en dist/ a partir de data/*.json. Sin dependencias.
-import { readFileSync, writeFileSync, mkdirSync, cpSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { artFor } from "./art.mjs";
@@ -110,15 +110,19 @@ const FOTOS = JSON.parse(readFileSync(new URL("../data/fotos.json", import.meta.
 const commons = (f) => "https://commons.wikimedia.org/wiki/";
 const galeria = (m) => {
   const fs_ = FOTOS[m.slug] || [];
-  if (!fs_.length) return "";
-  const figs = fs_
+  const propia = existsSync(new URL(`../public/fotos/${m.slug}.jpg`, import.meta.url));
+  if (!fs_.length && !propia) return "";
+  const mia = propia
+    ? `<figure class="mia"><img src="${BASE}/fotos/${m.slug}.jpg" alt="Tu ${esc(m.nombre)}, la pieza de la caja" decoding="async"><figcaption><strong>Esta es la tuya.</strong> La pieza n.º ${dos(m.n)} de tu caja, fotografiada antes de guardarla.</figcaption></figure>`
+    : "";
+  const figs = mia + fs_
     .map((x, i) => {
       const src = `${commons()}Special:FilePath/${encodeURIComponent(x.f)}?width=960`;
       const pag = `${commons()}File:${encodeURIComponent(x.f.replace(/ /g, "_"))}`;
       return `<figure><a href="${pag}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(m.nombre)}: ${esc(x.t)}" loading="${i ? "lazy" : "eager"}" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"></a><figcaption>${esc(x.t)}<small>Foto: ${esc(x.by)}, ${esc(x.lic)}, vía Wikimedia Commons</small></figcaption></figure>`;
     })
     .join("");
-  return `<section class="fotos" aria-label="Fotos reales"><h2>Así se ve de verdad</h2><p class="nota">Fotos de otros ejemplares, en museos, colecciones y en el lugar donde aparecen. ${m.estado === "tengo" ? "La tuya es única: comparala." : "Para que la reconozcas cuando la encuentres."} Deslizá para ver más.</p><div class="tira" tabindex="0">${figs}</div></section>`;
+  return `<section class="fotos" aria-label="Fotos reales"><h2>Así se ve de verdad</h2><p class="nota">${propia ? "Primero tu pieza; después, otros ejemplares en museos, colecciones y en el lugar donde aparecen. Compará." : m.estado === "tengo" ? "Fotos de otros ejemplares, en museos, colecciones y en el lugar donde aparecen. La tuya es única: comparala." : "Fotos de ejemplares en museos, colecciones y en el lugar donde aparecen, para que la reconozcas cuando la encuentres."} Deslizá para ver más.</p><div class="tira" tabindex="0">${figs}</div></section>`;
 };
 
 // ---------- Fichas ----------
