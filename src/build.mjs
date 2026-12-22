@@ -187,11 +187,13 @@ const mapaCaja = (() => {
           return `<a class="celda${m.estado === "falta" ? " falta" : ""}" data-slug="${m.slug}" href="${BASE}/m/${m.slug}/" style="--a:${m.color.a};grid-row:span ${m.celdas}">${dentro}<span class="rot"><b>${dos(m.n)}</b> ${esc(m.nombre)}${m.pieza && m.pieza.frasco ? " <i>en Petri</i>" : ""}</span></a>`;
         })
         .join("");
-      return `<div class="col"><h3>${FILA_CORTA[f]}</h3><div class="celdas">${celdas}</div></div>`;
+      const libres = 6 - minerales.filter((m) => m.fila === f).reduce((a, m) => a + m.celdas, 0);
+      const extra = Array.from({ length: Math.max(libres, 0) }, () => `<a class="celda libre" href="${BASE}/mi-coleccion/"><span class="hueco" aria-hidden="true">+</span><span class="rot">Lugar libre: tu hallazgo</span></a>`).join("");
+      return `<div class="col"><h3>${FILA_CORTA[f]}</h3><div class="celdas">${celdas}${extra}</div></div>`;
     })
     .join("");
   const quitar = [1, 2, 3, 4, 5, 6].map((f) => `${FILA_CORTA[f]}: ${minerales.filter((m) => m.fila === f).reduce((a, m) => a + m.celdas - 1, 0)}`).join(" · ");
-  return `<section class="mapa" id="caja"><h2>El mapa de la caja</h2><p>Así va cada pieza, con la bisagra arriba y la traba hacia vos. Cada columna es una familia; adentro, las piezas van por número desde la bisagra. Las fotos son las que ya tenés; los signos de pregunta, lugares que te esperan.</p>
+  return `<section class="mapa" id="caja"><h2>El mapa de la caja</h2><p>Así va cada pieza, con la bisagra arriba y la traba hacia vos. Cada columna es una familia; adentro, las piezas van por número desde la bisagra. Las fotos son las que ya tenés; los signos de pregunta, piezas por conseguir; el signo más, un lugar libre para algo que encuentres vos.</p>
 <div class="caja"><div class="bisagra">bisagra</div><div class="cols">${cols}</div><div class="traba">traba · frente</div></div>
 <p class="nota">Las piezas grandes ocupan dos o tres celdas: para eso se sacan paletitas divisorias. Paletitas a quitar por columna: ${quitar}.</p></section>`;
 })();
