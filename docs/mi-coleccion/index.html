@@ -6,6 +6,9 @@
 <title>Mis hallazgos | Litoteca de Thiago</title>
 <meta name="description" content="Sumá piedras que no están en la lista, con una foto.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 2 30 16 16 30 2 16z%27 fill=%27%231d6f73%27/%3E%3Cpath d=%27M16 2 20 17 2 16z%27 fill=%27%23fff%27 opacity=%27.35%27/%3E%3C/svg%3E">
+<link rel="manifest" href="/litoteca/manifest.webmanifest">
+<meta name="theme-color" content="#0f171c">
+<link rel="apple-touch-icon" href="/litoteca/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -430,10 +433,106 @@ button.sec, .boton.sec { background: transparent; color: inherit; border-color: 
 .tira.usos figure.sin-foto .rombo { aspect-ratio: 4 / 3; background: color-mix(in srgb, var(--a) 35%, var(--papel)); display: grid; place-items: center; }
 .tira.usos figure.sin-foto .rombo::after { content: ""; width: 34%; aspect-ratio: 1; transform: rotate(45deg); background: var(--a); outline: 2px solid var(--tinta); outline-offset: 6px; }
 @media print { .tira.usos { display: block; } .tira.usos img, .tira.usos .rombo, .tira.usos small { display: none; } }
+
+/* ---------- Navegación: pestañas arriba en escritorio, abajo en el teléfono ---------- */
+.pestanas { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 700px) {
+  .pestanas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; gap: 0; flex-wrap: nowrap; background: rgba(15,23,28,.94); backdrop-filter: blur(10px); border-top: 1px solid rgba(233,240,238,.18); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
+  .barra .pestanas a { flex: 1; text-align: center; border: 0; border-radius: 10px; padding: 10px 2px; font-size: .84rem; font-weight: 700; }
+  .barra .pestanas a:active { background: rgba(233,240,238,.12); }
+  body { padding-bottom: 64px; }
+}
+
+/* ---------- Dedicatoria ---------- */
+.dedicatoria { margin: 26px 0 0; max-width: 760px; padding: 18px 22px; border-left: 4px solid var(--oro); background: rgba(231,198,90,.08); border-radius: 0 14px 14px 0; }
+.dedicatoria p { margin: 0; font-size: 1.08rem; line-height: 1.5; }
+.dedicatoria .firma { margin-top: 10px; font-family: var(--display); font-weight: 800; color: var(--oro); }
+
+/* ---------- Misiones e insignias ---------- */
+.misiones { margin-top: 44px; }
+.misiones h2, .respaldo h2 { font-family: var(--display); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.01em; margin: 0 0 6px; }
+.misiones > p, .respaldo > p { max-width: 62ch; opacity: .9; }
+.misiones h3 { font-family: var(--display); font-size: 1rem; margin: 20px 0 8px; color: var(--luz2); }
+.insignias { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.insignia { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1.5px dashed rgba(233,240,238,.28); color: var(--luz2); }
+.insignia .gema { flex: none; width: 26px; height: 26px; transform: rotate(45deg); border-radius: 4px; border: 2px solid currentColor; margin: 0 6px; }
+.insignia b { display: block; font-family: var(--display); font-size: 1.02rem; line-height: 1.15; }
+.insignia span { display: block; font-size: .86rem; line-height: 1.3; }
+.insignia em { display: block; font-style: normal; font-size: .8rem; font-weight: 700; margin-top: 3px; }
+.insignia.lograda { border-style: solid; border-color: var(--c, var(--oro)); background: color-mix(in srgb, var(--c, var(--oro)) 14%, transparent); color: var(--luz); }
+.insignia.lograda .gema { background: var(--c, var(--oro)); border-color: var(--c, var(--oro)); box-shadow: 0 0 18px color-mix(in srgb, var(--c, var(--oro)) 70%, transparent); }
+.insignia.lograda em { color: var(--c, var(--oro)); }
+
+/* ---------- Respaldo ---------- */
+.respaldo { margin-top: 44px; }
+.respaldo .panel { max-width: 520px; }
+.codigo { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: clamp(1.05rem, 4.6vw, 1.5rem); font-weight: 700; letter-spacing: .04em; margin: 0; word-break: break-all; }
+.respaldo label { display: block; margin-top: 18px; font-weight: 600; }
+
+/* ---------- Aviso de logro ---------- */
+#logro { position: fixed; left: 50%; bottom: 84px; z-index: 40; width: min(92vw, 420px); transform: translate(-50%, 30px); opacity: 0; pointer-events: none; background: var(--oro); color: #1c2a2e; border-radius: 16px; padding: 14px 18px; box-shadow: 0 20px 40px -12px rgba(0,0,0,.7); transition: transform .35s cubic-bezier(.3,1.5,.5,1), opacity .25s; }
+#logro.ver { transform: translate(-50%, 0); opacity: 1; }
+#logro strong { display: block; font-family: var(--display); font-size: 1.15rem; }
+#logro p { margin: 3px 0 0; font-size: .95rem; }
+@media (prefers-reduced-motion: reduce) { #logro { transition: opacity .2s; transform: translate(-50%, 0); } }
+
+/* ---------- Ficha: experimento, plegables, foto propia ---------- */
+.probar { margin-top: 18px; }
+.probar .hecho, .probar.hecho-si .no-hecho { display: none; }
+.probar.hecho-si .hecho { display: inline; font-weight: 700; color: var(--oro); }
+.probar.hecho-si { outline: 2px solid var(--oro); }
+.mas-titulo { margin-top: 30px; }
+.plegable { border-top: 1.5px solid var(--linea); }
+.plegable:last-of-type { border-bottom: 1.5px solid var(--linea); }
+.plegable summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 2px; }
+.plegable summary::-webkit-details-marker { display: none; }
+.plegable summary h2 { margin: 0; font-size: 1.08rem; }
+.plegable summary::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2.5px solid var(--tinta); border-bottom: 2.5px solid var(--tinta); transform: rotate(45deg); transition: transform .2s; margin-right: 6px; }
+.plegable[open] summary::after { transform: rotate(-135deg); }
+.plegable-cuerpo { padding: 0 2px 16px; }
+.plegable-cuerpo > :first-child { margin-top: 0; }
+.mi-foto { margin-top: 14px; }
+.mi-foto .boton { display: inline-block; cursor: pointer; }
+.mision .mi-foto.si-tengo { display: none; }
+.mision.lograda .mi-foto.si-tengo { display: block; }
+
+/* ---------- Lista de caza ---------- */
+.caza-tips { max-width: 760px; }
+.caza-tips p { margin: 0 0 8px; }
+.caza-cuenta { font-family: var(--display); font-size: 1.2rem; margin: 22px 0 10px; }
+.presas { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.presa { background: var(--papel); color: var(--tinta); border-radius: 16px; padding: 16px 18px 18px; border-top: 8px solid var(--a); }
+.presa[hidden] { display: none; }
+.presa-cab { display: flex; gap: 12px; align-items: flex-start; }
+.presa-n { flex: none; font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1; padding: 8px 9px; border-radius: 10px; background: var(--tinta); color: var(--papel); }
+.presa h2 { margin: 0; font-family: var(--display); font-size: 1.25rem; line-height: 1.1; }
+.presa h2 a { color: var(--tinta); }
+.presa .en { margin: 3px 0 0; font-size: .95rem; }
+.presa p { margin: 10px 0 0; }
+.presa .nota { color: var(--tinta2); }
+.presa button { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+
+/* ---------- Duelo ---------- */
+.duelo { max-width: 720px; }
+.duelo-marcador { display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 700; color: var(--luz2); margin: 0 0 6px; }
+.duelo-marcador #duelo-puntos { color: var(--oro); }
+.duelo h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 6vw, 2.2rem); line-height: 1.1; margin: 0 0 16px; min-height: 2.2em; }
+.duelo-mesa { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
+.duelo-mesa[hidden] { display: none; }
+.duelo-vs { font-family: var(--display); font-weight: 800; color: var(--luz2); }
+.duelo-carta { all: unset; cursor: pointer; display: block; border-radius: 14px; transition: transform .18s ease-out, opacity .2s; }
+.duelo-carta .mini { display: grid; }
+.duelo-carta:hover, .duelo-carta:focus-visible { transform: translateY(-5px); }
+.duelo-carta:focus-visible { outline: 3px solid var(--oro); outline-offset: 4px; }
+.duelo-carta.gana { transform: scale(1.04); box-shadow: 0 0 0 4px var(--oro), 0 0 40px rgba(231,198,90,.5); }
+.duelo-carta.pierde { opacity: .45; transform: scale(.95); }
+.duelo-carta .mini strong { font-size: clamp(.9rem, 3.6vw, 1.2rem); }
+.duelo-veredicto { min-height: 3.2em; font-size: 1.08rem; margin: 16px 0 0; }
+@media (prefers-reduced-motion: reduce) { .duelo-carta { transition: none; } }
 </style>
 </head>
 <body>
-<nav class="barra"><a class="marca" href="/litoteca/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 2 30 13 16 30 2 13z" fill="#6fd9c8"/><path d="M16 2 21 13 16 30 11 13z" fill="#fff" opacity=".45"/><path d="M2 13h28" stroke="#0f171c" stroke-width="1.2"/></svg>Litoteca de Thiago</a><a href="/litoteca/#caja">La caja</a><a href="/litoteca/mi-coleccion/">Mis hallazgos</a></nav>
+<nav class="barra"><a class="marca" href="/litoteca/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 2 30 13 16 30 2 13z" fill="#6fd9c8"/><path d="M16 2 21 13 16 30 11 13z" fill="#fff" opacity=".45"/><path d="M2 13h28" stroke="#0f171c" stroke-width="1.2"/></svg>Litoteca de Thiago</a><span class="pestanas"><a href="/litoteca/#caja">La caja</a><a href="/litoteca/#misiones">Misiones</a><a href="/litoteca/caza/">Lista de caza</a><a href="/litoteca/duelo/">Duelo</a></span></nav>
 <main>
 <section class="portada"><h1>Mis hallazgos</h1><p>Para las piedras que no están en la caja: sacales una foto, pedí ayuda para reconocerlas y guardalas en tu colección.</p></section>
 <div id="sin-config" class="aviso oculto"><strong>Esta parte todavía no está conectada.</strong> Las cartas y la caja funcionan igual. Para activar los hallazgos con foto hay que completar los datos de Supabase en config.js (está explicado en el LEEME).</div>
@@ -468,7 +567,7 @@ button.sec, .boton.sec { background: transparent; color: inherit; border-color: 
 <p class="pie"><a href="/litoteca/">Ver la caja completa</a><button class="sec" id="salir">Cerrar sesión</button></p>
 </section>
 </main>
-<script>window.LITO = {"total":32,"base":["pirita-cubica","fluorita-octaedrica","rosa-del-desierto","selenita-tv","diamante-herkimer","ojo-de-tigre","geoda-de-agata","labradorita","mica-amarilla","obsidiana-nevada","lapislazuli","agata-turritella"],"rangos":[[0,"Aprendiz"],[12,"Explorador"],[18,"Geólogo de campo"],[25,"Maestro de minerales"],[32,"Leyenda de la litoteca"]]};</script>
+<script>window.LITO = {"total":32,"base":["pirita-cubica","fluorita-octaedrica","rosa-del-desierto","selenita-tv","diamante-herkimer","ojo-de-tigre","geoda-de-agata","labradorita","mica-amarilla","obsidiana-nevada","lapislazuli","agata-turritella"],"rangos":[[0,"Aprendiz"],[12,"Explorador"],[18,"Geólogo de campo"],[25,"Maestro de minerales"],[32,"Leyenda de la litoteca"]],"piezas":[["pirita-cubica","Pirita cúbica"],["cobre-nativo","Cobre nativo"],["hematita","Hematita"],["magnetita","Magnetita"],["corindon","Corindón"],["meteorito-de-hierro","Meteorito de hierro"],["fluorita-octaedrica","Fluorita octaédrica"],["calcita","Calcita"],["malaquita","Malaquita"],["apatito","Apatito"],["rodocrosita","Rodocrosita"],["rosa-del-desierto","Rosa del desierto"],["selenita-tv","Selenita TV"],["celestina","Celestina"],["baritina","Baritina"],["diamante-herkimer","Diamante Herkimer"],["ojo-de-tigre","Ojo de tigre"],["geoda-de-agata","Geoda de ágata"],["amatista","Amatista"],["cuarzo-rosa","Cuarzo rosa"],["labradorita","Labradorita"],["mica-amarilla","Mica amarilla"],["talco","Talco"],["topacio","Topacio"],["granate-almandino","Granate almandino"],["turmalina-negra","Turmalina negra"],["obsidiana-nevada","Obsidiana nevada"],["lapislazuli","Lapislázuli"],["agata-turritella","Ágata turritella"],["piedra-pomez","Piedra pómez"],["madera-petrificada","Madera petrificada"],["granito","Granito"]],"misiones":[{"id":"fam1","t":"Metales","tipo":"todas","slugs":["pirita-cubica","cobre-nativo","hematita","magnetita","corindon","meteorito-de-hierro"]},{"id":"fam2","t":"Carbonatos","tipo":"todas","slugs":["fluorita-octaedrica","calcita","malaquita","apatito","rodocrosita"]},{"id":"fam3","t":"Sulfatos","tipo":"todas","slugs":["rosa-del-desierto","selenita-tv","celestina","baritina"]},{"id":"fam4","t":"Cuarzos","tipo":"todas","slugs":["diamante-herkimer","ojo-de-tigre","geoda-de-agata","amatista","cuarzo-rosa"]},{"id":"fam5","t":"Silicatos","tipo":"todas","slugs":["labradorita","mica-amarilla","talco","topacio","granate-almandino","turmalina-negra"]},{"id":"fam6","t":"Rocas","tipo":"todas","slugs":["obsidiana-nevada","lapislazuli","agata-turritella","piedra-pomez","madera-petrificada","granito"]},{"id":"volcan","t":"Hija de un volcán","tipo":"alguna","slugs":["obsidiana-nevada","piedra-pomez"]},{"id":"fosil","t":"La que estuvo viva","tipo":"alguna","slugs":["agata-turritella","madera-petrificada"]},{"id":"luz","t":"La de la luz","tipo":"alguna","slugs":["fluorita-octaedrica"]},{"id":"iman","t":"La que siente el imán","tipo":"alguna","slugs":["magnetita","meteorito-de-hierro","granate-almandino"]},{"id":"flota","t":"La que flota","tipo":"alguna","slugs":["piedra-pomez"]},{"id":"espacio","t":"La que cayó del cielo","tipo":"alguna","slugs":["meteorito-de-hierro"]},{"id":"lab3","t":"Ayudante de laboratorio","tipo":"exp","n":3},{"id":"lab10","t":"Científico de campo","tipo":"exp","n":10},{"id":"lab20","t":"Jefe de laboratorio","tipo":"exp","n":20},{"id":"duelo","t":"Ojo de geólogo","tipo":"duelo","n":8}],"raiz":"/litoteca"};</script>
 <script src="/litoteca/album.js"></script>
 <script src="/litoteca/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>

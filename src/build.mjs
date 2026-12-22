@@ -1,6 +1,7 @@
 // Genera el sitio estático en dist/ a partir de data/*.json. Sin dependencias.
-import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, readdirSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { artFor } from "./art.mjs";
 
@@ -34,6 +35,20 @@ const MOHS = [
 ];
 const tengo = minerales.filter((m) => m.estado === "tengo");
 const FAM_COLOR = ["", "#d9b24a", "#62c2a2", "#e6d3ad", "#b094e6", "#7fb0d2", "#9a6243"];
+const FILA_CORTA = ["", "Metales", "Carbonatos", "Sulfatos", "Cuarzos", "Silicatos", "Rocas"];
+const MISIONES = [
+  ...[1, 2, 3, 4, 5, 6].map((f) => ({ id: "fam" + f, g: "Familias", t: FILA_CORTA[f], d: "Completá toda la columna.", tipo: "todas", c: FAM_COLOR[f], slugs: minerales.filter((m) => m.fila === f).map((m) => m.slug) })),
+  { id: "volcan", g: "Poderes", t: "Hija de un volcán", d: "Una roca que nació de la lava.", tipo: "alguna", slugs: ["obsidiana-nevada", "piedra-pomez"] },
+  { id: "fosil", g: "Poderes", t: "La que estuvo viva", d: "Un fósil: algo que fue un ser vivo.", tipo: "alguna", slugs: ["agata-turritella", "madera-petrificada"] },
+  { id: "luz", g: "Poderes", t: "La de la luz", d: "El mineral que le dio nombre a la fluorescencia.", tipo: "alguna", slugs: ["fluorita-octaedrica"] },
+  { id: "iman", g: "Poderes", t: "La que siente el imán", d: "Una pieza a la que un imán atrae.", tipo: "alguna", slugs: ["magnetita", "meteorito-de-hierro", "granate-almandino"] },
+  { id: "flota", g: "Poderes", t: "La que flota", d: "Una roca que no se hunde en el agua.", tipo: "alguna", slugs: ["piedra-pomez"] },
+  { id: "espacio", g: "Poderes", t: "La que cayó del cielo", d: "Una pieza que vino del espacio.", tipo: "alguna", slugs: ["meteorito-de-hierro"] },
+  { id: "lab3", g: "Laboratorio", t: "Ayudante de laboratorio", d: "Hacé 3 experimentos.", tipo: "exp", n: 3 },
+  { id: "lab10", g: "Laboratorio", t: "Científico de campo", d: "Hacé 10 experimentos.", tipo: "exp", n: 10 },
+  { id: "lab20", g: "Laboratorio", t: "Jefe de laboratorio", d: "Hacé 20 experimentos.", tipo: "exp", n: 20 },
+  { id: "duelo", g: "Laboratorio", t: "Ojo de geólogo", d: "Acertá 8 de 10 en el duelo.", tipo: "duelo", n: 8 },
+];
 const RANGOS = [[0, "Aprendiz"], [12, "Explorador"], [18, "Geólogo de campo"], [25, "Maestro de minerales"], [total, "Leyenda de la litoteca"]];
 
 const rareza = (m) => RAREZA[m.abundancia.nivel];
@@ -59,17 +74,20 @@ const pagina = ({ titulo, desc, cuerpo, scripts = "" }) => `<!doctype html>
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 2 30 16 16 30 2 16z%27 fill=%27%231d6f73%27/%3E%3Cpath d=%27M16 2 20 17 2 16z%27 fill=%27%23fff%27 opacity=%27.35%27/%3E%3C/svg%3E">
+<link rel="manifest" href="${BASE}/manifest.webmanifest">
+<meta name="theme-color" content="#0f171c">
+<link rel="apple-touch-icon" href="${BASE}/icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>${css}</style>
 </head>
 <body>
-<nav class="barra"><a class="marca" href="${BASE}/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 2 30 13 16 30 2 13z" fill="#6fd9c8"/><path d="M16 2 21 13 16 30 11 13z" fill="#fff" opacity=".45"/><path d="M2 13h28" stroke="#0f171c" stroke-width="1.2"/></svg>${esc(col.marca)}</a><a href="${BASE}/#caja">La caja</a><a href="${BASE}/mi-coleccion/">Mis hallazgos</a></nav>
+<nav class="barra"><a class="marca" href="${BASE}/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 2 30 13 16 30 2 13z" fill="#6fd9c8"/><path d="M16 2 21 13 16 30 11 13z" fill="#fff" opacity=".45"/><path d="M2 13h28" stroke="#0f171c" stroke-width="1.2"/></svg>${esc(col.marca)}</a><span class="pestanas"><a href="${BASE}/#caja">La caja</a><a href="${BASE}/#misiones">Misiones</a><a href="${BASE}/caza/">Lista de caza</a><a href="${BASE}/duelo/">Duelo</a></span></nav>
 <main>
 ${cuerpo}
 </main>
-<script>window.LITO = ${JSON.stringify({ total, base: tengo.map((m) => m.slug), rangos: RANGOS })};</script>
+<script>window.LITO = ${JSON.stringify({ total, base: tengo.map((m) => m.slug), rangos: RANGOS, piezas: minerales.map((m) => [m.slug, m.nombre]), misiones: MISIONES.map(({ id, t, tipo, slugs, n }) => ({ id, t, tipo, slugs, n })), raiz: BASE })};</script>
 <script src="${BASE}/album.js"></script>
 ${scripts}
 </body>
@@ -165,6 +183,9 @@ const usosGaleria = (m) => {
 minerales.forEach((m, i) => {
   const ant = minerales[(i - 1 + total) % total], sig = minerales[(i + 1) % total];
   const lugar = `N.º ${dos(m.n)} de la caja, en la fila de ${FILAS[m.fila].toLowerCase()}`;
+  const subir = existsSync(new URL(`../public/fotos/${m.slug}.jpg`, import.meta.url))
+    ? ""
+    : `<div class="mi-foto si-tengo" data-foto="${m.slug}"><label class="boton sec">Sacale una foto a la tuya<input type="file" accept="image/*" capture="environment" hidden></label><p class="nota">La foto queda guardada en este teléfono y aparece primera en la galería.</p></div>`;
   const estado =
     m.estado === "tengo"
       ? `<p class="pieza">Tu pieza mide ${esc(m.pieza.largo)} y pesa ${esc(m.pieza.peso)}${m.pieza.frasco ? ". Va guardada en su placa de Petri" : ""}. Su lugar es el ${lugar}.</p>`
@@ -174,25 +195,27 @@ minerales.forEach((m, i) => {
 <p class="si-falta">${esc(m.buscar)}</p>
 <p class="si-tengo">Conseguida. Ya ocupa su lugar, el ${lugar}.</p>
 <div class="acciones"><button type="button" class="si-falta" data-conseguir="${m.slug}">Ya la conseguí</button><button type="button" class="sec si-tengo" data-soltar="${m.slug}">Me equivoqué, todavía no</button></div>
+${subir}
 </section>`;
+  const plegable = (titulo, html, abierto = false) => `<details class="plegable"${abierto ? " open" : ""}><summary><h2>${titulo}</h2></summary><div class="plegable-cuerpo">${html}</div></details>`;
+  const cuidado = `<div class="cuidado ${m.toxicidad.nivel === "segura" ? "" : "cuidado-si"}"><strong>${esc(m.toxicidad.titulo)}</strong>${esc(m.toxicidad.texto)}</div>`;
   const cuerpo = `<div class="ficha" style="--a:${m.color.a}">
 ${carta(m)}
 <div class="texto">
 <p class="bajada">${esc(m.descripcion)}</p>
+${m.toxicidad.nivel === "segura" ? "" : cuidado}
 ${estado}
+<section class="probar" data-exp-caja="${m.slug}"><h2>Probalo vos</h2><p>${esc(m.experimento)}</p><div class="acciones"><button type="button" class="no-hecho" data-exp="${m.slug}">Lo hice</button><span class="hecho">Experimento hecho. Suma para tus misiones de laboratorio.</span></div></section>
+<h2>Datos que sorprenden</h2>${lista(m.particularidades)}
 ${galeria(m)}
-<h2>De qué está hecha</h2><p>${esc(m.composicion)}</p><p class="nota">${esc(m.familia)}. Fórmula: ${esc(m.formula)}</p>
-<h2>Cómo se forma</h2><p>${esc(m.formacion)}</p>
-<h2>Cómo se extrae</h2><p>${esc(m.extraccion)}</p>
-<h2>Dónde se encuentra</h2>${paises(m.paises)}
-<h2>Cuánto vale</h2><p><span class="escala">${pips(m.valor.nivel)}</span>${VALOR[m.valor.nivel]}. ${esc(m.valor.texto)}</p>
-<h2>Qué tan común es</h2><p><span class="escala">${rombos(m.abundancia.nivel)}</span> ${ABUND[m.abundancia.nivel]}. ${esc(m.abundancia.texto)}</p>
-<h2>Para qué se usa</h2>${usosGaleria(m)}
-<h2>Datos curiosos</h2>${lista(m.particularidades)}
-<h2>Textura y colores</h2><p>${esc(m.textura)}</p>
-<h2>Dureza</h2><p>${coma(m.dureza)} en la escala de Mohs, que va de 1 (talco, se raya con la uña) a 10 (diamante). La columna a la izquierda de la carta la muestra.</p>
-<h2>Toxicidad y cuidados</h2><div class="cuidado ${m.toxicidad.nivel === "segura" ? "" : "cuidado-si"}"><strong>${esc(m.toxicidad.titulo)}</strong>${esc(m.toxicidad.texto)}</div>
-<section class="probar"><h2>Probalo vos</h2><p>${esc(m.experimento)}</p></section>
+<h2 class="mas-titulo">Para saber más</h2>
+${plegable("De qué está hecha", `<p>${esc(m.composicion)}</p><p class="nota">${esc(m.familia)}. Fórmula: ${esc(m.formula)}. En inglés: ${esc(m.en)}.</p>`)}
+${plegable("Cómo se forma y cómo se extrae", `<p>${esc(m.formacion)}</p><p>${esc(m.extraccion)}</p>`)}
+${plegable("Dónde se encuentra", paises(m.paises))}
+${plegable("Para qué se usa", usosGaleria(m))}
+${plegable("Cuánto vale y qué tan común es", `<p><span class="escala">${pips(m.valor.nivel)}</span>${VALOR[m.valor.nivel]}. ${esc(m.valor.texto)}</p><p><span class="escala">${rombos(m.abundancia.nivel)}</span> ${ABUND[m.abundancia.nivel]}. ${esc(m.abundancia.texto)}</p>`)}
+${plegable("Textura, colores y dureza", `<p>${esc(m.textura)}</p><p>Dureza: ${coma(m.dureza)} en la escala de Mohs, que va de 1 (talco, se raya con la uña) a 10 (diamante). La columna a la izquierda de la carta la muestra.</p>`)}
+${m.toxicidad.nivel === "segura" ? plegable("Cuidados", cuidado) : ""}
 <nav class="vecinos" aria-label="Otras piezas"><a href="${BASE}/m/${ant.slug}/">Anterior: ${esc(ant.nombre)}</a><a href="${BASE}/m/${sig.slug}/">Siguiente: ${esc(sig.nombre)}</a></nav>
 </div>
 </div>`;
@@ -211,7 +234,6 @@ const filasHtml = [1, 2, 3, 4, 5, 6]
   .map((f) => `<section class="fila-caja" id="fila-${f}" data-fila="${f}" style="--c:${FAM_COLOR[f]}"><h2>${FILAS[f]}</h2><div class="grilla">${minerales.filter((m) => m.fila === f).map(mini).join("\n")}</div></section>`)
   .join("\n");
 // ---------- Mapa de la caja: bisagra arriba, una columna por familia ----------
-const FILA_CORTA = ["", "Metales", "Carbonatos", "Sulfatos", "Cuarzos", "Silicatos", "Rocas"];
 const mapaCaja = (() => {
   const cols = [1, 2, 3, 4, 5, 6]
     .map((f) => {
@@ -268,11 +290,61 @@ escribir(
 <div class="progreso" aria-live="polite"><div class="progreso-barra"><span id="progreso-fill" style="width:${Math.round((tengo.length / total) * 100)}%"></span></div><p><strong id="progreso-n">${tengo.length}</strong> de ${total} piezas conseguidas</p></div>
 </div><div class="abanico">${abanico}</div>
 </section>
+<aside class="dedicatoria"><p>Thiago: esta caja la armamos entre todos para vos. Doce piezas son el comienzo; el resto de la colección la vas a ir encontrando vos. Que la disfrutes mucho.</p><p class="firma">Fede, Mar, Mely, Noe y Mariano</p></aside>
 <nav class="estratos" aria-label="Las seis familias de la caja">${estratos}</nav>
 ${mapaCaja}
 <section class="mohs-mision"><h2>Misión: completar la escala de Mohs</h2><p>Diez escalones de dureza, del mineral más blando al más duro. Cada uno raya a todos los anteriores. El diamante es el único que no tiene lugar en la caja: ese queda para algún día.</p><ol class="escalera">${escalera}</ol></section>
+<section class="misiones" id="misiones"><h2>Misiones</h2><p>Cada insignia se enciende sola cuando cumplís lo que pide. Algunas ya las ganaste con las piezas que vinieron en la caja.</p>${["Familias", "Poderes", "Laboratorio"].map((g) => `<h3>${g}</h3><ul class="insignias">${MISIONES.filter((x) => x.g === g).map((x) => `<li class="insignia" data-insignia="${x.id}"${x.c ? ` style="--c:${x.c}"` : ""}><span class="gema" aria-hidden="true"></span><div><b>${esc(x.t)}</b><span>${esc(x.d)}</span><em data-avance></em></div></li>`).join("")}</ul>`).join("")}</section>
 ${filasHtml}
-<p class="pie"><a href="${BASE}/mi-coleccion/">Sumar un hallazgo que no está en la lista</a><a href="${BASE}/etiquetas/">Imprimir etiquetas con QR</a></p>`,
+<section class="respaldo" id="respaldo"><h2>Tu progreso, a salvo</h2><p>Lo que conseguís se guarda en este teléfono. Si lo cambiás o se borra, este código lo trae de vuelta: anotalo en un papel dentro de la caja o mandátelo por mensaje cada tanto.</p>
+<div class="panel"><p class="codigo" id="codigo" aria-live="polite">…</p><div class="acciones"><button type="button" id="copiar-codigo">Copiar código</button></div>
+<label for="restaurar">¿Teléfono nuevo? Escribí acá tu código</label><input id="restaurar" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="LT-XXXX-XXXX-XXXX-XX"><div class="acciones"><button type="button" class="sec" id="restaurar-ya">Recuperar mi progreso</button></div><p class="nota" id="respaldo-msj">El código guarda piezas y experimentos. Las fotos que saques quedan solo en el teléfono.</p></div></section>
+<p class="pie"><a href="${BASE}/etiquetas/">Imprimir etiquetas con QR</a></p>`,
+  })
+);
+
+// ---------- Lista de caza: lo que falta, pensado para llevar a la tienda ----------
+const caza = minerales
+  .filter((m) => m.estado === "falta")
+  .map(
+    (m) => `<li class="presa" data-slug="${m.slug}" data-presa style="--a:${m.color.a}">
+<div class="presa-cab"><span class="presa-n">${dos(m.n)}</span><div><h2><a href="${BASE}/m/${m.slug}/">${esc(m.nombre)}</a></h2><p class="en">En inglés: <strong>${esc(m.en)}</strong></p></div></div>
+<p>${esc(m.buscar)}</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: ${esc(m.usd)} dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="${m.slug}">Ya la conseguí</button></div>
+</li>`
+  )
+  .join("\n");
+escribir(
+  "caza/index.html",
+  pagina({
+    titulo: `Lista de caza | ${col.marca}`,
+    desc: "Las piezas que faltan, con su nombre en inglés y cómo reconocerlas.",
+    cuerpo: `<section class="portada"><h1>Lista de caza</h1><p>Las piezas que todavía no tenés, listas para llevar a una tienda de minerales o a un museo. Funciona sin conexión una vez que abriste el sitio.</p></section>
+<div class="panel caza-tips"><p><strong>Para pedir en la tienda:</strong> «Do you have a small piece of…?» y el nombre en inglés. Tiene que entrar en una celda: una pulgada como mucho.</p><p><strong>Antes de pagar:</strong> preguntá de dónde viene («Where is it from?») y anotalo. Un buen coleccionista siempre sabe el origen de sus piezas.</p><p class="nota">Los precios son una guía aproximada para piezas chicas; cambian según la tienda y la calidad.</p></div>
+<p class="caza-cuenta" aria-live="polite"><strong id="caza-n"></strong></p>
+<ol class="presas">${caza}</ol>
+<p class="caza-fin" hidden>No queda nada por cazar: la caja está completa.</p>`,
+  })
+);
+
+// ---------- Duelo: ¿cuál gana? ----------
+const duelo = minerales.map((m) => ({ s: m.slug, n: m.nombre, d: m.dureza, v: m.valor.nivel, a: m.abundancia.nivel }));
+escribir(
+  "duelo/index.html",
+  pagina({
+    titulo: `Duelo | ${col.marca}`,
+    desc: "Dos cartas, una pregunta: ¿cuál gana?",
+    cuerpo: `<section class="portada"><h1>Duelo</h1><p>Dos cartas y una pregunta. Diez rondas. Para ganar hay que conocer la colección: la respuesta está en los números de cada carta.</p></section>
+<section class="duelo" id="duelo">
+<p class="duelo-marcador"><span id="duelo-ronda">Ronda 1 de 10</span><span id="duelo-puntos">0 aciertos</span><span id="duelo-record"></span></p>
+<h2 id="duelo-pregunta" aria-live="polite"></h2>
+<div class="duelo-mesa"><button type="button" class="duelo-carta" id="duelo-a"></button><span class="duelo-vs" aria-hidden="true">vs</span><button type="button" class="duelo-carta" id="duelo-b"></button></div>
+<p class="duelo-veredicto" id="duelo-veredicto" aria-live="polite"></p>
+<div class="acciones"><button type="button" id="duelo-sig" hidden>Siguiente ronda</button></div>
+</section>
+<div hidden id="duelo-cartas">${minerales.map((m) => `<div data-carta="${m.slug}" class="mini r${rareza(m)[1]}" style="${estilo(m)}"><div class="arte">${artFor(m.slug, "d", m.color.a)}</div><strong>${esc(m.nombre)}</strong></div>`).join("")}</div>`,
+    scripts: `<script>window.DUELO = ${JSON.stringify(duelo)};</script><script src="${BASE}/duelo.js" defer></script>`,
   })
 );
 
@@ -372,4 +444,33 @@ cpSync(join(raiz, "vendor/qrcode.js"), join(dist, "vendor/qrcode.js"));
 cpSync(join(raiz, "public"), dist, { recursive: true });
 writeFileSync(join(dist, "mundo.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MUNDO.w} ${MUNDO.h}"><path d="${MUNDO.tierra}${Object.values(MUNDO.es).map((g) => g.d).join("")}" fill="#2c3f48" stroke="#0f171c" stroke-width=".7" stroke-linejoin="round"/></svg>`);
 writeFileSync(join(dist, "catalogo.json"), JSON.stringify(minerales.map((m) => ({ n: m.n, slug: m.slug, nombre: m.nombre, estado: m.estado }))));
+writeFileSync(join(dist, "manifest.webmanifest"), JSON.stringify({ name: col.titulo, short_name: "Litoteca", start_url: `${BASE}/`, scope: `${BASE}/`, display: "standalone", background_color: "#0f171c", theme_color: "#0f171c", lang: "es", icons: [{ src: `${BASE}/icono-180.png`, sizes: "180x180", type: "image/png" }, { src: `${BASE}/icono-512.png`, sizes: "512x512", type: "image/png", purpose: "any maskable" }] }));
+// Sin conexión: el service worker guarda todo el sitio la primera vez que se abre.
+const archivos = [];
+const andar = (dir) => readdirSync(dir).forEach((f) => { const p = join(dir, f); statSync(p).isDirectory() ? andar(p) : archivos.push(p); });
+andar(dist);
+const rutas = archivos
+  .map((p) => "/" + relative(dist, p).split("\\").join("/"))
+  .filter((r) => !r.startsWith("/q/") && !r.startsWith("/etiquetas/") && !r.startsWith("/mi-coleccion/") && r !== "/sw.js" && !r.endsWith("coleccion.js") && !r.endsWith("config.js") && !r.endsWith("qrcode.js"))
+  .map((r) => BASE + r.replace(/index\.html$/, ""));
+const huella = createHash("sha1");
+archivos.filter((p) => !p.endsWith("sw.js")).sort().forEach((p) => huella.update(readFileSync(p)));
+writeFileSync(
+  join(dist, "sw.js"),
+  `const CACHE = "litoteca-${huella.digest("hex").slice(0, 10)}";
+const RUTAS = ${JSON.stringify(rutas)};
+self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(RUTAS.map((r) => c.add(r)))).then(() => self.skipWaiting())); });
+self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("litoteca-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("fetch", (e) => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== "GET" || u.origin !== location.origin) return;
+  const limpia = u.origin + u.pathname;
+  // Primero la red (así llegan las novedades); si no hay señal, lo guardado.
+  e.respondWith(
+    fetch(e.request).then((r) => { if (r.ok) { const copia = r.clone(); caches.open(CACHE).then((c) => c.put(limpia, copia)); } return r; })
+      .catch(() => caches.match(limpia).then((r) => r || caches.match(limpia.replace(/\\/?$/, "/")) ).then((r) => r || Response.error()))
+  );
+});
+`
+);
 console.log(`Listo: ${total} fichas en dist/`);

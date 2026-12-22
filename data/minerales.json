@@ -72,7 +72,8 @@
   "experimento": "Buscá un azulejo viejo y usá el lado sin esmalte. Raspá suave una esquina del cubo y mirá el color de la raya. Anotá el resultado: es la prueba que usan los geólogos en el campo.",
   "fila": 1,
   "celdas": 1,
-  "estado": "tengo"
+  "estado": "tengo",
+  "en": "cubic pyrite"
  },
  {
   "n": 2,
@@ -144,7 +145,9 @@
   "fila": 1,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "Buscá piezas rojizas y pesadas que se doblan en vez de quebrarse. En Estados Unidos es un clásico de Michigan: en cualquier tienda de minerales lo piden como native copper."
+  "buscar": "Buscá piezas rojizas y pesadas que se doblan en vez de quebrarse. En Estados Unidos es un clásico de Michigan: en cualquier tienda de minerales lo piden como native copper.",
+  "en": "native copper",
+  "usd": "5 a 15"
  },
  {
   "n": 3,
@@ -215,7 +218,9 @@
   "fila": 1,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "Es fácil de encontrar rolada en cualquier tienda. Llevá un azulejo chico o pedí permiso para hacer la prueba de la raya roja: si la raya es negra, es otra cosa."
+  "buscar": "Es fácil de encontrar rolada en cualquier tienda. Llevá un azulejo chico o pedí permiso para hacer la prueba de la raya roja: si la raya es negra, es otra cosa.",
+  "en": "hematite",
+  "usd": "3 a 8"
  },
  {
   "n": 4,
@@ -286,7 +291,9 @@
   "fila": 1,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "Llevá un imán chico en el bolsillo: es la prueba definitiva. También podés pasar un imán envuelto en una bolsita por arena oscura de playa o de río y ver qué queda pegado."
+  "buscar": "Llevá un imán chico en el bolsillo: es la prueba definitiva. También podés pasar un imán envuelto en una bolsita por arena oscura de playa o de río y ver qué queda pegado.",
+  "en": "magnetite (lodestone si está imantada)",
+  "usd": "3 a 8"
  },
  {
   "n": 5,
@@ -361,7 +368,9 @@
   "fila": 1,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "Pedí rubí o zafiro en bruto: es opaco y barato. En Franklin, Carolina del Norte, y en Montana hay minas turísticas donde lavás grava y te quedás con lo que encontrás."
+  "buscar": "Pedí rubí o zafiro en bruto: es opaco y barato. En Franklin, Carolina del Norte, y en Montana hay minas turísticas donde lavás grava y te quedás con lo que encontrás.",
+  "en": "corundum (rough ruby o rough sapphire)",
+  "usd": "5 a 20"
  },
  {
   "n": 6,
@@ -437,7 +446,9 @@
   "fila": 1,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "Compralo solo en tiendas de museos o vendedores serios, y pedí el nombre de la caída. En el Cráter del Meteoro, en Arizona, venden fragmentos de Canyon Diablo. Desconfiá de los baratos: las pruebas son imán, mucho peso y ninguna burbuja."
+  "buscar": "Compralo solo en tiendas de museos o vendedores serios, y pedí el nombre de la caída. En el Cráter del Meteoro, en Arizona, venden fragmentos de Canyon Diablo. Desconfiá de los baratos: las pruebas son imán, mucho peso y ninguna burbuja.",
+  "en": "iron meteorite (por ejemplo, Campo del Cielo)",
+  "usd": "10 a 30"
  },
  {
   "n": 7,
@@ -521,7 +532,8 @@
   "experimento": "Si conseguís una linterna de luz ultravioleta, apagá la luz e iluminala. Muchas fluoritas brillan azul violáceo. Si la tuya no brilla, también es un dato: no todas lo hacen.",
   "fila": 2,
   "celdas": 2,
-  "estado": "tengo"
+  "estado": "tengo",
+  "en": "fluorite octahedron"
  },
  {
   "n": 8,
@@ -596,7 +608,9 @@
   "fila": 2,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "Para el truco de ver doble pedí calcita óptica o Iceland spar. Para reconocerla en el campo: se raya con una moneda y burbujea con vinagre."
+  "buscar": "Para el truco de ver doble pedí calcita óptica o Iceland spar. Para reconocerla en el campo: se raya con una moneda y burbujea con vinagre.",
+  "en": "calcite (Iceland spar la transparente)",
+  "usd": "3 a 8"
  },
  {
   "n": 9,
@@ -671,7 +685,9 @@
   "fila": 2,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "Elegí una pulida. La verdadera tiene bandas irregulares, es fría al tacto y pesa; las imitaciones de plástico tienen rayas demasiado parejas y son livianas."
+  "buscar": "Elegí una pulida. La verdadera tiene bandas irregulares, es fría al tacto y pesa; las imitaciones de plástico tienen rayas demasiado parejas y son livianas.",
+  "en": "malachite",
+  "usd": "5 a 15"
  },
  {
   "n": 10,
@@ -746,7 +762,9 @@
   "fila": 2,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "El azul neón de Madagascar es el más vistoso y fácil de encontrar rolado. Ojo: se parece mucho a la fluorita y al aguamarina; la prueba de dureza lo delata."
+  "buscar": "El azul neón de Madagascar es el más vistoso y fácil de encontrar rolado. Ojo: se parece mucho a la fluorita y al aguamarina; la prueba de dureza lo delata.",
+  "en": "apatite",
+  "usd": "5 a 12"
  },
  {
   "n": 11,
@@ -817,7 +835,9 @@
   "fila": 2,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "Esta es la única que conviene buscar en Argentina: se consigue en ferias de artesanos y tiendas de minerales de todo el país. Una misión para la vuelta."
+  "buscar": "Esta es la única que conviene buscar en Argentina: se consigue en ferias de artesanos y tiendas de minerales de todo el país. Una misión para la vuelta.",
+  "en": "rhodochrosite",
+  "usd": "8 a 25"
  },
  {
   "n": 12,
@@ -894,7 +914,8 @@
   "experimento": "Mirala con lupa o con el zoom del celular. Vas a ver los granos de arena individuales atrapados dentro de cada pétalo.",
   "fila": 3,
   "celdas": 1,
-  "estado": "tengo"
+  "estado": "tengo",
+  "en": "desert rose"
  },
  {
   "n": 13,
@@ -981,7 +1002,8 @@
   "experimento": "Apoyá la piedra sobre un texto impreso, con las fibras en vertical. Si las letras parecen subir y quedar dibujadas en la cara de arriba, nítidas, es ulexita: una piedra televisión auténtica. Si solo ves un brillo borroso, es yeso fibroso.",
   "fila": 3,
   "celdas": 3,
-  "estado": "tengo"
+  "estado": "tengo",
+  "en": "satin spar selenite o ulexite («TV rock»)"
  },
  {
   "n": 14,
@@ -1056,7 +1078,9 @@
   "fila": 3,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "Se vende casi siempre como trozo de geoda de Madagascar. Elegí uno con cristales enteros y color parejo, y pedí que te lo envuelvan bien."
+  "buscar": "Se vende casi siempre como trozo de geoda de Madagascar. Elegí uno con cristales enteros y color parejo, y pedí que te lo envuelvan bien.",
+  "en": "celestite",
+  "usd": "8 a 20"
  },
  {
   "n": 15,
@@ -1131,7 +1155,9 @@
   "fila": 3,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "En tiendas de minerales aparece como «barite». Buscá un trozo con caras planas y brillo. Si no estás seguro de que sea baritina, sopesala: tiene que sorprenderte."
+  "buscar": "En tiendas de minerales aparece como «barite». Buscá un trozo con caras planas y brillo. Si no estás seguro de que sea baritina, sopesala: tiene que sorprenderte.",
+  "en": "barite",
+  "usd": "5 a 15"
  },
  {
   "n": 16,
@@ -1194,7 +1220,8 @@
   "experimento": "Ponelo sobre un papel con letras bien chicas y miralo con lupa: contá las caras de cada punta. Después probá si raya un frasco de vidrio viejo (con permiso).",
   "fila": 4,
   "celdas": 2,
-  "estado": "tengo"
+  "estado": "tengo",
+  "en": "Herkimer diamond"
  },
  {
   "n": 17,
@@ -1272,7 +1299,8 @@
   "experimento": "Ponela bajo una sola luz fuerte y girala despacio. Marcá con el dedo dónde está la franja y fijate que siempre cruza las bandas en ángulo recto.",
   "fila": 4,
   "celdas": 1,
-  "estado": "tengo"
+  "estado": "tengo",
+  "en": "tiger's eye"
  },
  {
   "n": 18,
@@ -1350,7 +1378,8 @@
   "experimento": "Iluminala desde atrás con la linterna del celular en un cuarto oscuro. Las bandas más finas dejan pasar la luz y aparecen dibujos que a simple vista no se ven.",
   "fila": 4,
   "celdas": 1,
-  "estado": "tengo"
+  "estado": "tengo",
+  "en": "agate geode"
  },
  {
   "n": 19,
@@ -1425,7 +1454,9 @@
   "fila": 4,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "Está en todas las tiendas. Buscá una drusa chica con varias puntas enteras, o una punta suelta. Las de Uruguay son las más oscuras."
+  "buscar": "Está en todas las tiendas. Buscá una drusa chica con varias puntas enteras, o una punta suelta. Las de Uruguay son las más oscuras.",
+  "en": "amethyst",
+  "usd": "4 a 12"
  },
  {
   "n": 20,
@@ -1500,7 +1531,9 @@
   "fila": 4,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "Es de lo más fácil de conseguir: «rose quartz». Elegí un trozo en bruto de rosa parejo y sin teñir; si el color se junta en las grietas, está teñido."
+  "buscar": "Es de lo más fácil de conseguir: «rose quartz». Elegí un trozo en bruto de rosa parejo y sin teñir; si el color se junta en las grietas, está teñido.",
+  "en": "rose quartz",
+  "usd": "2 a 6"
  },
  {
   "n": 21,
@@ -1578,7 +1611,8 @@
   "experimento": "Con una sola luz, girala muy despacio hasta que se encienda. Sacale una foto en ese ángulo y otra apenas corrida: parecen dos piedras distintas.",
   "fila": 5,
   "celdas": 1,
-  "estado": "tengo"
+  "estado": "tengo",
+  "en": "labradorite"
  },
  {
   "n": 22,
@@ -1666,7 +1700,8 @@
   "experimento": "Con la uña o la punta de un cuchillo sin filo, separá una lámina del borde. Mirá a través de ella y después doblala apenas: vuelve sola a su forma.",
   "fila": 5,
   "celdas": 1,
-  "estado": "tengo"
+  "estado": "tengo",
+  "en": "mica (muscovite)"
  },
  {
   "n": 23,
@@ -1741,7 +1776,9 @@
   "fila": 5,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "Pedí talco en bruto o piedra jabón, soapstone en inglés. La prueba es la uña: si no lo raya, no es talco."
+  "buscar": "Pedí talco en bruto o piedra jabón, soapstone en inglés. La prueba es la uña: si no lo raya, no es talco.",
+  "en": "talc o soapstone",
+  "usd": "3 a 8"
  },
  {
   "n": 24,
@@ -1816,7 +1853,9 @@
   "fila": 5,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "Pedí topacio natural en bruto, no azul tratado. En Topaz Mountain, Utah, se pueden buscar cristales color jerez directamente en la roca."
+  "buscar": "Pedí topacio natural en bruto, no azul tratado. En Topaz Mountain, Utah, se pueden buscar cristales color jerez directamente en la roca.",
+  "en": "rough topaz",
+  "usd": "5 a 20"
  },
  {
   "n": 25,
@@ -1891,7 +1930,9 @@
   "fila": 5,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "Pedí «almandine garnet», mejor todavía si viene en su roca («garnet in schist»). Contale las caras: los buenos muestran rombos bien marcados."
+  "buscar": "Pedí «almandine garnet», mejor todavía si viene en su roca («garnet in schist»). Contale las caras: los buenos muestran rombos bien marcados.",
+  "en": "almandine garnet",
+  "usd": "3 a 10"
  },
  {
   "n": 26,
@@ -1966,7 +2007,9 @@
   "fila": 5,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "Pedí «black tourmaline» o «schorl». Elegí un prisma con las estrías bien visibles y al menos una punta entera; evitá los trozos rodados y pulidos, que pierden la forma."
+  "buscar": "Pedí «black tourmaline» o «schorl». Elegí un prisma con las estrías bien visibles y al menos una punta entera; evitá los trozos rodados y pulidos, que pierden la forma.",
+  "en": "black tourmaline (schorl)",
+  "usd": "3 a 10"
  },
  {
   "n": 27,
@@ -2033,7 +2076,8 @@
   "experimento": "Buscá con lupa una superficie de fractura y mirá las ondas curvas. Compará con el borde roto de un vidrio grueso (sin tocarlo): son el mismo dibujo.",
   "fila": 6,
   "celdas": 1,
-  "estado": "tengo"
+  "estado": "tengo",
+  "en": "snowflake obsidian"
  },
  {
   "n": 28,
@@ -2107,7 +2151,8 @@
   "experimento": "Con lupa, buscá los puntos dorados y comparalos con tu cubo de pirita: mismo mineral, otro tamaño. Contá cuántos encontrás en la cara pulida.",
   "fila": 6,
   "celdas": 1,
-  "estado": "tengo"
+  "estado": "tengo",
+  "en": "lapis lazuli"
  },
  {
   "n": 29,
@@ -2169,7 +2214,8 @@
   "experimento": "Con lupa, buscá un caracol cortado a lo largo y contá cuántas vueltas tiene la espiral. Buscá otro cortado de punta: se ve como un círculo con otro adentro.",
   "fila": 6,
   "celdas": 1,
-  "estado": "tengo"
+  "estado": "tengo",
+  "en": "turritella agate"
  },
  {
   "n": 30,
@@ -2244,7 +2290,9 @@
   "fila": 6,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "«Pumice». La encontrás en tiendas de minerales, en museos de volcanes y hasta en farmacias. Probala en agua antes de etiquetarla: si no flota, es escoria y no pómez."
+  "buscar": "«Pumice». La encontrás en tiendas de minerales, en museos de volcanes y hasta en farmacias. Probala en agua antes de etiquetarla: si no flota, es escoria y no pómez.",
+  "en": "pumice",
+  "usd": "1 a 5"
  },
  {
   "n": 31,
@@ -2319,7 +2367,9 @@
   "fila": 6,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "«Petrified wood». Comprala en una tienda de minerales o de museo, que la obtienen de campos privados. Nunca la levantes de un parque nacional: es ilegal y le quita el bosque a los que vienen después."
+  "buscar": "«Petrified wood». Comprala en una tienda de minerales o de museo, que la obtienen de campos privados. Nunca la levantes de un parque nacional: es ilegal y le quita el bosque a los que vienen después.",
+  "en": "petrified wood",
+  "usd": "3 a 12"
  },
  {
   "n": 32,
@@ -2394,6 +2444,8 @@
   "fila": 6,
   "celdas": 1,
   "estado": "falta",
-  "buscar": "«Granite». Podés juntarlo vos mismo en un corte de ruta o en una playa de río, fuera de parques protegidos. Elegí uno donde se vean bien los tres colores de grano."
+  "buscar": "«Granite». Podés juntarlo vos mismo en un corte de ruta o en una playa de río, fuera de parques protegidos. Elegí uno donde se vean bien los tres colores de grano.",
+  "en": "granite",
+  "usd": "0 a 5"
  }
 ]

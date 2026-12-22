@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de caza | Litoteca de Thiago</title>
+<meta name="description" content="Las piezas que faltan, con su nombre en inglés y cómo reconocerlas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 2 30 16 16 30 2 16z%27 fill=%27%231d6f73%27/%3E%3Cpath d=%27M16 2 20 17 2 16z%27 fill=%27%23fff%27 opacity=%27.35%27/%3E%3C/svg%3E">
+<link rel="manifest" href="/litoteca/manifest.webmanifest">
+<meta name="theme-color" content="#0f171c">
+<link rel="apple-touch-icon" href="/litoteca/icono-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root {
+  --papel: #eef1ee;
+  --tinta: #1c2a2e;
+  --tinta2: #55656a;
+  --linea: #c8d1cf;
+  --ui: #1d6f73;
+  --alerta: #a8431b;
+  --blanco: #fbfcfb;
+  --display: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", sans-serif;
+  --texto: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta);
+  font-family: var(--texto); font-size: 17px; line-height: 1.55;
+}
+a { color: var(--ui); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--ui); outline-offset: 2px; }
+img, svg { max-width: 100%; display: block; }
+
+.barra {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  max-width: 1040px; margin: 0 auto; padding: 18px 20px 10px;
+}
+.barra a { text-decoration: none; font-weight: 600; }
+.barra .marca { font-family: var(--display); font-weight: 800; font-size: 1.25rem; color: var(--tinta); letter-spacing: -0.01em; }
+
+main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 64px; }
+
+/* ---------- La carta ---------- */
+.carta {
+  --a: #ccc; --b: #eee; --ink: #111;
+  position: relative; width: 100%; max-width: 380px; aspect-ratio: 5 / 7;
+  background: var(--a); color: var(--ink);
+  border-radius: 20px; padding: 16px 16px 14px 44px;
+  display: grid; grid-template-rows: auto 1fr auto auto; gap: 10px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.5) inset, 0 18px 30px -18px rgba(28,42,46,.55), 0 2px 0 rgba(28,42,46,.25);
+  overflow: hidden;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out;
+}
+.carta.viva { transition: none; }
+.carta::after { /* un único brillo al cargar */
+  content: ""; position: absolute; inset: -40% -60%;
+  background: linear-gradient(105deg, transparent 45%, rgba(255,255,255,.45) 50%, transparent 55%);
+  transform: translateX(-60%); animation: brillo 1.4s .25s ease-out 1 both; pointer-events: none;
+}
+@keyframes brillo { to { transform: translateX(60%); } }
+@media (prefers-reduced-motion: reduce) { .carta::after { animation: none; opacity: 0; } }
+
+/* Columna de dureza: escala de Mohs de 1 (abajo) a 10 (arriba) */
+.mohs {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 30px;
+  display: flex; flex-direction: column-reverse; padding: 12px 0 12px 8px; gap: 3px; margin: 0; list-style: none;
+}
+.mohs li { flex: 1; border-radius: 3px; border: 1.5px solid var(--ink); color: var(--ink); opacity: .3; font-size: 9px; font-weight: 800; line-height: 1; display: grid; place-items: center; }
+.mohs li.on { background: var(--ink); color: var(--a); opacity: .92; }
+.mohs li.medio { background: linear-gradient(to top, var(--ink) 50%, transparent 50%); opacity: .9; color: transparent; }
+
+.carta header { min-width: 0; }
+.carta .num { margin: 0; font-size: .78rem; font-weight: 600; opacity: .75; }
+.carta h1, .carta h2 {
+  margin: 2px 0 0; font-family: var(--display); font-weight: 800; letter-spacing: -0.02em;
+  font-size: clamp(1.55rem, 7.2vw, 2rem); line-height: 1.02; text-wrap: balance;
+}
+.carta .apodo { margin: 4px 0 0; font-size: .9rem; line-height: 1.25; opacity: .85; }
+.carta .arte {
+  position: relative; background: #0e131b; border-radius: 12px; border: 2px solid var(--ink);
+  display: grid; place-items: center; min-height: 0; overflow: hidden;
+}
+.carta .arte svg { width: 100%; height: 100%; }
+.carta .linea { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0; font-size: .86rem; }
+.carta .tipo { font-weight: 700; }
+.carta .formula { font-variant-numeric: tabular-nums; text-align: right; }
+.stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 6px 10px; margin: 0; padding-top: 9px; border-top: 2px solid var(--ink); }
+.stats div { min-width: 0; }
+.stats dt { font-size: .7rem; font-weight: 600; opacity: .75; }
+.stats dd { margin: 0; font-weight: 800; font-size: .98rem; white-space: nowrap; }
+.pips i { font-style: normal; opacity: .25; }
+.pips i.on { opacity: 1; }
+.rombos { display: inline-flex; gap: 4px; align-items: center; height: 1.4em; }
+.rombos i { width: 9px; height: 9px; transform: rotate(45deg); border: 1.5px solid currentColor; opacity: .3; }
+.rombos i.on { background: currentColor; opacity: 1; }
+
+/* ---------- Página de ficha ---------- */
+.ficha { display: grid; gap: 28px; }
+.ficha .carta { margin: 0 auto; }
+@media (min-width: 880px) {
+  .ficha { grid-template-columns: 380px 1fr; gap: 48px; align-items: start; }
+  .ficha .carta { position: sticky; top: 20px; }
+}
+.texto { max-width: 62ch; }
+.texto .bajada { font-size: 1.18rem; line-height: 1.45; margin: 0 0 8px; }
+.texto .pieza { color: var(--tinta2); margin: 0 0 6px; }
+.texto h2 { font-family: var(--display); font-weight: 700; font-size: 1.3rem; letter-spacing: -0.01em; margin: 30px 0 6px; }
+.texto p { margin: 0 0 10px; }
+.texto ul { margin: 0; padding-left: 1.1em; }
+.texto li { margin-bottom: 6px; }
+.nota { color: var(--tinta2); font-size: .9rem; }
+.escala { font-weight: 800; letter-spacing: .04em; margin-right: 8px; }
+
+.texto .paises { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.paises li { margin: 0; }
+.paises .fila { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; }
+.paises .barra-p { height: 10px; border-radius: 5px; background: var(--linea); overflow: hidden; margin-top: 3px; }
+.paises .barra-p span { display: block; height: 100%; background: var(--ui); border-radius: 5px; }
+.paises small { color: var(--tinta2); font-size: .9rem; font-weight: 400; }
+
+.cuidado { border-left: 6px solid var(--ui); background: var(--blanco); padding: 12px 16px; border-radius: 0 10px 10px 0; }
+.cuidado.cuidado-si { border-color: var(--alerta); }
+.cuidado strong { display: block; }
+.probar { background: var(--tinta); color: var(--papel); padding: 16px 18px; border-radius: 12px; margin-top: 30px; }
+.probar h2 { margin-top: 0; color: inherit; }
+.probar p { margin: 0; }
+
+.vecinos { display: flex; justify-content: space-between; gap: 16px; margin-top: 36px; padding-top: 16px; border-top: 2px solid var(--linea); }
+.vecinos a { text-decoration: none; font-weight: 600; }
+
+/* ---------- Índice ---------- */
+.portada h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 9vw, 4rem); line-height: .98; letter-spacing: -0.03em; margin: 18px 0 10px; text-wrap: balance; }
+.portada p { max-width: 56ch; margin: 0 0 26px; font-size: 1.1rem; }
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.mini {
+  display: grid; gap: 6px; text-decoration: none; color: var(--ink); background: var(--a);
+  border-radius: 14px; padding: 10px; box-shadow: 0 2px 0 rgba(28,42,46,.25);
+}
+.mini .arte { position: relative; background: #0e131b; border: 2px solid var(--ink); border-radius: 9px; aspect-ratio: 3 / 2; overflow: hidden; }
+.mini .num { font-size: .72rem; font-weight: 600; opacity: .75; }
+.mini strong { font-family: var(--display); font-weight: 800; font-size: 1.05rem; line-height: 1.05; }
+.mini .pips { font-weight: 800; font-size: .85rem; }
+.pie { margin-top: 40px; color: var(--tinta2); font-size: .92rem; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+
+/* ---------- Formularios y Mi colección ---------- */
+.panel { background: var(--blanco); border: 2px solid var(--tinta); border-radius: 14px; padding: 18px; max-width: 520px; }
+.panel h2 { font-family: var(--display); margin: 0 0 8px; font-size: 1.3rem; }
+label { display: block; font-weight: 600; margin: 12px 0 4px; }
+input[type=text], input[type=email], input[type=password], input[type=url], textarea {
+  width: 100%; font: inherit; padding: 10px 12px; border: 2px solid var(--tinta); border-radius: 9px; background: #fff; color: var(--tinta);
+}
+button, .boton {
+  font: inherit; font-weight: 700; cursor: pointer; border: 2px solid var(--tinta); border-radius: 999px;
+  padding: 10px 18px; background: var(--tinta); color: var(--papel); text-decoration: none; display: inline-block;
+}
+button.sec, .boton.sec { background: transparent; color: var(--tinta); }
+button[disabled] { opacity: .5; cursor: wait; }
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.aviso { background: #fff4e8; border: 2px solid var(--alerta); border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+.oculto { display: none !important; }
+.candidatos { display: grid; gap: 10px; margin: 12px 0; padding: 0; list-style: none; }
+.candidatos li { border: 2px solid var(--linea); border-radius: 10px; padding: 10px 12px; background: #fff; }
+.candidatos button { margin-top: 8px; padding: 6px 14px; }
+.mios { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; margin-top: 16px; }
+.mio { background: var(--blanco); border: 2px solid var(--tinta); border-radius: 12px; overflow: hidden; }
+.mio img { aspect-ratio: 1; object-fit: cover; width: 100%; background: var(--linea); }
+.mio div { padding: 8px 10px 10px; }
+.mio strong { display: block; font-family: var(--display); }
+.mio small { color: var(--tinta2); }
+.vista-previa { max-width: 260px; border-radius: 10px; border: 2px solid var(--tinta); margin-top: 12px; }
+
+/* ---------- Etiquetas para imprimir ---------- */
+.hoja { display: flex; flex-wrap: wrap; gap: 0; margin-top: 18px; }
+.etq {
+  --a: #ddd; --ink: #111; background: #fff; color: #111; border: .2mm dashed #888;
+  display: flex; align-items: center; gap: 2mm; padding: 2mm; overflow: hidden; font-family: var(--texto); line-height: 1.15;
+}
+.etq svg { flex: none; }
+.etq .t { min-width: 0; }
+.etq b { display: block; font-family: var(--display); font-weight: 800; overflow-wrap: anywhere; }
+.etq .franja { align-self: stretch; width: 2.5mm; background: var(--a); border-radius: .8mm; flex: none; }
+.etq-caja { width: 50mm; height: 30mm; }
+.etq-caja b { font-size: 9pt; } .etq-caja span { font-size: 7pt; display: block; }
+.etq-frasco { width: 42mm; height: 17mm; }
+.etq-frasco b { font-size: 8pt; } .etq-frasco span { font-size: 6.5pt; display: block; }
+.etq-petri { width: 32mm; height: 32mm; border-radius: 50%; flex-direction: column; justify-content: center; gap: .6mm; padding: 2mm; border: .2mm dashed #888; box-shadow: inset 0 0 0 1.2mm var(--a); }
+.etq-petri .t { text-align: center; max-width: 22mm; }
+.etq-petri b { font-size: 5pt; line-height: 1.05; }
+.etq-tapa { width: 95mm; height: 55mm; padding: 4mm; gap: 4mm; }
+.etq-tapa b { font-size: 17pt; line-height: 1; } .etq-tapa span { font-size: 9pt; display: block; margin-top: 2mm; }
+.grupo-etq h2 { font-family: var(--display); font-size: 1.2rem; margin: 28px 0 0; }
+@media print {
+  @page { size: A4; margin: 10mm; }
+  body { background: #fff; font-size: 10pt; }
+  .barra, .no-imprimir, .pie { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .grupo-etq { break-inside: avoid; }
+  .grupo-etq h2 { font-size: 9pt; margin: 4mm 0 1mm; }
+  .etq { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ---------- Rareza, brillo holográfico y piezas por conseguir ---------- */
+.sello {
+  position: absolute; top: 8px; right: 8px; padding: 3px 10px; border-radius: 999px;
+  background: rgba(14,19,27,.78); color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .01em;
+  border: 1.5px solid rgba(255,255,255,.55);
+}
+.r3 .sello { background: #1d4ed8; border-color: #bcd0ff; }
+.r4 .sello { background: linear-gradient(100deg, #f7c948, #f2994a 45%, #f7c948); color: #3a2203; border-color: #fff3c4; }
+.carta.r3::before, .carta.r4::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; mix-blend-mode: color-dodge; opacity: .5;
+  background: linear-gradient(115deg, transparent 18%, rgba(255,60,140,.5) 34%, rgba(60,210,255,.5) 50%, rgba(255,230,80,.5) 66%, transparent 82%);
+  background-size: 260% 260%; background-position: var(--mx, 50%) var(--my, 50%);
+  animation: foil 7s ease-in-out infinite alternate;
+}
+.carta.r4::before { opacity: .7; }
+.carta.viva::before { animation: none; }
+@keyframes foil { from { background-position: 0% 30%; } to { background-position: 100% 70%; } }
+.arte .destellos { transform-origin: center; animation: titilar 2.6s ease-in-out infinite alternate; }
+@keyframes titilar { from { opacity: .35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .carta { transform: none; }
+  .carta.r3::before, .carta.r4::before, .arte .destellos { animation: none; }
+}
+.incognita {
+  display: none; position: absolute; inset: 0; place-items: center; color: #fff; opacity: .9;
+  font-family: var(--display); font-weight: 800; font-size: 5rem; line-height: 1; text-shadow: 0 2px 0 rgba(0,0,0,.4);
+}
+.falta .pieza { filter: brightness(0); opacity: .6; }
+.falta .destellos { display: none; }
+.falta .incognita { display: grid; }
+.falta .arte { border-style: dashed; }
+.mini.falta { filter: saturate(.35); }
+.mini .incognita { font-size: 2.4rem; }
+.carta.festejo { animation: festejo .9s ease-out 1; }
+@keyframes festejo {
+  0% { transform: perspective(900px) scale(.92) rotateY(-18deg); filter: brightness(2.2); }
+  55% { transform: perspective(900px) scale(1.06) rotateY(6deg); filter: brightness(1.25); }
+  100% { transform: perspective(900px) scale(1) rotateY(0); filter: none; }
+}
+.mision { background: var(--blanco); border: 2px dashed var(--tinta); border-radius: 14px; padding: 14px 18px 16px; margin: 14px 0 6px; }
+.mision h2 { margin-top: 0; }
+.mision .si-tengo, .mision.lograda .si-falta { display: none; }
+.mision.lograda .si-tengo { display: revert; }
+.mision.lograda { border-style: solid; border-color: var(--ui); }
+.titulo-seccion { font-family: var(--display); margin-top: 34px; }
+
+/* ---------- Portada: progreso, escalera de Mohs y filas de la caja ---------- */
+.progreso { max-width: 420px; margin: 0 0 8px; }
+.progreso p { margin: 6px 0 0; font-size: 1rem; }
+.progreso strong { font-family: var(--display); font-size: 1.5rem; }
+.progreso-barra { height: 14px; border-radius: 7px; background: var(--linea); overflow: hidden; border: 2px solid var(--tinta); }
+.progreso-barra span { display: block; height: 100%; background: var(--ui); transition: width .5s; }
+.mohs-mision { margin: 30px 0 8px; }
+.mohs-mision h2, .fila-caja h2 { font-family: var(--display); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.01em; margin: 0 0 6px; }
+.mohs-mision p { max-width: 62ch; margin: 0 0 14px; }
+.escalera { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; align-items: end; max-width: 760px; }
+.escalera li { margin: 0; }
+.escalera a, .escalera li > span {
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; text-decoration: none;
+  background: var(--tinta); color: var(--papel); border-radius: 6px 6px 0 0; padding: 6px 2px; text-align: center; overflow: hidden;
+}
+.escalera b { font-family: var(--display); font-size: 1.15rem; line-height: 1; }
+.escalera a span, .escalera li > span span { font-size: .62rem; line-height: 1.1; overflow-wrap: anywhere; }
+.escalera li:nth-child(1) > * { height: 44px; } .escalera li:nth-child(2) > * { height: 54px; } .escalera li:nth-child(3) > * { height: 64px; }
+.escalera li:nth-child(4) > * { height: 74px; } .escalera li:nth-child(5) > * { height: 84px; } .escalera li:nth-child(6) > * { height: 94px; }
+.escalera li:nth-child(7) > * { height: 104px; } .escalera li:nth-child(8) > * { height: 114px; } .escalera li:nth-child(9) > * { height: 124px; }
+.escalera li:nth-child(10) > * { height: 134px; }
+.escalera li.falta a { background: transparent; color: var(--tinta); border: 2px dashed var(--tinta); border-bottom: 0; }
+.escalera li.imposible > span { background: transparent; color: var(--tinta2); border: 2px dotted var(--tinta2); border-bottom: 0; }
+.fila-caja { margin-top: 34px; }
+.fila-caja .grilla { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.mini .num em { font-style: normal; font-weight: 800; float: right; }
+
+/* ---------- Sticker de celda (40 × 24 mm) ---------- */
+.etq-celda { width: 40mm; height: 24mm; padding: 1.5mm; gap: 1.5mm; justify-content: space-between; border-left: 2mm solid var(--a); }
+.etq-celda .izq { display: flex; flex-direction: column; gap: 1mm; min-width: 0; flex: 1; }
+.etq-celda .fig { position: relative; width: 19mm; height: 12.6mm; border-radius: 1.2mm; overflow: hidden; background: #0e131b; }
+.etq-celda .fig svg { width: 100%; height: 100%; }
+.etq-celda .incognita { font-size: 9mm; }
+.etq-celda b { font-size: 6.2pt; line-height: 1.02; }
+.etq-celda .t span { font-size: 5pt; display: block; }
+.etq-celda.falta { border-style: dashed; border-left-style: solid; border-left-color: #999; }
+.etq-celda.falta .fig { filter: grayscale(1); }
+
+/* Escenario de la ilustración: resplandor del color de la pieza sobre fondo oscuro */
+.carta .arte, .mini .arte, .etq-celda .fig {
+  background: radial-gradient(circle at 50% 52%, color-mix(in srgb, var(--a) 78%, #fff) 0%, color-mix(in srgb, var(--a) 55%, #0e131b) 38%, #0e131b 100%);
+}
+.arte svg, .fig svg { overflow: visible; }
+.falta .rayos { opacity: .5; }
+
+/* ---------- Fotos reales ---------- */
+.fotos { margin: 22px 0 8px; }
+.fotos h2 { margin-bottom: 2px; }
+.fotos .nota { margin-top: 0; }
+.tira { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; margin: 0 -2px; -webkit-overflow-scrolling: touch; }
+.tira figure { flex: 0 0 min(82%, 420px); margin: 0; scroll-snap-align: start; background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.tira img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0e131b; }
+.tira figcaption { padding: 10px 14px 12px; font-size: .95rem; line-height: 1.4; }
+.tira figcaption small { display: block; margin-top: 6px; color: var(--tinta2); font-size: .72rem; line-height: 1.35; }
+@media print { .fotos { display: none; } }
+.tira figure.mia { border: 2px solid var(--tinta); }
+.tira figure.mia figcaption strong { display: block; font-family: var(--display); }
+
+/* ---------- Mapa de la caja ---------- */
+.barra { flex-wrap: wrap; }
+.barra .marca { margin-right: auto; }
+.mapa { margin-top: 30px; }
+.mapa h2 { font-family: var(--display); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.01em; margin: 0 0 6px; }
+.mapa > p { max-width: 62ch; }
+.caja { background: #dfe6e4; border: 3px solid var(--tinta); border-radius: 14px; padding: 0 8px; max-width: 760px; }
+.caja .bisagra, .caja .traba { text-align: center; font-size: .72rem; color: var(--tinta2); padding: 3px 0; }
+.caja .bisagra { border-bottom: 3px double var(--tinta); margin: 0 -8px 8px; }
+.caja .traba { margin-top: 6px; }
+.caja .cols { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.caja .col h3 { font-family: var(--display); font-size: clamp(.58rem, 1.9vw, .85rem); margin: 0 0 4px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.caja .celdas { display: grid; grid-template-rows: repeat(6, clamp(44px, 11.5vw, 84px)); gap: 3px; }
+.caja .celda { position: relative; display: block; overflow: hidden; border-radius: 6px; background: var(--blanco); border: 2px solid var(--a); text-decoration: none; color: var(--tinta); }
+.caja .celda img { width: 100%; height: 100%; object-fit: cover; }
+.caja .celda .hueco { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 1.3rem; color: var(--a); }
+.caja .celda.falta { border-style: dashed; }
+.caja .celda .rot { position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 3px; background: rgba(251,252,251,.9); font-size: clamp(.5rem, 1.55vw, .72rem); line-height: 1.15; }
+.caja .celda .rot b { font-family: var(--display); }
+.caja .celda .rot i { display: block; color: var(--tinta2); }
+.caja .celda.libre { --a: var(--tinta2); border-style: dotted; }
+
+/* =====================================================================
+   Tema «vitrina de noche»: fondo de basalto, cartas que brillan,
+   hojas claras para leer. Va al final para pisar lo anterior.
+   ===================================================================== */
+:root { --fondo: #0f171c; --fondo2: #18242b; --luz: #e9f0ee; --luz2: #9db0b3; --noche: #6fd9c8; --oro: #e7c65a; }
+body { background: var(--fondo); color: var(--luz); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(900px 520px at 85% -10%, rgba(111,217,200,.16), transparent 65%), radial-gradient(700px 480px at -10% 30%, rgba(231,198,90,.09), transparent 60%); }
+a { color: var(--noche); }
+a:focus-visible, button:focus-visible, input:focus-visible, .tira:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+.nota { color: var(--luz2); }
+.barra { align-items: center; padding-top: 14px; }
+.barra .marca { color: var(--luz); display: inline-flex; align-items: center; gap: 8px; }
+.barra a:not(.marca) { color: var(--luz); border: 1.5px solid rgba(233,240,238,.3); border-radius: 999px; padding: 5px 13px; font-size: .92rem; }
+.barra a:not(.marca):hover { border-color: var(--noche); color: var(--noche); }
+
+/* Portada */
+.heroe { display: grid; gap: 26px; align-items: center; padding: 10px 0 6px; }
+.portada h1 { font-size: clamp(2.5rem, 10vw, 4.6rem); margin-top: 12px; }
+.portada p { color: var(--luz); opacity: .9; }
+.rango { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; }
+.rango b { display: block; font-family: var(--display); font-weight: 800; font-size: 1.45rem; line-height: 1.1; color: var(--oro); }
+.rango span { font-size: .95rem; color: var(--luz2); }
+.progreso-barra { background: rgba(233,240,238,.12); border-color: rgba(233,240,238,.55); }
+.progreso-barra span { background: linear-gradient(90deg, var(--oro), #f4dc8c); }
+.abanico { --s: .5; position: relative; height: calc(532px * var(--s) + 50px); width: 100%; max-width: 420px; margin: 0 auto; }
+.abanico a { position: absolute; left: 50%; top: 26px; width: calc(380px * var(--s)); height: calc(532px * var(--s)); margin-left: calc(-190px * var(--s)); transform-origin: 50% 130%; transform: rotate(var(--g)); transition: transform .25s ease-out; text-decoration: none; }
+.abanico a:nth-child(1) { --g: -14deg; } .abanico a:nth-child(2) { --g: 0deg; z-index: 2; } .abanico a:nth-child(3) { --g: 14deg; }
+.abanico a:hover, .abanico a:focus-visible { transform: rotate(var(--g)) translateY(-16px); z-index: 3; }
+.abanico .carta { width: 380px; max-width: none; transform: scale(var(--s)); transform-origin: 0 0; box-shadow: 0 30px 50px -20px rgba(0,0,0,.8), 0 0 0 2px rgba(255,255,255,.12); }
+.abanico .carta h3 { margin: 2px 0 0; font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; font-size: 1.9rem; line-height: 1.02; }
+.abanico .carta::after { animation: none; opacity: 0; }
+@media (min-width: 860px) { .heroe { grid-template-columns: 1.15fr 1fr; } .abanico { --s: .62; } }
+@media (max-width: 430px) { .barra a:not(.marca) { font-size: .82rem; padding: 4px 10px; } .barra .marca { font-size: 1.08rem; } }
+@media (prefers-reduced-motion: reduce) { .abanico a { transition: none; } }
+
+/* Corte de estratos: las seis familias, una capa cada una */
+.estratos { display: grid; margin: 26px 0 6px; border-radius: 14px; overflow: hidden; max-width: 760px; }
+.estratos a { display: flex; justify-content: space-between; gap: 12px; padding: 9px 16px; background: var(--c); color: #10181c; text-decoration: none; font-weight: 800; font-family: var(--display); }
+.estratos a:nth-child(even) { padding-left: 22px; } .estratos a:nth-child(3n) { padding-top: 12px; }
+.estratos a span:last-child { font-family: var(--texto); font-weight: 600; font-variant-numeric: tabular-nums; }
+.estratos a:hover { filter: brightness(1.12); }
+.estratos a:last-child { color: #fff; }
+
+.mapa > p, .mohs-mision p { color: var(--luz); opacity: .9; }
+.caja { color: var(--tinta); box-shadow: 0 24px 40px -24px rgba(0,0,0,.7); border-color: #c9d6d3; }
+.escalera a, .escalera li > span { background: var(--oro); color: #1c2a2e; }
+.escalera li.falta a { color: var(--luz); border-color: var(--luz2); }
+.escalera li.imposible > span { color: var(--luz2); border-color: var(--luz2); }
+.fila-caja { margin-top: 40px; }
+.fila-caja h2 { display: flex; align-items: center; gap: 10px; }
+.fila-caja h2::before { content: ""; width: 14px; height: 14px; transform: rotate(45deg); background: var(--c); border-radius: 2px; flex: none; }
+.mini { box-shadow: 0 14px 22px -14px rgba(0,0,0,.8); transition: transform .18s ease-out; }
+.mini:hover, .mini:focus-visible { transform: translateY(-4px) rotate(-1deg); }
+.mini.falta { filter: saturate(.3) brightness(.8); }
+@media (prefers-reduced-motion: reduce) { .mini { transition: none; } .mini:hover { transform: none; } }
+.pie { color: var(--luz2); }
+
+/* Ficha: la carta sobre un resplandor de su color y el texto en una hoja */
+.ficha { position: relative; }
+.ficha::before { content: ""; position: absolute; left: -60px; top: -40px; width: 520px; height: 620px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--a) 55%, transparent), transparent); opacity: .55; }
+.ficha .carta { box-shadow: 0 34px 60px -26px rgba(0,0,0,.85), 0 0 0 2px rgba(255,255,255,.14); }
+.texto { background: var(--papel); color: var(--tinta); border-radius: 22px; padding: 22px 20px 26px; max-width: 68ch; }
+@media (min-width: 880px) { .texto { padding: 30px 34px 34px; } }
+.texto a { color: var(--ui); }
+.texto .nota { color: var(--tinta2); }
+.texto h2 { display: flex; align-items: baseline; gap: 9px; }
+.texto > h2::before { content: ""; width: 10px; height: 10px; transform: rotate(45deg) translateY(-1px); background: var(--a); outline: 1.5px solid var(--tinta); flex: none; }
+.texto .fotos { margin-top: 18px; }
+.texto .vecinos a { color: var(--ui); }
+
+/* Botones, paneles y formularios */
+button, .boton { background: var(--oro); color: #1c2a2e; border-color: var(--oro); }
+button.sec, .boton.sec { background: transparent; color: inherit; border-color: currentColor; }
+.panel, .aviso, .candidatos li, .mio { color: var(--tinta); }
+.panel a, .aviso a { color: var(--ui); }
+.etq-tapa i { display: block; font-style: normal; font-weight: 600; font-size: 10pt; margin-top: 1.5mm; }
+@media print { body { background: #fff; color: #111; } body::before { display: none; } }
+.estratos a span:last-child { white-space: nowrap; }
+
+/* ---------- Mapa del mundo ---------- */
+.mundo { margin: 10px 0 14px; }
+.mundo-lienzo { position: relative; background: #0f171c; border-radius: 16px; overflow: hidden; aspect-ratio: 2 / 1; }
+.mundo-lienzo img, .mundo-lienzo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mundo .pais { fill: var(--oro); opacity: .38; transition: opacity .2s; }
+.mundo .pais.activo { opacity: .8; }
+.mundo .punto { cursor: pointer; outline: none; }
+.mundo .toque { fill: transparent; }
+.mundo .nucleo { fill: var(--oro); stroke: #0f171c; stroke-width: 3; transform: scale(0); transition: transform .45s cubic-bezier(.3,1.6,.5,1); transition-delay: calc(var(--k) * 140ms); }
+.mundo .onda { fill: none; stroke: var(--oro); stroke-width: 3; opacity: 0; }
+.mundo.vivo .nucleo { transform: scale(1); }
+.mundo.vivo .onda { animation: onda 2.4s ease-out infinite; animation-delay: calc(var(--k) * 140ms + .5s); }
+.mundo .punto.activo .nucleo { fill: #fff; }
+.mundo .punto:focus-visible .nucleo { stroke: #fff; }
+@keyframes onda { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(3.2); opacity: 0; } }
+.mundo-info { margin-top: 8px; padding: 10px 14px; border-radius: 12px; background: var(--tinta); color: var(--papel); font-weight: 600; min-height: 3.2em; }
+.texto .paises li[data-i] { cursor: pointer; padding: 6px 10px; margin: 0 -10px; border-radius: 10px; }
+.texto .paises li.activo { background: rgba(231,198,90,.3); }
+@media (prefers-reduced-motion: reduce) { .mundo .nucleo { transition: none; transform: scale(1); } .mundo.vivo .onda { animation: none; } }
+@media print { .mundo { display: none; } }
+
+/* ---------- Galería de usos ---------- */
+.tira.usos figure { flex-basis: min(70%, 300px); }
+.tira.usos figure.sin-foto .rombo { aspect-ratio: 4 / 3; background: color-mix(in srgb, var(--a) 35%, var(--papel)); display: grid; place-items: center; }
+.tira.usos figure.sin-foto .rombo::after { content: ""; width: 34%; aspect-ratio: 1; transform: rotate(45deg); background: var(--a); outline: 2px solid var(--tinta); outline-offset: 6px; }
+@media print { .tira.usos { display: block; } .tira.usos img, .tira.usos .rombo, .tira.usos small { display: none; } }
+
+/* ---------- Navegación: pestañas arriba en escritorio, abajo en el teléfono ---------- */
+.pestanas { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 700px) {
+  .pestanas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; gap: 0; flex-wrap: nowrap; background: rgba(15,23,28,.94); backdrop-filter: blur(10px); border-top: 1px solid rgba(233,240,238,.18); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
+  .barra .pestanas a { flex: 1; text-align: center; border: 0; border-radius: 10px; padding: 10px 2px; font-size: .84rem; font-weight: 700; }
+  .barra .pestanas a:active { background: rgba(233,240,238,.12); }
+  body { padding-bottom: 64px; }
+}
+
+/* ---------- Dedicatoria ---------- */
+.dedicatoria { margin: 26px 0 0; max-width: 760px; padding: 18px 22px; border-left: 4px solid var(--oro); background: rgba(231,198,90,.08); border-radius: 0 14px 14px 0; }
+.dedicatoria p { margin: 0; font-size: 1.08rem; line-height: 1.5; }
+.dedicatoria .firma { margin-top: 10px; font-family: var(--display); font-weight: 800; color: var(--oro); }
+
+/* ---------- Misiones e insignias ---------- */
+.misiones { margin-top: 44px; }
+.misiones h2, .respaldo h2 { font-family: var(--display); font-weight: 800; font-size: 1.35rem; letter-spacing: -0.01em; margin: 0 0 6px; }
+.misiones > p, .respaldo > p { max-width: 62ch; opacity: .9; }
+.misiones h3 { font-family: var(--display); font-size: 1rem; margin: 20px 0 8px; color: var(--luz2); }
+.insignias { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.insignia { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1.5px dashed rgba(233,240,238,.28); color: var(--luz2); }
+.insignia .gema { flex: none; width: 26px; height: 26px; transform: rotate(45deg); border-radius: 4px; border: 2px solid currentColor; margin: 0 6px; }
+.insignia b { display: block; font-family: var(--display); font-size: 1.02rem; line-height: 1.15; }
+.insignia span { display: block; font-size: .86rem; line-height: 1.3; }
+.insignia em { display: block; font-style: normal; font-size: .8rem; font-weight: 700; margin-top: 3px; }
+.insignia.lograda { border-style: solid; border-color: var(--c, var(--oro)); background: color-mix(in srgb, var(--c, var(--oro)) 14%, transparent); color: var(--luz); }
+.insignia.lograda .gema { background: var(--c, var(--oro)); border-color: var(--c, var(--oro)); box-shadow: 0 0 18px color-mix(in srgb, var(--c, var(--oro)) 70%, transparent); }
+.insignia.lograda em { color: var(--c, var(--oro)); }
+
+/* ---------- Respaldo ---------- */
+.respaldo { margin-top: 44px; }
+.respaldo .panel { max-width: 520px; }
+.codigo { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: clamp(1.05rem, 4.6vw, 1.5rem); font-weight: 700; letter-spacing: .04em; margin: 0; word-break: break-all; }
+.respaldo label { display: block; margin-top: 18px; font-weight: 600; }
+
+/* ---------- Aviso de logro ---------- */
+#logro { position: fixed; left: 50%; bottom: 84px; z-index: 40; width: min(92vw, 420px); transform: translate(-50%, 30px); opacity: 0; pointer-events: none; background: var(--oro); color: #1c2a2e; border-radius: 16px; padding: 14px 18px; box-shadow: 0 20px 40px -12px rgba(0,0,0,.7); transition: transform .35s cubic-bezier(.3,1.5,.5,1), opacity .25s; }
+#logro.ver { transform: translate(-50%, 0); opacity: 1; }
+#logro strong { display: block; font-family: var(--display); font-size: 1.15rem; }
+#logro p { margin: 3px 0 0; font-size: .95rem; }
+@media (prefers-reduced-motion: reduce) { #logro { transition: opacity .2s; transform: translate(-50%, 0); } }
+
+/* ---------- Ficha: experimento, plegables, foto propia ---------- */
+.probar { margin-top: 18px; }
+.probar .hecho, .probar.hecho-si .no-hecho { display: none; }
+.probar.hecho-si .hecho { display: inline; font-weight: 700; color: var(--oro); }
+.probar.hecho-si { outline: 2px solid var(--oro); }
+.mas-titulo { margin-top: 30px; }
+.plegable { border-top: 1.5px solid var(--linea); }
+.plegable:last-of-type { border-bottom: 1.5px solid var(--linea); }
+.plegable summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 2px; }
+.plegable summary::-webkit-details-marker { display: none; }
+.plegable summary h2 { margin: 0; font-size: 1.08rem; }
+.plegable summary::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2.5px solid var(--tinta); border-bottom: 2.5px solid var(--tinta); transform: rotate(45deg); transition: transform .2s; margin-right: 6px; }
+.plegable[open] summary::after { transform: rotate(-135deg); }
+.plegable-cuerpo { padding: 0 2px 16px; }
+.plegable-cuerpo > :first-child { margin-top: 0; }
+.mi-foto { margin-top: 14px; }
+.mi-foto .boton { display: inline-block; cursor: pointer; }
+.mision .mi-foto.si-tengo { display: none; }
+.mision.lograda .mi-foto.si-tengo { display: block; }
+
+/* ---------- Lista de caza ---------- */
+.caza-tips { max-width: 760px; }
+.caza-tips p { margin: 0 0 8px; }
+.caza-cuenta { font-family: var(--display); font-size: 1.2rem; margin: 22px 0 10px; }
+.presas { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.presa { background: var(--papel); color: var(--tinta); border-radius: 16px; padding: 16px 18px 18px; border-top: 8px solid var(--a); }
+.presa[hidden] { display: none; }
+.presa-cab { display: flex; gap: 12px; align-items: flex-start; }
+.presa-n { flex: none; font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1; padding: 8px 9px; border-radius: 10px; background: var(--tinta); color: var(--papel); }
+.presa h2 { margin: 0; font-family: var(--display); font-size: 1.25rem; line-height: 1.1; }
+.presa h2 a { color: var(--tinta); }
+.presa .en { margin: 3px 0 0; font-size: .95rem; }
+.presa p { margin: 10px 0 0; }
+.presa .nota { color: var(--tinta2); }
+.presa button { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+
+/* ---------- Duelo ---------- */
+.duelo { max-width: 720px; }
+.duelo-marcador { display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 700; color: var(--luz2); margin: 0 0 6px; }
+.duelo-marcador #duelo-puntos { color: var(--oro); }
+.duelo h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 6vw, 2.2rem); line-height: 1.1; margin: 0 0 16px; min-height: 2.2em; }
+.duelo-mesa { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
+.duelo-mesa[hidden] { display: none; }
+.duelo-vs { font-family: var(--display); font-weight: 800; color: var(--luz2); }
+.duelo-carta { all: unset; cursor: pointer; display: block; border-radius: 14px; transition: transform .18s ease-out, opacity .2s; }
+.duelo-carta .mini { display: grid; }
+.duelo-carta:hover, .duelo-carta:focus-visible { transform: translateY(-5px); }
+.duelo-carta:focus-visible { outline: 3px solid var(--oro); outline-offset: 4px; }
+.duelo-carta.gana { transform: scale(1.04); box-shadow: 0 0 0 4px var(--oro), 0 0 40px rgba(231,198,90,.5); }
+.duelo-carta.pierde { opacity: .45; transform: scale(.95); }
+.duelo-carta .mini strong { font-size: clamp(.9rem, 3.6vw, 1.2rem); }
+.duelo-veredicto { min-height: 3.2em; font-size: 1.08rem; margin: 16px 0 0; }
+@media (prefers-reduced-motion: reduce) { .duelo-carta { transition: none; } }
+</style>
+</head>
+<body>
+<nav class="barra"><a class="marca" href="/litoteca/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 2 30 13 16 30 2 13z" fill="#6fd9c8"/><path d="M16 2 21 13 16 30 11 13z" fill="#fff" opacity=".45"/><path d="M2 13h28" stroke="#0f171c" stroke-width="1.2"/></svg>Litoteca de Thiago</a><span class="pestanas"><a href="/litoteca/#caja">La caja</a><a href="/litoteca/#misiones">Misiones</a><a href="/litoteca/caza/">Lista de caza</a><a href="/litoteca/duelo/">Duelo</a></span></nav>
+<main>
+<section class="portada"><h1>Lista de caza</h1><p>Las piezas que todavía no tenés, listas para llevar a una tienda de minerales o a un museo. Funciona sin conexión una vez que abriste el sitio.</p></section>
+<div class="panel caza-tips"><p><strong>Para pedir en la tienda:</strong> «Do you have a small piece of…?» y el nombre en inglés. Tiene que entrar en una celda: una pulgada como mucho.</p><p><strong>Antes de pagar:</strong> preguntá de dónde viene («Where is it from?») y anotalo. Un buen coleccionista siempre sabe el origen de sus piezas.</p><p class="nota">Los precios son una guía aproximada para piezas chicas; cambian según la tienda y la calidad.</p></div>
+<p class="caza-cuenta" aria-live="polite"><strong id="caza-n"></strong></p>
+<ol class="presas"><li class="presa" data-slug="cobre-nativo" data-presa style="--a:#c9743f">
+<div class="presa-cab"><span class="presa-n">02</span><div><h2><a href="/litoteca/m/cobre-nativo/">Cobre nativo</a></h2><p class="en">En inglés: <strong>native copper</strong></p></div></div>
+<p>Buscá piezas rojizas y pesadas que se doblan en vez de quebrarse. En Estados Unidos es un clásico de Michigan: en cualquier tienda de minerales lo piden como native copper.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 5 a 15 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="cobre-nativo">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="hematita" data-presa style="--a:#8c8f95">
+<div class="presa-cab"><span class="presa-n">03</span><div><h2><a href="/litoteca/m/hematita/">Hematita</a></h2><p class="en">En inglés: <strong>hematite</strong></p></div></div>
+<p>Es fácil de encontrar rolada en cualquier tienda. Llevá un azulejo chico o pedí permiso para hacer la prueba de la raya roja: si la raya es negra, es otra cosa.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 3 a 8 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="hematita">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="magnetita" data-presa style="--a:#4b4f57">
+<div class="presa-cab"><span class="presa-n">04</span><div><h2><a href="/litoteca/m/magnetita/">Magnetita</a></h2><p class="en">En inglés: <strong>magnetite (lodestone si está imantada)</strong></p></div></div>
+<p>Llevá un imán chico en el bolsillo: es la prueba definitiva. También podés pasar un imán envuelto en una bolsita por arena oscura de playa o de río y ver qué queda pegado.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 3 a 8 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="magnetita">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="corindon" data-presa style="--a:#c23b5c">
+<div class="presa-cab"><span class="presa-n">05</span><div><h2><a href="/litoteca/m/corindon/">Corindón</a></h2><p class="en">En inglés: <strong>corundum (rough ruby o rough sapphire)</strong></p></div></div>
+<p>Pedí rubí o zafiro en bruto: es opaco y barato. En Franklin, Carolina del Norte, y en Montana hay minas turísticas donde lavás grava y te quedás con lo que encontrás.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 5 a 20 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="corindon">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="meteorito-de-hierro" data-presa style="--a:#2c3447">
+<div class="presa-cab"><span class="presa-n">06</span><div><h2><a href="/litoteca/m/meteorito-de-hierro/">Meteorito de hierro</a></h2><p class="en">En inglés: <strong>iron meteorite (por ejemplo, Campo del Cielo)</strong></p></div></div>
+<p>Compralo solo en tiendas de museos o vendedores serios, y pedí el nombre de la caída. En el Cráter del Meteoro, en Arizona, venden fragmentos de Canyon Diablo. Desconfiá de los baratos: las pruebas son imán, mucho peso y ninguna burbuja.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 10 a 30 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="meteorito-de-hierro">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="calcita" data-presa style="--a:#f0b765">
+<div class="presa-cab"><span class="presa-n">08</span><div><h2><a href="/litoteca/m/calcita/">Calcita</a></h2><p class="en">En inglés: <strong>calcite (Iceland spar la transparente)</strong></p></div></div>
+<p>Para el truco de ver doble pedí calcita óptica o Iceland spar. Para reconocerla en el campo: se raya con una moneda y burbujea con vinagre.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 3 a 8 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="calcita">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="malaquita" data-presa style="--a:#2f9b72">
+<div class="presa-cab"><span class="presa-n">09</span><div><h2><a href="/litoteca/m/malaquita/">Malaquita</a></h2><p class="en">En inglés: <strong>malachite</strong></p></div></div>
+<p>Elegí una pulida. La verdadera tiene bandas irregulares, es fría al tacto y pesa; las imitaciones de plástico tienen rayas demasiado parejas y son livianas.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 5 a 15 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="malaquita">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="apatito" data-presa style="--a:#35b6c9">
+<div class="presa-cab"><span class="presa-n">10</span><div><h2><a href="/litoteca/m/apatito/">Apatito</a></h2><p class="en">En inglés: <strong>apatite</strong></p></div></div>
+<p>El azul neón de Madagascar es el más vistoso y fácil de encontrar rolado. Ojo: se parece mucho a la fluorita y al aguamarina; la prueba de dureza lo delata.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 5 a 12 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="apatito">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="rodocrosita" data-presa style="--a:#e88aa0">
+<div class="presa-cab"><span class="presa-n">11</span><div><h2><a href="/litoteca/m/rodocrosita/">Rodocrosita</a></h2><p class="en">En inglés: <strong>rhodochrosite</strong></p></div></div>
+<p>Esta es la única que conviene buscar en Argentina: se consigue en ferias de artesanos y tiendas de minerales de todo el país. Una misión para la vuelta.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 8 a 25 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="rodocrosita">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="celestina" data-presa style="--a:#a9cbe8">
+<div class="presa-cab"><span class="presa-n">14</span><div><h2><a href="/litoteca/m/celestina/">Celestina</a></h2><p class="en">En inglés: <strong>celestite</strong></p></div></div>
+<p>Se vende casi siempre como trozo de geoda de Madagascar. Elegí uno con cristales enteros y color parejo, y pedí que te lo envuelvan bien.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 8 a 20 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="celestina">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="baritina" data-presa style="--a:#e8dcc6">
+<div class="presa-cab"><span class="presa-n">15</span><div><h2><a href="/litoteca/m/baritina/">Baritina</a></h2><p class="en">En inglés: <strong>barite</strong></p></div></div>
+<p>En tiendas de minerales aparece como «barite». Buscá un trozo con caras planas y brillo. Si no estás seguro de que sea baritina, sopesala: tiene que sorprenderte.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 5 a 15 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="baritina">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="amatista" data-presa style="--a:#8e5fc4">
+<div class="presa-cab"><span class="presa-n">19</span><div><h2><a href="/litoteca/m/amatista/">Amatista</a></h2><p class="en">En inglés: <strong>amethyst</strong></p></div></div>
+<p>Está en todas las tiendas. Buscá una drusa chica con varias puntas enteras, o una punta suelta. Las de Uruguay son las más oscuras.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 4 a 12 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="amatista">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="cuarzo-rosa" data-presa style="--a:#f0a9b8">
+<div class="presa-cab"><span class="presa-n">20</span><div><h2><a href="/litoteca/m/cuarzo-rosa/">Cuarzo rosa</a></h2><p class="en">En inglés: <strong>rose quartz</strong></p></div></div>
+<p>Es de lo más fácil de conseguir: «rose quartz». Elegí un trozo en bruto de rosa parejo y sin teñir; si el color se junta en las grietas, está teñido.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 2 a 6 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="cuarzo-rosa">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="talco" data-presa style="--a:#b9cdbf">
+<div class="presa-cab"><span class="presa-n">23</span><div><h2><a href="/litoteca/m/talco/">Talco</a></h2><p class="en">En inglés: <strong>talc o soapstone</strong></p></div></div>
+<p>Pedí talco en bruto o piedra jabón, soapstone en inglés. La prueba es la uña: si no lo raya, no es talco.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 3 a 8 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="talco">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="topacio" data-presa style="--a:#f29a5b">
+<div class="presa-cab"><span class="presa-n">24</span><div><h2><a href="/litoteca/m/topacio/">Topacio</a></h2><p class="en">En inglés: <strong>rough topaz</strong></p></div></div>
+<p>Pedí topacio natural en bruto, no azul tratado. En Topaz Mountain, Utah, se pueden buscar cristales color jerez directamente en la roca.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 5 a 20 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="topacio">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="granate-almandino" data-presa style="--a:#8f1f33">
+<div class="presa-cab"><span class="presa-n">25</span><div><h2><a href="/litoteca/m/granate-almandino/">Granate almandino</a></h2><p class="en">En inglés: <strong>almandine garnet</strong></p></div></div>
+<p>Pedí «almandine garnet», mejor todavía si viene en su roca («garnet in schist»). Contale las caras: los buenos muestran rombos bien marcados.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 3 a 10 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="granate-almandino">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="turmalina-negra" data-presa style="--a:#2b2d33">
+<div class="presa-cab"><span class="presa-n">26</span><div><h2><a href="/litoteca/m/turmalina-negra/">Turmalina negra</a></h2><p class="en">En inglés: <strong>black tourmaline (schorl)</strong></p></div></div>
+<p>Pedí «black tourmaline» o «schorl». Elegí un prisma con las estrías bien visibles y al menos una punta entera; evitá los trozos rodados y pulidos, que pierden la forma.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 3 a 10 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="turmalina-negra">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="piedra-pomez" data-presa style="--a:#b8b2a7">
+<div class="presa-cab"><span class="presa-n">30</span><div><h2><a href="/litoteca/m/piedra-pomez/">Piedra pómez</a></h2><p class="en">En inglés: <strong>pumice</strong></p></div></div>
+<p>«Pumice». La encontrás en tiendas de minerales, en museos de volcanes y hasta en farmacias. Probala en agua antes de etiquetarla: si no flota, es escoria y no pómez.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 1 a 5 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="piedra-pomez">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="madera-petrificada" data-presa style="--a:#a5562c">
+<div class="presa-cab"><span class="presa-n">31</span><div><h2><a href="/litoteca/m/madera-petrificada/">Madera petrificada</a></h2><p class="en">En inglés: <strong>petrified wood</strong></p></div></div>
+<p>«Petrified wood». Comprala en una tienda de minerales o de museo, que la obtienen de campos privados. Nunca la levantes de un parque nacional: es ilegal y le quita el bosque a los que vienen después.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 3 a 12 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="madera-petrificada">Ya la conseguí</button></div>
+</li>
+<li class="presa" data-slug="granito" data-presa style="--a:#d6a39a">
+<div class="presa-cab"><span class="presa-n">32</span><div><h2><a href="/litoteca/m/granito/">Granito</a></h2><p class="en">En inglés: <strong>granite</strong></p></div></div>
+<p>«Granite». Podés juntarlo vos mismo en un corte de ruta o en una playa de río, fuera de parques protegidos. Elegí uno donde se vean bien los tres colores de grano.</p>
+<p class="nota">Tamaño: hasta 2,5 cm (1 pulgada). Precio orientativo: 0 a 5 dólares.</p>
+<div class="acciones"><button type="button" data-conseguir="granito">Ya la conseguí</button></div>
+</li></ol>
+<p class="caza-fin" hidden>No queda nada por cazar: la caja está completa.</p>
+</main>
+<script>window.LITO = {"total":32,"base":["pirita-cubica","fluorita-octaedrica","rosa-del-desierto","selenita-tv","diamante-herkimer","ojo-de-tigre","geoda-de-agata","labradorita","mica-amarilla","obsidiana-nevada","lapislazuli","agata-turritella"],"rangos":[[0,"Aprendiz"],[12,"Explorador"],[18,"Geólogo de campo"],[25,"Maestro de minerales"],[32,"Leyenda de la litoteca"]],"piezas":[["pirita-cubica","Pirita cúbica"],["cobre-nativo","Cobre nativo"],["hematita","Hematita"],["magnetita","Magnetita"],["corindon","Corindón"],["meteorito-de-hierro","Meteorito de hierro"],["fluorita-octaedrica","Fluorita octaédrica"],["calcita","Calcita"],["malaquita","Malaquita"],["apatito","Apatito"],["rodocrosita","Rodocrosita"],["rosa-del-desierto","Rosa del desierto"],["selenita-tv","Selenita TV"],["celestina","Celestina"],["baritina","Baritina"],["diamante-herkimer","Diamante Herkimer"],["ojo-de-tigre","Ojo de tigre"],["geoda-de-agata","Geoda de ágata"],["amatista","Amatista"],["cuarzo-rosa","Cuarzo rosa"],["labradorita","Labradorita"],["mica-amarilla","Mica amarilla"],["talco","Talco"],["topacio","Topacio"],["granate-almandino","Granate almandino"],["turmalina-negra","Turmalina negra"],["obsidiana-nevada","Obsidiana nevada"],["lapislazuli","Lapislázuli"],["agata-turritella","Ágata turritella"],["piedra-pomez","Piedra pómez"],["madera-petrificada","Madera petrificada"],["granito","Granito"]],"misiones":[{"id":"fam1","t":"Metales","tipo":"todas","slugs":["pirita-cubica","cobre-nativo","hematita","magnetita","corindon","meteorito-de-hierro"]},{"id":"fam2","t":"Carbonatos","tipo":"todas","slugs":["fluorita-octaedrica","calcita","malaquita","apatito","rodocrosita"]},{"id":"fam3","t":"Sulfatos","tipo":"todas","slugs":["rosa-del-desierto","selenita-tv","celestina","baritina"]},{"id":"fam4","t":"Cuarzos","tipo":"todas","slugs":["diamante-herkimer","ojo-de-tigre","geoda-de-agata","amatista","cuarzo-rosa"]},{"id":"fam5","t":"Silicatos","tipo":"todas","slugs":["labradorita","mica-amarilla","talco","topacio","granate-almandino","turmalina-negra"]},{"id":"fam6","t":"Rocas","tipo":"todas","slugs":["obsidiana-nevada","lapislazuli","agata-turritella","piedra-pomez","madera-petrificada","granito"]},{"id":"volcan","t":"Hija de un volcán","tipo":"alguna","slugs":["obsidiana-nevada","piedra-pomez"]},{"id":"fosil","t":"La que estuvo viva","tipo":"alguna","slugs":["agata-turritella","madera-petrificada"]},{"id":"luz","t":"La de la luz","tipo":"alguna","slugs":["fluorita-octaedrica"]},{"id":"iman","t":"La que siente el imán","tipo":"alguna","slugs":["magnetita","meteorito-de-hierro","granate-almandino"]},{"id":"flota","t":"La que flota","tipo":"alguna","slugs":["piedra-pomez"]},{"id":"espacio","t":"La que cayó del cielo","tipo":"alguna","slugs":["meteorito-de-hierro"]},{"id":"lab3","t":"Ayudante de laboratorio","tipo":"exp","n":3},{"id":"lab10","t":"Científico de campo","tipo":"exp","n":10},{"id":"lab20","t":"Jefe de laboratorio","tipo":"exp","n":20},{"id":"duelo","t":"Ojo de geólogo","tipo":"duelo","n":8}],"raiz":"/litoteca"};</script>
+<script src="/litoteca/album.js"></script>
+
+</body>
+</html>
