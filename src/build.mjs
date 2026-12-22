@@ -93,17 +93,35 @@ ${mohs(m.dureza)}
 </dl>
 </article>`;
 
+const MUNDO = JSON.parse(readFileSync(new URL("../data/mundo.json", import.meta.url), "utf8"));
+const paisesDe = (nombre) => nombre.split(/,| y | e /).map((t) => t.trim()).filter((t) => MUNDO.es[t]);
 const paises = (p) => {
   const conPct = p.lista.some((x) => x.pct != null);
   const max = Math.max(...p.lista.map((x) => x.pct || 0), 1);
   const filas = p.lista
-    .map((x) =>
+    .map((x, i) =>
       conPct
-        ? `<li><div class="fila"><span>${esc(x.n)}</span><span>${x.pct} %</span></div><div class="barra-p"><span style="width:${Math.round((x.pct / max) * 100)}%"></span></div>${x.nota ? `<small>${esc(x.nota)}</small>` : ""}</li>`
-        : `<li><div class="fila"><span>${esc(x.n)}</span></div><small>${esc(x.nota || "")}</small></li>`
+        ? `<li data-i="${i}"><div class="fila"><span>${esc(x.n)}</span><span>${x.pct} %</span></div><div class="barra-p"><span style="width:${Math.round((x.pct / max) * 100)}%"></span></div>${x.nota ? `<small>${esc(x.nota)}</small>` : ""}</li>`
+        : `<li data-i="${i}"><div class="fila"><span>${esc(x.n)}</span></div><small>${esc(x.nota || "")}</small></li>`
     )
     .join("");
-  return `<p class="nota">${esc(p.tipo)}</p><ul class="paises">${filas}</ul>${p.extra ? `<p>${esc(p.extra)}</p>` : ""}<p class="nota">${esc(p.nota)}</p>`;
+  // Mapa: países iluminados y un punto que late por cada origen.
+  let formas = "", puntos = "", k = 0;
+  const vistos = new Set();
+  p.lista.forEach((x, i) => {
+    paisesDe(x.n).forEach((nom) => {
+      const g = MUNDO.es[nom];
+      if (!vistos.has(nom)) { formas += `<path class="pais" data-i="${i}" d="${g.d}"/>`; vistos.add(nom); }
+      const r = x.pct != null ? Math.round(9 + Math.sqrt(x.pct) * 2.2) : 12;
+      const texto = `${nom}${x.pct != null ? ` (${x.pct} %)` : ""}${x.nota ? `: ${x.nota}` : ""}`;
+      puntos += `<g class="punto" data-i="${i}" data-t="${esc(texto)}" tabindex="0" role="button" aria-label="${esc(texto)}" style="--k:${k++}" transform="translate(${g.x} ${g.y})"><circle class="toque" r="34"/><circle class="onda" r="${r}"/><circle class="nucleo" r="${r}"/></g>`;
+    });
+  });
+  const n = vistos.size;
+  const mapa = n
+    ? `<figure class="mundo"><div class="mundo-lienzo"><img src="${BASE}/mundo.svg" alt="" loading="lazy" width="1000" height="500"><svg viewBox="0 0 ${MUNDO.w} ${MUNDO.h}" role="group" aria-label="Mapa del mundo con ${n} ${n === 1 ? "país marcado" : "países marcados"}">${formas}${puntos}</svg></div><figcaption class="mundo-info" aria-live="polite">Tocá un punto para saber qué sale de ahí.</figcaption></figure>`
+    : "";
+  return `<p class="nota">${esc(p.tipo)}${n ? `: ${n} ${n === 1 ? "país" : "países"} en el mapa` : ""}</p>${mapa}<ul class="paises">${filas}</ul>${p.extra ? `<p>${esc(p.extra)}</p>` : ""}<p class="nota">${esc(p.nota)}</p>`;
 };
 const lista = (a) => `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
 
@@ -125,6 +143,22 @@ const galeria = (m) => {
     })
     .join("");
   return `<section class="fotos" aria-label="Fotos reales"><h2>Así se ve de verdad</h2><p class="nota">${propia ? "Primero tu pieza; después, otros ejemplares en museos, colecciones y en el lugar donde aparecen. Compará." : m.estado === "tengo" ? "Fotos de otros ejemplares, en museos, colecciones y en el lugar donde aparecen. La tuya es única: comparala." : "Fotos de ejemplares en museos, colecciones y en el lugar donde aparecen, para que la reconozcas cuando la encuentres."} Deslizá para ver más.</p><div class="tira" tabindex="0">${figs}</div></section>`;
+};
+
+const USOS_F = JSON.parse(readFileSync(new URL("../data/usos-fotos.json", import.meta.url), "utf8"));
+const usosGaleria = (m) => {
+  const fotos = USOS_F[m.slug] || {};
+  if (!Object.keys(fotos).length) return lista(m.usos);
+  const figs = m.usos
+    .map((u, i) => {
+      const x = fotos[i];
+      if (!x) return `<figure class="sin-foto"><div class="rombo" aria-hidden="true"></div><figcaption>${esc(u)}</figcaption></figure>`;
+      const src = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(x.f)}?width=960`;
+      const pag = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.f.replace(/ /g, "_"))}`;
+      return `<figure><a href="${pag}" target="_blank" rel="noopener"><img src="${src}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('sin-foto');this.closest('a').outerHTML='<div class=rombo></div>'"></a><figcaption>${esc(u)}<small>Foto: ${esc(x.by)}, ${esc(x.lic)}, vía Wikimedia Commons</small></figcaption></figure>`;
+    })
+    .join("");
+  return `<div class="tira usos" tabindex="0">${figs}</div>`;
 };
 
 // ---------- Fichas ----------
@@ -153,7 +187,7 @@ ${galeria(m)}
 <h2>Dónde se encuentra</h2>${paises(m.paises)}
 <h2>Cuánto vale</h2><p><span class="escala">${pips(m.valor.nivel)}</span>${VALOR[m.valor.nivel]}. ${esc(m.valor.texto)}</p>
 <h2>Qué tan común es</h2><p><span class="escala">${rombos(m.abundancia.nivel)}</span> ${ABUND[m.abundancia.nivel]}. ${esc(m.abundancia.texto)}</p>
-<h2>Para qué se usa</h2>${lista(m.usos)}
+<h2>Para qué se usa</h2>${usosGaleria(m)}
 <h2>Datos curiosos</h2>${lista(m.particularidades)}
 <h2>Textura y colores</h2><p>${esc(m.textura)}</p>
 <h2>Dureza</h2><p>${coma(m.dureza)} en la escala de Mohs, que va de 1 (talco, se raya con la uña) a 10 (diamante). La columna a la izquierda de la carta la muestra.</p>
@@ -336,5 +370,6 @@ escribir(
 mkdirSync(join(dist, "vendor"), { recursive: true });
 cpSync(join(raiz, "vendor/qrcode.js"), join(dist, "vendor/qrcode.js"));
 cpSync(join(raiz, "public"), dist, { recursive: true });
+writeFileSync(join(dist, "mundo.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MUNDO.w} ${MUNDO.h}"><path d="${MUNDO.tierra}${Object.values(MUNDO.es).map((g) => g.d).join("")}" fill="#2c3f48" stroke="#0f171c" stroke-width=".7" stroke-linejoin="round"/></svg>`);
 writeFileSync(join(dist, "catalogo.json"), JSON.stringify(minerales.map((m) => ({ n: m.n, slug: m.slug, nombre: m.nombre, estado: m.estado }))));
 console.log(`Listo: ${total} fichas en dist/`);

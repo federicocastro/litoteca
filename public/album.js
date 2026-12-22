@@ -76,5 +76,29 @@
     c.addEventListener("pointerup", soltar);
   });
 
+  // Mapa del mundo: los puntos aparecen de a uno al entrar en pantalla; al tocar uno, cuenta qué sale de ahí.
+  document.querySelectorAll(".mundo").forEach((fig) => {
+    const info = fig.querySelector(".mundo-info");
+    const lista = fig.parentElement.querySelector(".paises");
+    const elegir = (i, texto) => {
+      fig.querySelectorAll("[data-i]").forEach((el) => el.classList.toggle("activo", el.dataset.i === i));
+      if (lista) lista.querySelectorAll("li").forEach((li) => li.classList.toggle("activo", li.dataset.i === i));
+      if (texto) info.textContent = texto;
+    };
+    fig.querySelectorAll(".punto").forEach((p) => {
+      const ir = () => elegir(p.dataset.i, p.dataset.t);
+      p.addEventListener("click", ir);
+      p.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ir(); } });
+    });
+    if (lista) lista.querySelectorAll("li[data-i]").forEach((li) => li.addEventListener("click", () => {
+      const p = fig.querySelector('.punto[data-i="' + li.dataset.i + '"]');
+      if (p) { elegir(li.dataset.i, p.dataset.t); fig.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    }));
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { fig.classList.add("vivo"); io.disconnect(); } }), { threshold: 0.35 });
+      io.observe(fig);
+    } else fig.classList.add("vivo");
+  });
+
   pintar();
 })();
