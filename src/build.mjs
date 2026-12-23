@@ -83,7 +83,7 @@ const pagina = ({ titulo, desc, cuerpo, scripts = "" }) => `<!doctype html>
 <style>${css}</style>
 </head>
 <body>
-<nav class="barra"><a class="marca" href="${BASE}/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 2 30 13 16 30 2 13z" fill="#6fd9c8"/><path d="M16 2 21 13 16 30 11 13z" fill="#fff" opacity=".45"/><path d="M2 13h28" stroke="#0f171c" stroke-width="1.2"/></svg>${esc(col.marca)}</a><span class="pestanas"><a href="${BASE}/#caja">La caja</a><a href="${BASE}/#misiones">Misiones</a><a href="${BASE}/caza/">Lista de caza</a><a href="${BASE}/duelo/">Duelo</a></span></nav>
+<nav class="barra"><a class="marca" href="${BASE}/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 2 30 13 16 30 2 13z" fill="#6fd9c8"/><path d="M16 2 21 13 16 30 11 13z" fill="#fff" opacity=".45"/><path d="M2 13h28" stroke="#0f171c" stroke-width="1.2"/></svg>${esc(col.marca)}</a><span class="pestanas"><a href="${BASE}/#caja">La caja</a><a href="${BASE}/#misiones">Misiones</a><a href="${BASE}/caza/">Caza</a><a href="${BASE}/duelo/">Duelo</a><a href="${BASE}/taller/">Taller</a></span></nav>
 <main>
 ${cuerpo}
 </main>
@@ -246,14 +246,14 @@ const mapaCaja = (() => {
         })
         .join("");
       const libres = 6 - minerales.filter((m) => m.fila === f).reduce((a, m) => a + m.celdas, 0);
-      const extra = Array.from({ length: Math.max(libres, 0) }, () => `<a class="celda libre" href="${BASE}/mi-coleccion/"><span class="hueco" aria-hidden="true">+</span><span class="rot">Lugar libre: tu hallazgo</span></a>`).join("");
+      const extra = Array.from({ length: Math.max(libres, 0) }, () => `<a class="celda libre" href="${BASE}/taller/"><span class="hueco" aria-hidden="true">+</span><span class="rot">Lugar libre: tu hallazgo</span></a>`).join("");
       return `<div class="col"><h3>${FILA_CORTA[f]}</h3><div class="celdas">${celdas}${extra}</div></div>`;
     })
     .join("");
   const quitar = [1, 2, 3, 4, 5, 6].map((f) => `${FILA_CORTA[f]}: ${minerales.filter((m) => m.fila === f).reduce((a, m) => a + m.celdas - 1, 0)}`).join(" · ");
-  return `<section class="mapa" id="caja"><h2>El mapa de la caja</h2><p>Así va cada pieza, con la bisagra arriba y la traba hacia vos. Cada columna es una familia; adentro, las piezas van por número desde la bisagra. Las fotos son las que ya tenés; los signos de pregunta, piezas por conseguir.</p>
+  return `<section class="mapa" id="caja"><h2>El mapa de la caja</h2><p>Así va cada pieza, con la bisagra arriba y la traba hacia vos. Cada columna es una familia; adentro, las piezas van por número desde la bisagra. Las fotos son las que ya tenés; los signos de pregunta, piezas por conseguir; el signo más, un lugar libre para algo que encuentres vos. Para sumar una pieza, seguí la guía del <a href="${BASE}/taller/">taller</a>.</p>
 <div class="caja"><div class="bisagra">bisagra</div><div class="cols">${cols}</div><div class="traba">traba · frente</div></div>
-<p class="nota">La selenita ocupa tres celdas y las dos placas de Petri, dos cada una: para eso se sacan paletitas divisorias. Paletitas a quitar por columna: ${quitar}.</p></section>`;
+<p class="nota">La selenita y las dos placas de Petri ocupan dos celdas cada una: para eso se sacan paletitas divisorias. Las paletitas que sobraron vienen en una bolsita, por si querés volver a dividir alguna celda.</p></section>`;
 })();
 
 const rangoDe = (n) => {
@@ -325,6 +325,82 @@ escribir(
 <p class="caza-cuenta" aria-live="polite"><strong id="caza-n"></strong></p>
 <ol class="presas">${caza}</ol>
 <p class="caza-fin" hidden>No queda nada por cazar: la caja está completa.</p>`,
+  })
+);
+
+// ---------- Taller: guía de manos a la obra, también para imprimir ----------
+const paso = (n, t, html) => `<li class="paso"><span class="paso-n">${n}</span><div><h3>${t}</h3>${html}</div></li>`;
+escribir(
+  "taller/index.html",
+  pagina({
+    titulo: `Taller | ${col.marca}`,
+    desc: "Cómo sumar una pieza a la caja: espuma, cúter, placas de Petri y etiquetas.",
+    cuerpo: `<section class="portada taller-cab"><div><h1>Manos a la obra</h1><p>La caja no está terminada: la terminás vos. Esta guía explica cómo darle su lugar a cada pieza nueva con los materiales que vienen en las bolsitas.</p></div><div class="taller-qr solo-imprimir" id="taller-qr"></div></section>
+<div class="taller">
+<section class="hoja"><h2>Qué hay en las bolsitas</h2>
+<ul class="kit">
+<li><b>Espuma gris</b>La misma que tiene la caja. Las celdas vacías ya traen la suya; los trozos sueltos son de repuesto.</li>
+<li><b>Plancha de goma EVA</b>Tu mesa de corte. Todo lo que cortes, cortalo encima.</li>
+<li><b>Paletitas divisorias</b>Las que se sacaron para unir celdas. Se vuelven a poner cuando quieras.</li>
+<li><b>Etiquetas con QR</b>Una por cada pieza que falta, con su número.</li>
+<li><b>Placas de Petri</b>Cajitas redondas de 35 mm para piezas muy chicas o frágiles.</li>
+</ul>
+<p class="nota">Lo que tenés que conseguir: un cúter de hoja nueva, una regla de metal, un lápiz blanco o una birome plateada y cinta doble faz. El pegamento para goma EVA es opcional.</p></section>
+
+<section class="hoja reglas"><h2>Las reglas del taller</h2>
+<ol>
+<li><b>El cúter se usa con un adulto al lado.</b> Siempre, aunque ya te salga bien.</li>
+<li><b>Se corta sobre la goma EVA.</b> Nunca sobre la mesa, la caja o la mano.</li>
+<li><b>La mano que sostiene va detrás de la hoja.</b> Si la hoja se escapa, que no encuentre dedos en el camino.</li>
+<li><b>Varias pasadas suaves.</b> Apretar tuerce el corte y hace saltar la hoja.</li>
+<li><b>La hoja se guarda después de cada corte.</b> Un cúter abierto sobre la mesa es un accidente esperando.</li>
+<li><b>Las piedras, lejos.</b> El polvo de espuma y el pegamento las manchan.</li>
+</ol></section>
+
+<section class="hoja"><h2>Cómo sumar una pieza nueva</h2>
+<ol class="pasos">
+${paso(1, "Encontrá su lugar", `<p>Abrí el mapa de la caja (el QR de la tapa) y buscá el número de tu pieza. Cada columna es una familia y los números van desde la bisagra hacia la traba.</p>`)}
+${paso(2, "Probá el tamaño", `<p>Apoyala en su celda y cerrá la tapa sin forzar.</p><ul><li><b>Entra:</b> seguí al paso 3.</li><li><b>Es más larga que la celda:</b> sacá la paletita de al lado tirando hacia arriba y usá dos celdas.</li><li><b>Es muy chica, se desgrana o se deshoja:</b> va en una placa de Petri, que ocupa dos celdas.</li></ul>`)}
+${paso(3, "Prepará la espuma", `<p>Sacá el bloque de espuma de esa celda. Si necesitás uno nuevo, medí la celda, marcá la espuma de repuesto y cortala con regla, uno o dos milímetros más grande, para que entre a presión.</p>`)}
+${paso(4, "Hacele el nido", `<p>Apoyá la piedra sobre el bloque y marcá el contorno. Después elegí:</p><ul><li><b>Tajo en cruz:</b> dos cortes que se cruzan en el centro. Empujás la piedra y la espuma la abraza. Es lo más fácil.</li><li><b>Calado:</b> cortás el contorno dos milímetros por dentro de la línea y sacás el tapón. Queda más prolijo.</li></ul><p>Para las piezas frágiles, cortá justo sobre la línea: tienen que entrar sin presión.</p>`)}
+${paso(5, "Probá antes de seguir", `<p>Bloque en la celda, piedra en el nido, tapa cerrada. Dale vuelta a la caja despacio: nada tiene que moverse ni hacer ruido. Si la tapa no cierra sola, el nido necesita más profundidad.</p>`)}
+${paso(6, "Pegá la etiqueta", `<p>Buscá la etiqueta con su número. Limpiá el plástico y pegala por fuera, en la base de la caja, justo debajo de su celda. Así se escanea dando vuelta la caja, sin sacar nada.</p>`)}
+${paso(7, "Anotala en la litoteca", `<p>Escaneá su QR, tocá «Ya la conseguí» y sacale una foto. Vas a ver subir tu progreso y, con suerte, una insignia nueva.</p>`)}
+</ol></section>
+
+<section class="hoja"><h2>Trucos de corte</h2>
+<ul>
+<li><b>Cortes rectos:</b> regla de metal del lado de la pieza que te quedás, hoja bien vertical y tres o cuatro pasadas por la misma ranura.</li>
+<li><b>Curvas:</b> girá la espuma, no la mano.</li>
+<li><b>Hoja nueva:</b> cuando arrastra en vez de deslizar, partí un segmento. La espuma la desafila rápido.</li>
+<li><b>Si dudás, cortá de menos.</b> Agrandar un hueco es fácil; achicarlo, no.</li>
+</ul></section>
+
+<section class="hoja"><h2>Cómo armar una placa de Petri</h2>
+<ol>
+<li>Cortá un círculo de goma EVA usando la base de la placa como molde y apoyalo en el fondo.</li>
+<li>Poné la pieza en el centro. Si rueda, hacele un tajo chiquito a la goma EVA para que calce.</li>
+<li>Tapá y dale una vuelta de cinta transparente por el borde, para que no se abra en un viaje.</li>
+<li>Hacele a la espuma de la caja un hueco redondo del tamaño de la placa, en un bloque de dos celdas.</li>
+</ol></section>
+
+<section class="hoja"><h2>Paletitas, pegamento y arreglos</h2>
+<ul>
+<li><b>Volver a dividir una celda:</b> la paletita entra de arriba hacia abajo por las ranuras, hasta hacer tope. Cortá la espuma en dos para que quede un bloque de cada lado.</li>
+<li><b>Pegar dos capas:</b> cinta doble faz, que pega al instante y no tiene olor. Si usás pegamento para goma EVA, poné poco, con la ventana abierta, y dejá secar con un libro encima antes de guardar.</li>
+<li><b>El hueco quedó grande:</b> rellenalo con una tirita de espuma contra la piedra.</li>
+<li><b>El corte salió torcido:</b> ese bloque sirve para una celda más chica. Guardalo.</li>
+<li><b>Se arruinó una etiqueta:</b> se pueden volver a imprimir desde la litoteca, en la página de etiquetas.</li>
+</ul></section>
+
+<section class="hoja"><h2>Para viajar</h2>
+<ul>
+<li>Antes de cerrar, poné una plancha de espuma del tamaño de la caja sobre todas las piezas.</li>
+<li>La caja viaja mejor acostada y entre ropa.</li>
+<li>El cúter y el pegamento no van en el equipaje de mano.</li>
+</ul></section>
+</div>`,
+    scripts: `<script src="${BASE}/vendor/qrcode.js"></script><script>(function(){var q=qrcode(0,"M");q.addData("https://federicocastro.github.io${BASE}/taller/");q.make();document.getElementById("taller-qr").innerHTML=q.createSvgTag({cellSize:3,margin:0,scalable:true})+"<span>Esta guía, en el teléfono</span>";})();</script>`,
   })
 );
 

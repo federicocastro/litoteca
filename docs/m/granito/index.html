@@ -529,10 +529,56 @@ button.sec, .boton.sec { background: transparent; color: inherit; border-color: 
 .duelo-carta .mini strong { font-size: clamp(.9rem, 3.6vw, 1.2rem); }
 .duelo-veredicto { min-height: 3.2em; font-size: 1.08rem; margin: 16px 0 0; }
 @media (prefers-reduced-motion: reduce) { .duelo-carta { transition: none; } }
+
+/* ---------- Taller ---------- */
+.solo-imprimir { display: none; }
+.taller { display: grid; gap: 14px; max-width: 760px; }
+.hoja { background: var(--papel); color: var(--tinta); border-radius: 18px; padding: 20px 22px 22px; }
+.hoja h2 { font-family: var(--display); font-weight: 800; font-size: 1.3rem; margin: 0 0 10px; }
+.hoja a { color: var(--ui); }
+.hoja ul, .hoja ol { margin: 0; padding-left: 1.2em; }
+.hoja li { margin: 6px 0; }
+.hoja .nota { color: var(--tinta2); margin: 12px 0 0; }
+.kit { list-style: none; padding: 0 !important; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.kit li { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--blanco); border: 1px solid var(--linea); font-size: .95rem; line-height: 1.35; }
+.kit b { display: block; font-family: var(--display); font-size: 1.02rem; margin-bottom: 2px; }
+.reglas { border-left: 8px solid #b4441f; }
+.pasos { list-style: none; padding: 0 !important; display: grid; gap: 14px; }
+.paso { display: flex; gap: 14px; margin: 0 !important; }
+.paso-n { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--tinta); color: var(--papel); font-family: var(--display); font-weight: 800; font-size: 1.15rem; }
+.paso h3 { margin: 6px 0 4px; font-family: var(--display); font-size: 1.1rem; }
+.paso p { margin: 0 0 6px; }
+@media print {
+  @page { size: A4; margin: 12mm; }
+  .solo-imprimir { display: block; }
+  .pestanas, #logro { display: none !important; }
+  body { padding-bottom: 0; font-size: 10.5pt; }
+  main { padding: 0; max-width: none; }
+  .taller-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; padding: 0 0 4mm; }
+  .taller-cab h1 { font-size: 26pt; margin: 0 0 2mm; color: #111; }
+  .taller-cab p { color: #111; margin: 0; max-width: 120mm; }
+  .taller-qr { flex: none; width: 26mm; text-align: center; font-size: 7pt; color: #111; }
+  .taller-qr svg { width: 26mm; height: 26mm; display: block; margin-bottom: 1mm; }
+  .taller { max-width: none; gap: 3mm; display: block; columns: 2; column-gap: 6mm; }
+  .hoja { background: #fff; border: .3mm solid #999; border-radius: 3mm; padding: 3.5mm 4.5mm; margin: 0 0 3mm; break-inside: avoid; }
+  .hoja h2 { font-size: 12.5pt; margin-bottom: 1.5mm; }
+  .hoja li { margin: 1mm 0; }
+  .kit { grid-template-columns: 1fr; gap: 1mm; }
+  .kit li { padding: 1.2mm 2mm; border: 0; background: none; }
+  .kit b { display: inline; margin-right: 1.5mm; }
+  .reglas { border-left: 2mm solid #b4441f; }
+  .pasos { gap: 2mm; }
+  .paso { gap: 3mm; }
+  .paso-n { width: 7mm; height: 7mm; font-size: 10pt; background: #111; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .paso h3 { margin: 1mm 0 .5mm; font-size: 10.5pt; }
+  .paso p { margin: 0 0 1mm; }
+}
+@media print { .hoja:has(.pasos) { break-inside: auto; } .paso { break-inside: avoid; } .hoja h2 { break-after: avoid; } }
+@media print { body { font-size: 9.6pt; } .hoja { break-inside: auto; } .hoja li { break-inside: avoid; } .taller { column-fill: auto; } }
 </style>
 </head>
 <body>
-<nav class="barra"><a class="marca" href="/litoteca/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 2 30 13 16 30 2 13z" fill="#6fd9c8"/><path d="M16 2 21 13 16 30 11 13z" fill="#fff" opacity=".45"/><path d="M2 13h28" stroke="#0f171c" stroke-width="1.2"/></svg>Litoteca de Thiago</a><span class="pestanas"><a href="/litoteca/#caja">La caja</a><a href="/litoteca/#misiones">Misiones</a><a href="/litoteca/caza/">Lista de caza</a><a href="/litoteca/duelo/">Duelo</a></span></nav>
+<nav class="barra"><a class="marca" href="/litoteca/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M16 2 30 13 16 30 2 13z" fill="#6fd9c8"/><path d="M16 2 21 13 16 30 11 13z" fill="#fff" opacity=".45"/><path d="M2 13h28" stroke="#0f171c" stroke-width="1.2"/></svg>Litoteca de Thiago</a><span class="pestanas"><a href="/litoteca/#caja">La caja</a><a href="/litoteca/#misiones">Misiones</a><a href="/litoteca/caza/">Caza</a><a href="/litoteca/duelo/">Duelo</a><a href="/litoteca/taller/">Taller</a></span></nav>
 <main>
 <div class="ficha" style="--a:#d6a39a">
 <article class="carta r1 falta" data-slug="granito" style="--a:#d6a39a;--b:#f5e6e2;--ink:#3a1f1a">
